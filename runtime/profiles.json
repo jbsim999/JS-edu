@@ -1,0 +1,151 @@
+{
+  "profiles": [
+    {
+      "id": "ecmascript-2026",
+      "languageVersion": "ES2026",
+      "compilerTarget": null,
+      "compilerTargetReason": "JavaScript 소스를 직접 실행할 예정이므로 별도 컴파일 대상 없음. 번들러 도입 시 변환 대상은 별도 필드로 관리한다.",
+      "runtimeRequirement": "Dedicated Worker, MessageChannel, Web Crypto를 제공하는 로컬 브라우저",
+      "runtimeRequirementReason": "ES2026은 교재 기준이다. 실제 엔진과 기능 지원은 실행 환경에서 확인하며 ES2026 전체 구현을 보증하지 않는다. Node.js·DOM 실행은 별도 제공자다.",
+      "dependencies": [],
+      "resources": [],
+      "capabilities": [
+        "function-body",
+        "run",
+        "behavior-checks",
+        "cancel",
+        "timeout",
+        "bounded-output"
+      ],
+      "execution": {
+        "available": true,
+        "provider": "browser-worker",
+        "reason": "브라우저 Dedicated Worker에서 함수 본문을 실행하고 부모 화면이 관찰값을 비교한다. 환경 준비와 개별 기능 지원은 실행 시 확인한다.",
+        "limits": {
+          "timeoutMs": 2500,
+          "maxOutputBytes": 65536,
+          "maxOutputLines": 200,
+          "hardMemoryLimit": false
+        },
+        "isolation": "자가 학습용 Worker다. 네트워크·외부 스크립트·하위 Worker는 CSP로 제한하지만 같은 출처의 저장소 권한 제거와 OS 격리는 보장하지 않는다."
+      },
+      "publication": "draft"
+    },
+    {
+      "id": "browser-esm",
+      "languageVersion": "ES2026",
+      "compilerTarget": null,
+      "compilerTargetReason": "Native ES module source is not transpiled.",
+      "runtimeRequirement": "Browser module Worker and loopback workspace server",
+      "runtimeRequirementReason": "Lesson language edition and actual browser engine support are separate.",
+      "dependencies": [],
+      "resources": [],
+      "capabilities": [
+        "module-files",
+        "native-import",
+        "run",
+        "behavior-checks",
+        "cancel",
+        "timeout",
+        "bounded-output"
+      ],
+      "execution": {
+        "available": true,
+        "provider": "browser-module-worker",
+        "reason": "실제 브라우저의 native module·live binding·순환·TLA·전용 namespace CSP와 취소/복구를 검증했다. 과제별 기능과 환경은 실행 시 확인한다.",
+        "limits": {
+          "caseTimeoutMs": 2500,
+          "totalTimeoutMs": 15000,
+          "sourceFiles": 16,
+          "totalSourceBytes": 524288,
+          "hardMemoryLimit": false
+        },
+        "isolation": "실행별 임시 메모리 파일과 전용 Worker. OS 격리/절대 RAM 상한/같은 출처 저장 권한 제거는 보장하지 않는다."
+      },
+      "publication": "draft"
+    },
+    {
+      "id": "browser-dom",
+      "languageVersion": "ES2026",
+      "compilerTarget": null,
+      "compilerTargetReason": "Native browser DOM and JavaScript; no transpilation.",
+      "runtimeRequirement": "Local browser DOM and isolated loopback iframe host",
+      "runtimeRequirementReason": "Browser APIs are separate from the ECMAScript language edition.",
+      "dependencies": [],
+      "resources": [],
+      "capabilities": [
+        "function-body",
+        "dom",
+        "events",
+        "storage",
+        "http-fixtures",
+        "worker-fixtures",
+        "run",
+        "behavior-checks",
+        "bounded-output"
+      ],
+      "execution": {
+        "available": true,
+        "provider": "browser-dom",
+        "reason": "실제 Chrome155/Windows에서 브라우저8강·통합DOM3강의 정답/오답·예제와 출처 격리를 검증했다. 환경과 필수 API는 실행 시 확인한다.",
+        "limits": {
+          "caseTimeoutMs": 5000,
+          "totalTimeoutMs": 30000,
+          "hardMemoryLimit": false,
+          "hardTimeout": false,
+          "forcedTermination": false,
+          "frameStartupMs": 5000
+        },
+        "isolation": "다른 포트의 loopback iframe. 제품 저장 출처를 분리하지만 동기 무한 반복의 강제 중지·OS 격리·절대 RAM 한도는 보장하지 않는다."
+      },
+      "publication": "draft"
+    },
+    {
+      "id": "node-native",
+      "languageVersion": "ES2026",
+      "compilerTarget": null,
+      "compilerTargetReason": "Native .mjs/.cjs/.json source is read by the Node loader without transpilation.",
+      "runtimeRequirement": "Exactly Node.js 24.22.0 and the local learning server",
+      "runtimeRequirementReason": "The ECMAScript lesson edition, actual engine support and Node host APIs are separate.",
+      "dependencies": [],
+      "resources": [],
+      "capabilities": [
+        "module-files",
+        "native-import",
+        "commonjs",
+        "node-files",
+        "node-http",
+        "nested-worker-opt-in",
+        "run",
+        "behavior-checks",
+        "cancel",
+        "bounded-output"
+      ],
+      "execution": {
+        "available": true,
+        "provider": "node-native",
+        "reason": "고정 Node.js 24.22.0 제공자의 정답·오답·예제를 실제 검증했다. 이 PC의 실행 파일·버전·동의 상태는 실행 시 따로 확인한다.",
+        "limits": {
+          "files": 16,
+          "fileBytes": 102400,
+          "totalBytes": 524288,
+          "bodyBytes": 800000,
+          "bodyTimeoutMs": 5000,
+          "active": 1,
+          "pending": 1,
+          "queue": 0,
+          "caseTimeoutMs": 2500,
+          "totalTimeoutMs": 15000,
+          "outputBytes": 65536,
+          "outputLines": 200,
+          "resultBytes": 262144,
+          "heapMb": 64,
+          "hardMemoryLimit": false,
+          "networkRestricted": false
+        },
+        "isolation": "자기 PC에서 Node.js 코드를 실행합니다. fs API의 허용 경로를 임시 실습 폴더로 설정하지만 Node Permission Model은 OS 보안 샌드박스가 아니며, 기존 파일 디스크립터·링크·네트워크 접근 전체를 격리하지 않습니다. 64MB는 JavaScript 힙 설정이며 전체 메모리의 강제 상한이 아닙니다. 하위 Worker를 허용한 과제에서는 Worker 실행 옵션으로 권한 제한을 벗어날 수 있습니다. 신뢰할 수 있는 학습 코드만 실행하세요."
+      },
+      "publication": "draft"
+    }
+  ]
+}

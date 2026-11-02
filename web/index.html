@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko" data-theme="dark" data-effects="on">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="JavaScript-edu — 언어의 원리를 읽고, 작은 코드로 생각을 정리하는 학습 공간.">
+    <title>JavaScript-edu · 학습 공간</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./code-theme.css">
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#lesson-heading">본문으로 건너뛰기</a>
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="JavaScript-edu 처음으로">
+        <span class="wordmark-symbol" aria-hidden="true">JS</span>
+        <span class="wordmark-name">JavaScript-edu</span>
+      </a>
+      <div class="header-actions" id="header-actions" inert>
+        <button id="open-recovery" class="header-button" type="button">학습 과정 선택 · JS / React / TS</button>
+        <span id="course-label" class="course-label">공통 과정</span>
+        <label class="mode-control"><input id="effects-toggle" type="checkbox" checked><span>효과 사용</span></label>
+        <label class="mode-control"><input id="theme-toggle" type="checkbox" checked><span>다크 모드</span></label>
+        <button id="open-toc" class="header-button mobile-toc" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>목차
+        </button>
+        <button id="open-glossary" class="header-button" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h5l2 2 2-2h5v12h-5l-2 1-2-1H3zM10 6v11"/></svg>용어 사전
+        </button>
+      </div>
+    </header>
+    <p id="preference-notice" class="preference-notice" role="status" hidden></p>
+    <main id="recovery-root" class="recovery-root" hidden></main>
+    <div class="workspace">
+      <aside id="toc-sidebar" class="toc-sidebar">
+        <nav id="toc-panel" aria-labelledby="toc-title">
+          <p class="section-eyebrow">차근차근, 원리부터</p>
+          <h2 id="toc-title">강의 로드맵</h2>
+          <div class="catalog-filters">
+            <label for="track-filter">학습 경로</label>
+            <select id="track-filter" disabled><option value="all">전체 로드맵</option><option value="common">공통 언어</option><option value="browser">브라우저</option><option value="node">Node.js</option><option value="capstone">통합 프로젝트</option></select>
+            <label for="version-filter">언어 기준</label>
+            <select id="version-filter" disabled><option>ES2026</option></select>
+          </div>
+          <section class="learning-tools" aria-labelledby="learning-tools-title">
+            <h3 id="learning-tools-title">연습 도구</h3>
+            <button id="open-coding" type="button" class="learning-tool-button"><span aria-hidden="true">&lt;/&gt;</span><span><strong>직접 코딩 열기</strong><small>예시·자동완성·실행</small></span></button>
+            <button id="open-typing" type="button" class="learning-tool-button"><span aria-hidden="true">⌨</span><span><strong>영문 타자 연습</strong><small>기초부터 JS 코드까지</small></span></button>
+          </section>
+          <ol id="lesson-list" class="lesson-list"></ol>
+          <div class="index-note"><p>읽고, 생각하고,<br>작은 코드로 이어 보세요.</p><p class="sidebar-caption" id="catalog-status"></p><p class="sidebar-caption" id="course-progress"></p></div>
+        </nav>
+      </aside>
+      <main class="lesson-paper" id="lesson-main">
+        <div id="boot-note" class="boot-note" role="status">학습 자료를 불러오고 있습니다.</div>
+        <noscript><p>목차 이동·용어 검색·초안 편집에는 JavaScript가 필요합니다.</p></noscript>
+        <header class="lesson-header">
+          <p id="lesson-kicker" class="lesson-kicker"></p>
+          <h1 id="lesson-heading" tabindex="-1">학습 공간</h1>
+          <p id="lesson-lead" class="lesson-lead"></p>
+          <div id="lesson-meta" class="lesson-meta"></div>
+          <div id="learning-achievement" class="learning-achievement" aria-label="현재 강의의 학습 상태"></div>
+          <p id="progress-save-status" class="save-status" role="status"></p>
+          <button id="progress-save-retry" class="plain-button" type="button" hidden>학습 상태 저장 다시 시도</button>
+        </header>
+        <div class="step-track"><div id="step-tabs" class="step-tabs" role="tablist" aria-label="학습 단계"></div></div>
+        <article id="lesson-panel" class="lesson-content" role="tabpanel" tabindex="0"></article>
+        <div id="step-footer" class="step-footer"></div>
+        <footer class="lesson-footnote"><span>JavaScript-edu · 개념을 연결하는 교재</span><span id="lesson-revision"></span></footer>
+      </main>
+      <aside id="glossary-sidebar" class="glossary-sidebar" aria-label="용어 사전">
+        <div class="glass-underlay" aria-hidden="true"></div>
+        <section id="glossary-panel" class="glossary-panel" aria-labelledby="glossary-title">
+          <h2 id="glossary-title"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h5l2 2 2-2h5v12h-5l-2 1-2-1H3zM10 6v11"/></svg>용어 사전</h2>
+          <p class="sidebar-caption">낯선 말은, 읽던 자리에서.</p>
+          <form id="glossary-form" role="search" aria-label="학습 용어 검색">
+            <label class="sr-only" for="glossary-search">용어 검색</label>
+            <div class="search-field">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+              <input id="glossary-search" type="search" placeholder="한글·영문 용어 검색" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="search-help" disabled>
+              <button id="clear-search" class="clear-search" type="button" aria-label="검색어 지우기" hidden>×</button>
+            </div>
+          </form>
+          <p id="search-help" class="search-help">예: 클로저, closure, 바인딩<br>한글·영문·별명으로 찾을 수 있어요.</p>
+          <p id="search-summary" class="search-summary"></p>
+          <p id="search-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+          <ul id="glossary-results" class="glossary-results" aria-label="용어 검색 결과"></ul>
+          <p class="glossary-footnote"><span id="glossary-count"></span>개 용어 · 상세 보기에서 예제와 근거를 확인하세요.</p>
+        </section>
+      </aside>
+    </div>
+    <dialog id="utility-dialog" aria-labelledby="dialog-label">
+      <div class="dialog-shell">
+        <header class="dialog-toolbar">
+          <button id="dialog-back" type="button" class="plain-button" hidden><span aria-hidden="true">←</span> 검색 결과</button>
+          <h2 id="dialog-label">용어 사전</h2>
+          <button id="dialog-close" class="dialog-close" type="button" aria-label="닫기"><span aria-hidden="true">×</span></button>
+        </header>
+        <div id="dialog-scroll" class="dialog-scroll">
+          <div id="dialog-toc-view" hidden></div>
+          <div id="dialog-search-view" hidden></div>
+          <div id="dialog-term-view" hidden></div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+      <form method="dialog" class="reset-content">
+        <h2 id="reset-title">초안을 처음 상태로 되돌릴까요?</h2>
+        <p id="reset-description">이 브라우저에 저장한 현재 과제의 초안이 지워집니다.</p>
+        <div class="reset-actions"><button class="secondary-button" value="cancel" autofocus>취소</button><button class="primary-button" value="reset">초기화</button></div>
+        <p id="reset-error" class="field-warning" role="alert" hidden></p>
+      </form>
+    </dialog>
+    <dialog id="typing-dialog" class="typing-dialog" aria-labelledby="typing-title" aria-describedby="typing-description">
+      <section class="typing-shell">
+        <header class="dialog-toolbar">
+          <div><p class="section-eyebrow">ENGLISH TYPING / 영문 타자</p><h2 id="typing-title">코드를 쓰기 전, 손부터 천천히</h2></div>
+          <button id="typing-close" class="dialog-close" type="button" aria-label="영문 타자 연습 닫기"><span aria-hidden="true">×</span></button>
+        </header>
+        <p id="typing-description">정확하게 입력하는 데 먼저 집중하세요. 속도는 익숙해지면 자연스럽게 올라갑니다.</p>
+        <div class="typing-levels" role="group" aria-label="타자 연습 단계">
+          <button type="button" data-typing-level="basics" aria-pressed="true">1. 영문 기초</button>
+          <button type="button" data-typing-level="javascript" aria-pressed="false">2. JS 단어</button>
+          <button type="button" data-typing-level="code" aria-pressed="false">3. 짧은 코드</button>
+        </div>
+        <p class="typing-guide"><strong>따라 입력하세요.</strong> 가운데점 <code>·</code>은 스페이스입니다.</p>
+        <div id="typing-prompt" class="typing-prompt" aria-label="입력할 영문"></div>
+        <label for="typing-input">내가 입력하는 곳</label>
+        <textarea id="typing-input" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="위 글자를 천천히 따라 입력하세요."></textarea>
+        <div class="typing-stats" aria-live="polite">
+          <span>정확도 <strong id="typing-accuracy">100%</strong></span>
+          <span>속도 <strong id="typing-speed">0타/분</strong></span>
+          <span id="typing-status">첫 글자부터 시작해 보세요.</span>
+        </div>
+        <div class="typing-actions"><button id="typing-reset" type="button" class="secondary-button">다시 입력</button><button id="typing-next" type="button" class="primary-button" disabled>다음 문장</button></div>
+      </section>
+    </dialog>
+    <p id="navigation-status" class="sr-only" role="status" aria-live="polite"></p>
+  </body>
+</html>

@@ -1,0 +1,2151 @@
+{
+  "id": "recovery-dom-text",
+  "revision": "1",
+  "title": "화면에서 요소 찾고 글 바꾸기",
+  "conceptIds": [
+    "web.dom-text"
+  ],
+  "prerequisites": [
+    "recovery-object-properties"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "conceptIds": [
+        "web.dom-text"
+      ],
+      "prompt": "화면 제목을 바꾸기",
+      "instructions": "화면 제목을 바꾸기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent;",
+      "initialSource": "",
+      "referenceSource": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent;",
+      "invocation": {
+        "signature": "solve(root, selector, text)",
+        "inputsDescription": "root: 화면 요소 묶음, selector: 찾을 선택자, text: 새로 보여 줄 글",
+        "call": "(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"h2\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"오늘 메뉴\");})()",
+        "expected": "오늘 메뉴",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h2\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"오늘 메뉴\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": "오늘 메뉴",
+            "text": "오늘 메뉴",
+            "count": 1
+          }
+        }
+      },
+      "examples": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent;\n(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"h2\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"오늘 메뉴\");})() → \"오늘 메뉴\"",
+      "blocks": [
+        {
+          "blockId": "predict-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "선택자로 화면에서 필요한 요소를 찾아요.",
+          "why": "querySelector는 요소 하나를 찾고 textContent는 그 안에 보이는 글을 바꿔요.",
+          "misconception": "기존 글 대신 새 글을 반환하고 화면에도 표시돼요.",
+          "prediction": {
+            "input": [],
+            "question": "화면 제목을 바꾸기",
+            "answer": "\"오늘 메뉴\"",
+            "explanation": "querySelector는 요소 하나를 찾고 textContent는 그 안에 보이는 글을 바꿔요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h2\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"오늘 메뉴\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "오늘 메뉴",
+                "text": "오늘 메뉴",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "querySelector는 요소 하나를 찾고 textContent는 그 안에 보이는 글을 바꿔요.",
+          "misconception": "기존 글 대신 새 글을 반환하고 화면에도 표시돼요.",
+          "prediction": {
+            "input": [],
+            "question": "화면 제목을 바꾸기",
+            "answer": "\"오늘 메뉴\"",
+            "explanation": "querySelector는 요소 하나를 찾고 textContent는 그 안에 보이는 글을 바꿔요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h2\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"오늘 메뉴\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "오늘 메뉴",
+                "text": "오늘 메뉴",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "querySelector는 요소 하나를 찾고 textContent는 그 안에 보이는 글을 바꿔요.",
+          "misconception": "기존 글 대신 새 글을 반환하고 화면에도 표시돼요.",
+          "prediction": {
+            "input": [],
+            "question": "화면 제목을 바꾸기",
+            "answer": "\"오늘 메뉴\"",
+            "explanation": "querySelector는 요소 하나를 찾고 textContent는 그 안에 보이는 글을 바꿔요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h2\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"오늘 메뉴\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "오늘 메뉴",
+                "text": "오늘 메뉴",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "querySelector는 요소 하나를 찾고 textContent는 그 안에 보이는 글을 바꿔요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "exercise": {
+        "id": "recovery-dom-text-predict-a",
+        "lessonId": "recovery-dom-text",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-predict-a-checks-1",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "root",
+            "selector",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h2\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"오늘 메뉴\"); observe({result,text:target.textContent,count:root.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "document.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(root, selector, text) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-dom-text-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-predict-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "화면 제목을 바꾸기",
+            "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h2\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"오늘 메뉴\"); observe({result,text:target.textContent,count:root.childElementCount});",
+            "expected": {
+              "result": "오늘 메뉴",
+              "text": "오늘 메뉴",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "const target = root.querySelector(\"#missing\");\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "화면 제목을 바꾸기",
+        "answer": "\"오늘 메뉴\"",
+        "explanation": "querySelector는 요소 하나를 찾고 textContent는 그 안에 보이는 글을 바꿔요.",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h2\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"오늘 메뉴\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": "오늘 메뉴",
+            "text": "오늘 메뉴",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "conceptIds": [
+        "web.dom-text"
+      ],
+      "prompt": "선택한 안내문의 글자 수 구하기",
+      "instructions": "선택한 안내문의 글자 수 구하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent.length;",
+      "initialSource": "",
+      "referenceSource": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent.length;",
+      "invocation": {
+        "signature": "solve(root, selector, text)",
+        "inputsDescription": "root: 화면 요소 묶음, selector: 찾을 선택자, text: 새로 보여 줄 글",
+        "call": "(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\".headline\",\"준비 완료\");})()",
+        "expected": 5,
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\".headline\",\"준비 완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": 5,
+            "text": "준비 완료",
+            "count": 1
+          }
+        }
+      },
+      "examples": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent.length;\n(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\".headline\",\"준비 완료\");})() → 5",
+      "blocks": [
+        {
+          "blockId": "predict-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "선택자로 화면에서 필요한 요소를 찾아요.",
+          "why": "textContent를 바꾼 뒤 length로 화면 글의 길이를 구해요.",
+          "misconception": "글자 수를 구하는 값과 화면에 표시되는 문자열은 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "선택한 안내문의 글자 수 구하기",
+            "answer": "5",
+            "explanation": "textContent를 바꾼 뒤 length로 화면 글의 길이를 구해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\".headline\",\"준비 완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": 5,
+                "text": "준비 완료",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "textContent를 바꾼 뒤 length로 화면 글의 길이를 구해요.",
+          "misconception": "글자 수를 구하는 값과 화면에 표시되는 문자열은 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "선택한 안내문의 글자 수 구하기",
+            "answer": "5",
+            "explanation": "textContent를 바꾼 뒤 length로 화면 글의 길이를 구해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\".headline\",\"준비 완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": 5,
+                "text": "준비 완료",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "textContent를 바꾼 뒤 length로 화면 글의 길이를 구해요.",
+          "misconception": "글자 수를 구하는 값과 화면에 표시되는 문자열은 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "선택한 안내문의 글자 수 구하기",
+            "answer": "5",
+            "explanation": "textContent를 바꾼 뒤 length로 화면 글의 길이를 구해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\".headline\",\"준비 완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": 5,
+                "text": "준비 완료",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "textContent를 바꾼 뒤 length로 화면 글의 길이를 구해요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent.length;"
+      ],
+      "exercise": {
+        "id": "recovery-dom-text-predict-b",
+        "lessonId": "recovery-dom-text",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-predict-b-checks-1",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "root",
+            "selector",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\".headline\",\"준비 완료\"); observe({result,text:target.textContent,count:root.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "document.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(root, selector, text) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-dom-text-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-predict-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "선택한 안내문의 글자 수 구하기",
+            "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\".headline\",\"준비 완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+            "expected": {
+              "result": 5,
+              "text": "준비 완료",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "const target = root.querySelector(\"#missing\");\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "선택한 안내문의 글자 수 구하기",
+        "answer": "5",
+        "explanation": "textContent를 바꾼 뒤 length로 화면 글의 길이를 구해요.",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\".headline\",\"준비 완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": 5,
+            "text": "준비 완료",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "conceptIds": [
+        "web.dom-text"
+      ],
+      "prompt": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+      "instructions": "요소를 찾지 못했을 때 안내하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "const target = root.querySelector(selector);\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;",
+      "initialSource": "",
+      "referenceSource": "const target = root.querySelector(selector);\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;",
+      "invocation": {
+        "signature": "solve(root, selector, text)",
+        "inputsDescription": "root: 화면 요소 묶음, selector: 찾을 선택자, text: 새로 보여 줄 글",
+        "call": "(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.textContent=\"처음\";root.append(target);return solve(root,\"#missing\",\"저장했어요\");})()",
+        "expected": "요소를 찾지 못했어요.",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.textContent=\"처음\";root.append(target);const result=submission.solve(root,\"#missing\",\"저장했어요\");observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": "요소를 찾지 못했어요.",
+            "text": "처음",
+            "count": 1
+          }
+        }
+      },
+      "examples": "const target = root.querySelector(selector);\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;\n(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.textContent=\"처음\";root.append(target);return solve(root,\"#missing\",\"저장했어요\");})() → \"요소를 찾지 못했어요.\"",
+      "blocks": [
+        {
+          "blockId": "guided-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "선택자로 화면 요소를 찾습니다.",
+          "why": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+            "answer": "\"요소를 찾지 못했어요.\"",
+            "explanation": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.textContent=\"처음\";root.append(target);const result=submission.solve(root,\"#missing\",\"저장했어요\");observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "요소를 찾지 못했어요.",
+                "text": "처음",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+            "answer": "\"요소를 찾지 못했어요.\"",
+            "explanation": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.textContent=\"처음\";root.append(target);const result=submission.solve(root,\"#missing\",\"저장했어요\");observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "요소를 찾지 못했어요.",
+                "text": "처음",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+            "answer": "\"요소를 찾지 못했어요.\"",
+            "explanation": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.textContent=\"처음\";root.append(target);const result=submission.solve(root,\"#missing\",\"저장했어요\");observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "요소를 찾지 못했어요.",
+                "text": "처음",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+            "answer": "\"요소를 찾지 못했어요.\"",
+            "explanation": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.textContent=\"처음\";root.append(target);const result=submission.solve(root,\"#missing\",\"저장했어요\");observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "요소를 찾지 못했어요.",
+                "text": "처음",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "없는 요소의 textContent를 읽기 전에 찾았는지 확인해요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "const target = root.querySelector(selector);\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "exercise": {
+        "id": "recovery-dom-text-guided-a",
+        "lessonId": "recovery-dom-text",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-guided-a-checks-1-review-fix-review-fix",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "root",
+            "selector",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.textContent=\"처음\";root.append(target);const result=submission.solve(root,\"#missing\",\"저장했어요\");observe({result,text:target.textContent,count:root.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "document.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(root, selector, text) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-dom-text-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-guided-a-checks-1-review-fix-review-fix",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "요소를 찾지 못했을 때 안내하기",
+            "probe": "const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.textContent=\"처음\";root.append(target);const result=submission.solve(root,\"#missing\",\"저장했어요\");observe({result,text:target.textContent,count:root.childElementCount});",
+            "expected": {
+              "result": "요소를 찾지 못했어요.",
+              "text": "처음",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "const target = root.querySelector(\"#missing\");\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "찾지 못한 요소는 안내하고, 찾은 요소는 바꾸기",
+        "answer": "\"요소를 찾지 못했어요.\"",
+        "explanation": "없는 요소의 textContent를 읽기 전에 찾았는지 확인해요.",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.textContent=\"처음\";root.append(target);const result=submission.solve(root,\"#missing\",\"저장했어요\");observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": "요소를 찾지 못했어요.",
+            "text": "처음",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "conceptIds": [
+        "web.dom-text"
+      ],
+      "prompt": "HTML처럼 보이는 글도 글자로 넣기",
+      "instructions": "HTML처럼 보이는 글도 글자로 넣기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn {text: target.textContent, children: target.childElementCount};",
+      "initialSource": "",
+      "referenceSource": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn {text: target.textContent, children: target.childElementCount};",
+      "invocation": {
+        "signature": "solve(root, selector, text)",
+        "inputsDescription": "root: 화면 요소 묶음, selector: 찾을 선택자, text: 새로 보여 줄 글",
+        "call": "(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"<b>완료</b>\");})()",
+        "expected": {
+          "text": "<b>완료</b>",
+          "children": 0
+        },
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"<b>완료</b>\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": {
+              "text": "<b>완료</b>",
+              "children": 0
+            },
+            "text": "<b>완료</b>",
+            "count": 1
+          }
+        }
+      },
+      "examples": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn {text: target.textContent, children: target.childElementCount};\n(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"<b>완료</b>\");})() → {\"text\":\"<b>완료</b>\",\"children\":0}",
+      "blocks": [
+        {
+          "blockId": "guided-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "선택자로 화면에서 필요한 요소를 찾아요.",
+          "why": "textContent는 태그 모양을 가진 문자열도 글자로 취급해요.",
+          "misconception": "이 과제에서는 innerHTML이 아니라 textContent를 사용해요.",
+          "prediction": {
+            "input": [],
+            "question": "HTML처럼 보이는 글도 글자로 넣기",
+            "answer": "{\"text\":\"<b>완료</b>\",\"children\":0}",
+            "explanation": "textContent는 태그 모양을 가진 문자열도 글자로 취급해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"<b>완료</b>\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": {
+                  "text": "<b>완료</b>",
+                  "children": 0
+                },
+                "text": "<b>완료</b>",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "textContent는 태그 모양을 가진 문자열도 글자로 취급해요.",
+          "misconception": "이 과제에서는 innerHTML이 아니라 textContent를 사용해요.",
+          "prediction": {
+            "input": [],
+            "question": "HTML처럼 보이는 글도 글자로 넣기",
+            "answer": "{\"text\":\"<b>완료</b>\",\"children\":0}",
+            "explanation": "textContent는 태그 모양을 가진 문자열도 글자로 취급해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"<b>완료</b>\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": {
+                  "text": "<b>완료</b>",
+                  "children": 0
+                },
+                "text": "<b>완료</b>",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "textContent는 태그 모양을 가진 문자열도 글자로 취급해요.",
+          "misconception": "이 과제에서는 innerHTML이 아니라 textContent를 사용해요.",
+          "prediction": {
+            "input": [],
+            "question": "HTML처럼 보이는 글도 글자로 넣기",
+            "answer": "{\"text\":\"<b>완료</b>\",\"children\":0}",
+            "explanation": "textContent는 태그 모양을 가진 문자열도 글자로 취급해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"<b>완료</b>\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": {
+                  "text": "<b>완료</b>",
+                  "children": 0
+                },
+                "text": "<b>완료</b>",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "textContent는 태그 모양을 가진 문자열도 글자로 취급해요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn {text: target.textContent, children: target.childElementCount};"
+      ],
+      "exercise": {
+        "id": "recovery-dom-text-guided-b",
+        "lessonId": "recovery-dom-text",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-guided-b-checks-1",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "root",
+            "selector",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"<b>완료</b>\"); observe({result,text:target.textContent,count:root.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "document.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(root, selector, text) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-dom-text-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-guided-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "HTML처럼 보이는 글도 글자로 넣기",
+            "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"<b>완료</b>\"); observe({result,text:target.textContent,count:root.childElementCount});",
+            "expected": {
+              "result": {
+                "text": "<b>완료</b>",
+                "children": 0
+              },
+              "text": "<b>완료</b>",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "const target = root.querySelector(\"#missing\");\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "HTML처럼 보이는 글도 글자로 넣기",
+        "answer": "{\"text\":\"<b>완료</b>\",\"children\":0}",
+        "explanation": "textContent는 태그 모양을 가진 문자열도 글자로 취급해요.",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"<b>완료</b>\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": {
+              "text": "<b>완료</b>",
+              "children": 0
+            },
+            "text": "<b>완료</b>",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "conceptIds": [
+        "web.dom-text"
+      ],
+      "prompt": "매개변수로 받은 선택자를 사용하기",
+      "instructions": "매개변수로 받은 선택자를 사용하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent;",
+      "initialSource": "const target = root.querySelector(\"#missing\");\ntarget.textContent = text;\nreturn target.textContent;",
+      "referenceSource": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent;",
+      "invocation": {
+        "signature": "solve(root, selector, text)",
+        "inputsDescription": "root: 화면 요소 묶음, selector: 찾을 선택자, text: 새로 보여 줄 글",
+        "call": "(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"h3\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"기록 완료\");})()",
+        "expected": "기록 완료",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h3\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"기록 완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": "기록 완료",
+            "text": "기록 완료",
+            "count": 1
+          }
+        }
+      },
+      "examples": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent;\n(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"h3\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"기록 완료\");})() → \"기록 완료\"",
+      "blocks": [
+        {
+          "blockId": "repair-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "선택자로 화면 요소를 찾습니다.",
+          "why": "매개변수로 받은 선택자를 사용하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "매개변수로 받은 선택자를 사용하기",
+            "answer": "\"기록 완료\"",
+            "explanation": "매개변수로 받은 선택자를 사용하기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h3\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"기록 완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "기록 완료",
+                "text": "기록 완료",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "매개변수로 받은 선택자를 사용하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "매개변수로 받은 선택자를 사용하기",
+            "answer": "\"기록 완료\"",
+            "explanation": "매개변수로 받은 선택자를 사용하기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h3\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"기록 완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "기록 완료",
+                "text": "기록 완료",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "매개변수로 받은 선택자를 사용하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "매개변수로 받은 선택자를 사용하기",
+            "answer": "\"기록 완료\"",
+            "explanation": "매개변수로 받은 선택자를 사용하기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h3\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"기록 완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "기록 완료",
+                "text": "기록 완료",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "함수 입력 selector가 실제로 요소를 찾는 기준이에요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "const target = root.querySelector(\"#missing\");\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "exercise": {
+        "id": "recovery-dom-text-repair-a",
+        "lessonId": "recovery-dom-text",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-repair-a-checks-1-review-fix-review-fix",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "root",
+            "selector",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h3\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"기록 완료\"); observe({result,text:target.textContent,count:root.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "document.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(root, selector, text) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-dom-text-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-repair-a-checks-1-review-fix-review-fix",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "매개변수로 받은 선택자를 사용하기",
+            "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h3\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"기록 완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+            "expected": {
+              "result": "기록 완료",
+              "text": "기록 완료",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "const target = root.querySelector(\"#missing\");\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "매개변수로 받은 선택자를 사용하기",
+        "answer": "\"기록 완료\"",
+        "explanation": "함수 입력 selector가 실제로 요소를 찾는 기준이에요.",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"h3\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"기록 완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": "기록 완료",
+            "text": "기록 완료",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "conceptIds": [
+        "web.dom-text"
+      ],
+      "prompt": "선택자를 찾지 못해도 안전하게 안내하기",
+      "instructions": "잘못된 선택자 때문에 요소를 찾지 못해도 오류 없이 안내하도록 고치세요.",
+      "source": "const target = root.querySelector(selector);\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;",
+      "initialSource": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent;",
+      "referenceSource": "const target = root.querySelector(selector);\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;",
+      "invocation": {
+        "signature": "solve(root, selector, text)",
+        "inputsDescription": "root: 화면 요소 묶음, selector: 찾을 선택자, text: 새로 보여 줄 글",
+        "call": "(()=>{const root=document.createElement(\"section\");return solve(root,\"#missing\",\"다시 시도\");})()",
+        "expected": "요소를 찾지 못했어요.",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\");const result=submission.solve(root,\"#missing\",\"다시 시도\");observe({result,count:root.childElementCount});",
+          "expected": {
+            "result": "요소를 찾지 못했어요.",
+            "count": 0
+          }
+        }
+      },
+      "examples": "const target = root.querySelector(selector);\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;\n(()=>{const root=document.createElement(\"section\");return solve(root,\"#missing\",\"다시 시도\");})() → \"요소를 찾지 못했어요.\"",
+      "blocks": [
+        {
+          "blockId": "repair-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "선택자로 화면에서 필요한 요소를 찾아요.",
+          "why": "null에 속성을 쓰면 오류가 나므로 먼저 조건을 확인해요.",
+          "misconception": "없는 요소도 오류 대신 안내를 반환해요.",
+          "prediction": {
+            "input": [],
+            "question": "선택자를 찾지 못해도 안전하게 안내하기",
+            "answer": "\"요소를 찾지 못했어요.\"",
+            "explanation": "null에 속성을 쓰면 오류가 나므로 먼저 조건을 확인해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\");const result=submission.solve(root,\"#missing\",\"다시 시도\");observe({result,count:root.childElementCount});",
+              "expected": {
+                "result": "요소를 찾지 못했어요.",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "null에 속성을 쓰면 오류가 나므로 먼저 조건을 확인해요.",
+          "misconception": "없는 요소도 오류 대신 안내를 반환해요.",
+          "prediction": {
+            "input": [],
+            "question": "선택자를 찾지 못해도 안전하게 안내하기",
+            "answer": "\"요소를 찾지 못했어요.\"",
+            "explanation": "null에 속성을 쓰면 오류가 나므로 먼저 조건을 확인해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\");const result=submission.solve(root,\"#missing\",\"다시 시도\");observe({result,count:root.childElementCount});",
+              "expected": {
+                "result": "요소를 찾지 못했어요.",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "null에 속성을 쓰면 오류가 나므로 먼저 조건을 확인해요.",
+          "misconception": "없는 요소도 오류 대신 안내를 반환해요.",
+          "prediction": {
+            "input": [],
+            "question": "선택자를 찾지 못해도 안전하게 안내하기",
+            "answer": "\"요소를 찾지 못했어요.\"",
+            "explanation": "null에 속성을 쓰면 오류가 나므로 먼저 조건을 확인해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\");const result=submission.solve(root,\"#missing\",\"다시 시도\");observe({result,count:root.childElementCount});",
+              "expected": {
+                "result": "요소를 찾지 못했어요.",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "null에 속성을 쓰면 오류가 나므로 먼저 조건을 확인해요.",
+          "misconception": "없는 요소도 오류 대신 안내를 반환해요.",
+          "prediction": {
+            "input": [],
+            "question": "선택자를 찾지 못해도 안전하게 안내하기",
+            "answer": "\"요소를 찾지 못했어요.\"",
+            "explanation": "null에 속성을 쓰면 오류가 나므로 먼저 조건을 확인해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\");const result=submission.solve(root,\"#missing\",\"다시 시도\");observe({result,count:root.childElementCount});",
+              "expected": {
+                "result": "요소를 찾지 못했어요.",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "null에 속성을 쓰면 오류가 나므로 먼저 조건을 확인해요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "const target = root.querySelector(selector);\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "exercise": {
+        "id": "recovery-dom-text-repair-b",
+        "lessonId": "recovery-dom-text",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-repair-b-checks-1",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "root",
+            "selector",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "const root=document.createElement(\"section\");const result=submission.solve(root,\"#missing\",\"다시 시도\");observe({result,count:root.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "document.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(root, selector, text) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-dom-text-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-repair-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "찾지 못한 요소를 안전하게 처리하기",
+            "probe": "const root=document.createElement(\"section\");const result=submission.solve(root,\"#missing\",\"다시 시도\");observe({result,count:root.childElementCount});",
+            "expected": {
+              "result": "요소를 찾지 못했어요.",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "선택자를 찾지 못해도 안전하게 안내하기",
+        "answer": "\"요소를 찾지 못했어요.\"",
+        "explanation": "null에 속성을 쓰면 오류가 나므로 먼저 조건을 확인해요.",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\");const result=submission.solve(root,\"#missing\",\"다시 시도\");observe({result,count:root.childElementCount});",
+          "expected": {
+            "result": "요소를 찾지 못했어요.",
+            "count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "conceptIds": [
+        "web.dom-text"
+      ],
+      "prompt": "찾은 요소의 이전·이후 글 반환하기",
+      "instructions": "찾은 요소의 이전·이후 글 반환하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "const target = root.querySelector(selector);\nconst before = target.textContent;\ntarget.textContent = text;\nreturn {before, after: target.textContent};",
+      "initialSource": "",
+      "referenceSource": "const target = root.querySelector(selector);\nconst before = target.textContent;\ntarget.textContent = text;\nreturn {before, after: target.textContent};",
+      "invocation": {
+        "signature": "solve(root, selector, text)",
+        "inputsDescription": "root: 화면 요소 묶음, selector: 찾을 선택자, text: 새로 보여 줄 글",
+        "call": "(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"최신 상태\");})()",
+        "expected": {
+          "before": "처음",
+          "after": "최신 상태"
+        },
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"최신 상태\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": {
+              "before": "처음",
+              "after": "최신 상태"
+            },
+            "text": "최신 상태",
+            "count": 1
+          }
+        }
+      },
+      "examples": "const target = root.querySelector(selector);\nconst before = target.textContent;\ntarget.textContent = text;\nreturn {before, after: target.textContent};\n(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"최신 상태\");})() → {\"before\":\"처음\",\"after\":\"최신 상태\"}",
+      "blocks": [
+        {
+          "blockId": "transfer-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "선택자로 화면 요소를 찾습니다.",
+          "why": "찾은 요소의 이전·이후 글 반환하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "찾은 요소의 이전·이후 글 반환하기",
+            "answer": "{\"before\":\"처음\",\"after\":\"최신 상태\"}",
+            "explanation": "찾은 요소의 이전·이후 글 반환하기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"최신 상태\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": {
+                  "before": "처음",
+                  "after": "최신 상태"
+                },
+                "text": "최신 상태",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "찾은 요소의 이전·이후 글 반환하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "찾은 요소의 이전·이후 글 반환하기",
+            "answer": "{\"before\":\"처음\",\"after\":\"최신 상태\"}",
+            "explanation": "찾은 요소의 이전·이후 글 반환하기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"최신 상태\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": {
+                  "before": "처음",
+                  "after": "최신 상태"
+                },
+                "text": "최신 상태",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "찾은 요소의 이전·이후 글 반환하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "찾은 요소의 이전·이후 글 반환하기",
+            "answer": "{\"before\":\"처음\",\"after\":\"최신 상태\"}",
+            "explanation": "찾은 요소의 이전·이후 글 반환하기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"최신 상태\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": {
+                  "before": "처음",
+                  "after": "최신 상태"
+                },
+                "text": "최신 상태",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "찾은 요소의 이전·이후 글 반환하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "찾은 요소의 이전·이후 글 반환하기",
+            "answer": "{\"before\":\"처음\",\"after\":\"최신 상태\"}",
+            "explanation": "찾은 요소의 이전·이후 글 반환하기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"최신 상태\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": {
+                  "before": "처음",
+                  "after": "최신 상태"
+                },
+                "text": "최신 상태",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "before는 수정 전에 저장해야 이전 글을 보존해요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "const target = root.querySelector(selector);\nconst before = target.textContent;\ntarget.textContent = text;\nreturn {before, after: target.textContent};"
+      ],
+      "exercise": {
+        "id": "recovery-dom-text-transfer-a",
+        "lessonId": "recovery-dom-text",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-transfer-a-checks-1-review-fix-review-fix",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "root",
+            "selector",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"최신 상태\"); observe({result,text:target.textContent,count:root.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "document.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(root, selector, text) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-dom-text-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-transfer-a-checks-1-review-fix-review-fix",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "찾은 요소의 이전·이후 글 반환하기",
+            "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"최신 상태\"); observe({result,text:target.textContent,count:root.childElementCount});",
+            "expected": {
+              "result": {
+                "before": "처음",
+                "after": "최신 상태"
+              },
+              "text": "최신 상태",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "const target = root.querySelector(\"#missing\");\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "찾은 요소의 이전·이후 글 반환하기",
+        "answer": "{\"before\":\"처음\",\"after\":\"최신 상태\"}",
+        "explanation": "before는 수정 전에 저장해야 이전 글을 보존해요.",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"최신 상태\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": {
+              "before": "처음",
+              "after": "최신 상태"
+            },
+            "text": "최신 상태",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "conceptIds": [
+        "web.dom-text"
+      ],
+      "prompt": "새 글이 비어 있으면 기존 글 유지하기",
+      "instructions": "새 글이 비어 있으면 기존 글 유지하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "const target = root.querySelector(selector);\nif (!target) return \"요소를 찾지 못했어요.\";\nif (text === \"\") return target.textContent;\ntarget.textContent = text;\nreturn target.textContent;",
+      "initialSource": "",
+      "referenceSource": "const target = root.querySelector(selector);\nif (!target) return \"요소를 찾지 못했어요.\";\nif (text === \"\") return target.textContent;\ntarget.textContent = text;\nreturn target.textContent;",
+      "invocation": {
+        "signature": "solve(root, selector, text)",
+        "inputsDescription": "root: 화면 요소 묶음, selector: 찾을 선택자, text: 새로 보여 줄 글",
+        "call": "(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"\");})()",
+        "expected": "처음",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": "처음",
+            "text": "처음",
+            "count": 1
+          }
+        }
+      },
+      "examples": "const target = root.querySelector(selector);\nif (!target) return \"요소를 찾지 못했어요.\";\nif (text === \"\") return target.textContent;\ntarget.textContent = text;\nreturn target.textContent;\n(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"\");})() → \"처음\"",
+      "blocks": [
+        {
+          "blockId": "transfer-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "선택자로 화면에서 필요한 요소를 찾아요.",
+          "why": "요소 확인과 빈 입력 확인 뒤에 실제 변경을 해요.",
+          "misconception": "빈 글을 넣지 말라는 조건은 과제에서 정한 동작이에요.",
+          "prediction": {
+            "input": [],
+            "question": "새 글이 비어 있으면 기존 글 유지하기",
+            "answer": "\"처음\"",
+            "explanation": "요소 확인과 빈 입력 확인 뒤에 실제 변경을 해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "처음",
+                "text": "처음",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "요소 확인과 빈 입력 확인 뒤에 실제 변경을 해요.",
+          "misconception": "빈 글을 넣지 말라는 조건은 과제에서 정한 동작이에요.",
+          "prediction": {
+            "input": [],
+            "question": "새 글이 비어 있으면 기존 글 유지하기",
+            "answer": "\"처음\"",
+            "explanation": "요소 확인과 빈 입력 확인 뒤에 실제 변경을 해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "처음",
+                "text": "처음",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "요소 확인과 빈 입력 확인 뒤에 실제 변경을 해요.",
+          "misconception": "빈 글을 넣지 말라는 조건은 과제에서 정한 동작이에요.",
+          "prediction": {
+            "input": [],
+            "question": "새 글이 비어 있으면 기존 글 유지하기",
+            "answer": "\"처음\"",
+            "explanation": "요소 확인과 빈 입력 확인 뒤에 실제 변경을 해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "처음",
+                "text": "처음",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "요소 확인과 빈 입력 확인 뒤에 실제 변경을 해요.",
+          "misconception": "빈 글을 넣지 말라는 조건은 과제에서 정한 동작이에요.",
+          "prediction": {
+            "input": [],
+            "question": "새 글이 비어 있으면 기존 글 유지하기",
+            "answer": "\"처음\"",
+            "explanation": "요소 확인과 빈 입력 확인 뒤에 실제 변경을 해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "처음",
+                "text": "처음",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "요소 확인과 빈 입력 확인 뒤에 실제 변경을 해요.",
+          "misconception": "빈 글을 넣지 말라는 조건은 과제에서 정한 동작이에요.",
+          "prediction": {
+            "input": [],
+            "question": "새 글이 비어 있으면 기존 글 유지하기",
+            "answer": "\"처음\"",
+            "explanation": "요소 확인과 빈 입력 확인 뒤에 실제 변경을 해요.",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": "처음",
+                "text": "처음",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "요소 확인과 빈 입력 확인 뒤에 실제 변경을 해요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "const target = root.querySelector(selector);\nif (!target) return \"요소를 찾지 못했어요.\";\nif (text === \"\") return target.textContent;\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "exercise": {
+        "id": "recovery-dom-text-transfer-b",
+        "lessonId": "recovery-dom-text",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-transfer-b-checks-1",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "root",
+            "selector",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"\"); observe({result,text:target.textContent,count:root.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "document.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(root, selector, text) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-dom-text-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-transfer-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "새 글이 비어 있으면 기존 글 유지하기",
+            "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"\"); observe({result,text:target.textContent,count:root.childElementCount});",
+            "expected": {
+              "result": "처음",
+              "text": "처음",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "const target = root.querySelector(\"#missing\");\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "새 글이 비어 있으면 기존 글 유지하기",
+        "answer": "\"처음\"",
+        "explanation": "요소 확인과 빈 입력 확인 뒤에 실제 변경을 해요.",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": "처음",
+            "text": "처음",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "conceptIds": [
+        "web.dom-text"
+      ],
+      "prompt": "요소 안 글을 바꾸고 길이 반환하기",
+      "instructions": "요소 안 글을 바꾸고 길이 반환하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent.length;",
+      "initialSource": "",
+      "referenceSource": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent.length;",
+      "invocation": {
+        "signature": "solve(root, selector, text)",
+        "inputsDescription": "root: 화면 요소 묶음, selector: 찾을 선택자, text: 새로 보여 줄 글",
+        "call": "(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"strong\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"완료\");})()",
+        "expected": 2,
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"strong\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": 2,
+            "text": "완료",
+            "count": 1
+          }
+        }
+      },
+      "examples": "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent.length;\n(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"strong\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"완료\");})() → 2",
+      "blocks": [
+        {
+          "blockId": "review-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "선택자로 화면 요소를 찾습니다.",
+          "why": "요소 안 글을 바꾸고 길이 반환하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "요소 안 글을 바꾸고 길이 반환하기",
+            "answer": "2",
+            "explanation": "요소 안 글을 바꾸고 길이 반환하기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"strong\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": 2,
+                "text": "완료",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "요소 안 글을 바꾸고 길이 반환하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "요소 안 글을 바꾸고 길이 반환하기",
+            "answer": "2",
+            "explanation": "요소 안 글을 바꾸고 길이 반환하기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"strong\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": 2,
+                "text": "완료",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "요소 안 글을 바꾸고 길이 반환하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "요소 안 글을 바꾸고 길이 반환하기",
+            "answer": "2",
+            "explanation": "요소 안 글을 바꾸고 길이 반환하기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"strong\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": 2,
+                "text": "완료",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "화면을 바꾸는 줄과 반환값을 정하는 줄을 구분해요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "const target = root.querySelector(selector);\ntarget.textContent = text;\nreturn target.textContent.length;"
+      ],
+      "exercise": {
+        "id": "recovery-dom-text-review-a",
+        "lessonId": "recovery-dom-text",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-review-a-checks-1-review-fix-review-fix",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "root",
+            "selector",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "const root=document.createElement(\"section\"); const target=document.createElement(\"strong\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"완료\"); observe({result,text:target.textContent,count:root.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "document.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(root, selector, text) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-dom-text-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-review-a-checks-1-review-fix-review-fix",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "요소 안 글을 바꾸고 길이 반환하기",
+            "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"strong\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+            "expected": {
+              "result": 2,
+              "text": "완료",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "const target = root.querySelector(\"#missing\");\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "요소 안 글을 바꾸고 길이 반환하기",
+        "answer": "2",
+        "explanation": "화면을 바꾸는 줄과 반환값을 정하는 줄을 구분해요.",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"strong\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"완료\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": 2,
+            "text": "완료",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "conceptIds": [
+        "web.dom-text"
+      ],
+      "prompt": "요소가 있는지 true 또는 false로 알려주기",
+      "instructions": "요소가 있는지 true 또는 false로 알려주기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "const target = root.querySelector(selector);\nif (!target) return false;\ntarget.textContent = text;\nreturn true;",
+      "initialSource": "",
+      "referenceSource": "const target = root.querySelector(selector);\nif (!target) return false;\ntarget.textContent = text;\nreturn true;",
+      "invocation": {
+        "signature": "solve(root, selector, text)",
+        "inputsDescription": "root: 화면 요소 묶음, selector: 찾을 선택자, text: 새로 보여 줄 글",
+        "call": "(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"확인\");})()",
+        "expected": true,
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"확인\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": true,
+            "text": "확인",
+            "count": 1
+          }
+        }
+      },
+      "examples": "const target = root.querySelector(selector);\nif (!target) return false;\ntarget.textContent = text;\nreturn true;\n(()=>{const root=document.createElement(\"section\");const target=document.createElement(\"p\");target.id=\"target\";target.className=\"headline\";target.textContent=\"처음\";root.append(target);return solve(root,\"#target\",\"확인\");})() → true",
+      "blocks": [
+        {
+          "blockId": "review-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "선택자로 화면 요소를 찾습니다.",
+          "why": "요소가 있는지 true 또는 false로 알려주기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "요소가 있는지 true 또는 false로 알려주기",
+            "answer": "true",
+            "explanation": "요소가 있는지 true 또는 false로 알려주기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"확인\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": true,
+                "text": "확인",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "요소가 있는지 true 또는 false로 알려주기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "요소가 있는지 true 또는 false로 알려주기",
+            "answer": "true",
+            "explanation": "요소가 있는지 true 또는 false로 알려주기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"확인\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": true,
+                "text": "확인",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "요소가 있는지 true 또는 false로 알려주기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "요소가 있는지 true 또는 false로 알려주기",
+            "answer": "true",
+            "explanation": "요소가 있는지 true 또는 false로 알려주기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"확인\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": true,
+                "text": "확인",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.dom-text"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "요소가 있는지 true 또는 false로 알려주기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "요소가 있는지 true 또는 false로 알려주기",
+            "answer": "true",
+            "explanation": "요소가 있는지 true 또는 false로 알려주기",
+            "observation": {
+              "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"확인\"); observe({result,text:target.textContent,count:root.childElementCount});",
+              "expected": {
+                "result": true,
+                "text": "확인",
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "먼저 찾고 성공한 경로와 실패 경로를 나눠요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "const target = root.querySelector(selector);\nif (!target) return false;\ntarget.textContent = text;\nreturn true;"
+      ],
+      "exercise": {
+        "id": "recovery-dom-text-review-b",
+        "lessonId": "recovery-dom-text",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-review-b-checks-1-review-fix-review-fix",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "root",
+            "selector",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"확인\"); observe({result,text:target.textContent,count:root.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "document.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(root, selector, text) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-dom-text-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-dom-text-review-b-checks-1-review-fix-review-fix",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "요소가 있는지 true 또는 false로 알려주기",
+            "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"확인\"); observe({result,text:target.textContent,count:root.childElementCount});",
+            "expected": {
+              "result": true,
+              "text": "확인",
+              "count": 1
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "const target = root.querySelector(\"#missing\");\nif (!target) return \"요소를 찾지 못했어요.\";\ntarget.textContent = text;\nreturn target.textContent;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "요소가 있는지 true 또는 false로 알려주기",
+        "answer": "true",
+        "explanation": "먼저 찾고 성공한 경로와 실패 경로를 나눠요.",
+        "observation": {
+          "probe": "const root=document.createElement(\"section\"); const target=document.createElement(\"p\"); target.id=\"target\"; target.className=\"headline\"; target.textContent=\"처음\"; root.append(target); const result=submission.solve(root,\"#target\",\"확인\"); observe({result,text:target.textContent,count:root.childElementCount});",
+          "expected": {
+            "result": true,
+            "text": "확인",
+            "count": 1
+          }
+        }
+      }
+    }
+  ]
+}

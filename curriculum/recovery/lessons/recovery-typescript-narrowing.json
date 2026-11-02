@@ -1,0 +1,1738 @@
+{
+  "id": "recovery-typescript-narrowing",
+  "track": "typescript",
+  "revision": "1",
+  "title": "Union 타입과 조건으로 좁히기",
+  "conceptIds": [
+    "typescript.narrowing"
+  ],
+  "prerequisites": [
+    "recovery-cart-summary"
+  ],
+  "officialSource": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+  "stages": [
+    {
+      "id": "stage-1",
+      "kind": "predict",
+      "variantId": "predict-a",
+      "title": "결과 먼저 생각하기"
+    },
+    {
+      "id": "stage-2",
+      "kind": "predict",
+      "variantId": "predict-b",
+      "title": "다른 예로 확인하기"
+    },
+    {
+      "id": "stage-3",
+      "kind": "guided",
+      "variantId": "guided-a",
+      "title": "예제 따라 쓰기"
+    },
+    {
+      "id": "stage-4",
+      "kind": "guided",
+      "variantId": "guided-b",
+      "title": "코드 연결하기"
+    },
+    {
+      "id": "stage-5",
+      "kind": "repair",
+      "variantId": "repair-a",
+      "title": "잘못된 타입 고치기"
+    },
+    {
+      "id": "stage-6",
+      "kind": "repair",
+      "variantId": "repair-b",
+      "title": "다시 고쳐 보기"
+    },
+    {
+      "id": "stage-7",
+      "kind": "independent",
+      "variantId": "independent-a",
+      "title": "새 문제 적용하기"
+    },
+    {
+      "id": "stage-8",
+      "kind": "independent",
+      "variantId": "independent-b",
+      "title": "혼자 다시 써 보기"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "prompt": "typeof로 문자열과 숫자 구분하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function describe(value: string | number): string {\n  if (typeof value === \"number\") return value.toFixed(0);\n  return value.toUpperCase();\n}",
+      "initialSource": "",
+      "referenceSource": "function describe(value: string | number): string {\n  if (typeof value === \"number\") return value.toFixed(0);\n  return value.toUpperCase();\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "typeof로 문자열과 숫자 구분하기",
+        "expected": "문자열 또는 숫자"
+      },
+      "examples": "function describe(value: string | number): string {\n  if (typeof value === \"number\") return value.toFixed(0);\n  return value.toUpperCase();\n}",
+      "blocks": [
+        {
+          "blockId": "predict-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "typeof로 문자열과 숫자 구분하기",
+            "answer": "문자열 또는 숫자",
+            "explanation": "문자열 또는 숫자처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "조건을 확인한 뒤 이 분기 안에서 사용할 수 있는 타입을 좁힙니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "typeof로 문자열과 숫자 구분하기",
+            "answer": "문자열 또는 숫자",
+            "explanation": "문자열 또는 숫자처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "typeof로 문자열과 숫자 구분하기",
+            "answer": "문자열 또는 숫자",
+            "explanation": "문자열 또는 숫자처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "typeof로 문자열과 숫자 구분하기",
+            "answer": "문자열 또는 숫자",
+            "explanation": "문자열 또는 숫자처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 Union 타입과 조건으로 좁히기이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function describe(value: string | number): string {\n  if (typeof value === \"number\") return value.toFixed(0);\n  return value.toUpperCase();\n}"
+      ],
+      "exampleSource": "function describe(value: string | number): string {\n  if (typeof value === \"number\") return value.toFixed(0);\n  return value.toUpperCase();\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-narrowing-predict-a",
+        "lessonId": "recovery-typescript-narrowing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-predict-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function describe(value: string | number): string {\n  if (typeof value === \"number\") return value.toFixed(0);\n  return value.toUpperCase();\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-narrowing-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-predict-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "typeof로 문자열과 숫자 구분하기",
+        "answer": "문자열 또는 숫자",
+        "explanation": "Union 타입과 조건으로 좁히기 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "prompt": "null이 아닌 뒤에 값 사용하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function showName(name: string | null): string {\n  if (name === null) return \"이름 없음\";\n  return name.toUpperCase();\n}",
+      "initialSource": "",
+      "referenceSource": "function showName(name: string | null): string {\n  if (name === null) return \"이름 없음\";\n  return name.toUpperCase();\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "null이 아닌 뒤에 값 사용하기",
+        "expected": "null 제외한 string"
+      },
+      "examples": "function showName(name: string | null): string {\n  if (name === null) return \"이름 없음\";\n  return name.toUpperCase();\n}",
+      "blocks": [
+        {
+          "blockId": "predict-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "null이 아닌 뒤에 값 사용하기",
+            "answer": "null 제외한 string",
+            "explanation": "null 제외한 string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "조건을 확인한 뒤 이 분기 안에서 사용할 수 있는 타입을 좁힙니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "null이 아닌 뒤에 값 사용하기",
+            "answer": "null 제외한 string",
+            "explanation": "null 제외한 string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "null이 아닌 뒤에 값 사용하기",
+            "answer": "null 제외한 string",
+            "explanation": "null 제외한 string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "null이 아닌 뒤에 값 사용하기",
+            "answer": "null 제외한 string",
+            "explanation": "null 제외한 string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 Union 타입과 조건으로 좁히기이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function showName(name: string | null): string {\n  if (name === null) return \"이름 없음\";\n  return name.toUpperCase();\n}"
+      ],
+      "exampleSource": "function showName(name: string | null): string {\n  if (name === null) return \"이름 없음\";\n  return name.toUpperCase();\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-narrowing-predict-b",
+        "lessonId": "recovery-typescript-narrowing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-predict-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function showName(name: string | null): string {\n  if (name === null) return \"이름 없음\";\n  return name.toUpperCase();\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-narrowing-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-predict-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "null이 아닌 뒤에 값 사용하기",
+        "answer": "null 제외한 string",
+        "explanation": "Union 타입과 조건으로 좁히기 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "prompt": "상태 이름으로 결과 모양 구분하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type Result = { ok: true; data: string } | { ok: false; message: string };\nfunction message(result: Result): string {\n  if (result.ok) return result.data;\n  return result.message;\n}",
+      "initialSource": "",
+      "referenceSource": "type Result = { ok: true; data: string } | { ok: false; message: string };\nfunction message(result: Result): string {\n  if (result.ok) return result.data;\n  return result.message;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "상태 이름으로 결과 모양 구분하기",
+        "expected": "Result"
+      },
+      "examples": "type Result = { ok: true; data: string } | { ok: false; message: string };\nfunction message(result: Result): string {\n  if (result.ok) return result.data;\n  return result.message;\n}",
+      "blocks": [
+        {
+          "blockId": "guided-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "상태 이름으로 결과 모양 구분하기",
+            "answer": "Result",
+            "explanation": "Result처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "상태 이름으로 결과 모양 구분하기",
+            "answer": "Result",
+            "explanation": "Result처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "조건을 확인한 뒤 이 분기 안에서 사용할 수 있는 타입을 좁힙니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "상태 이름으로 결과 모양 구분하기",
+            "answer": "Result",
+            "explanation": "Result처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "상태 이름으로 결과 모양 구분하기",
+            "answer": "Result",
+            "explanation": "Result처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-a-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "상태 이름으로 결과 모양 구분하기",
+            "answer": "Result",
+            "explanation": "Result처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 Union 타입과 조건으로 좁히기이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type Result = { ok: true; data: string } | { ok: false; message: string };\nfunction message(result: Result): string {\n  if (result.ok) return result.data;\n  return result.message;\n}"
+      ],
+      "exampleSource": "type Result = { ok: true; data: string } | { ok: false; message: string };\nfunction message(result: Result): string {\n  if (result.ok) return result.data;\n  return result.message;\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-narrowing-guided-a",
+        "lessonId": "recovery-typescript-narrowing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-guided-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type Result = { ok: true; data: string } | { ok: false; message: string };\nfunction message(result: Result): string {\n  if (result.ok) return result.data;\n  return result.message;\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-narrowing-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-guided-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "상태 이름으로 결과 모양 구분하기",
+        "answer": "Result",
+        "explanation": "Union 타입과 조건으로 좁히기 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "prompt": "선택 속성이 있는지 확인하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type User = { name: string; nickname?: string };\nfunction label(user: User): string {\n  if (user.nickname) return user.nickname;\n  return user.name;\n}",
+      "initialSource": "",
+      "referenceSource": "type User = { name: string; nickname?: string };\nfunction label(user: User): string {\n  if (user.nickname) return user.nickname;\n  return user.name;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "선택 속성이 있는지 확인하기",
+        "expected": "User"
+      },
+      "examples": "type User = { name: string; nickname?: string };\nfunction label(user: User): string {\n  if (user.nickname) return user.nickname;\n  return user.name;\n}",
+      "blocks": [
+        {
+          "blockId": "guided-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택 속성이 있는지 확인하기",
+            "answer": "User",
+            "explanation": "User처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택 속성이 있는지 확인하기",
+            "answer": "User",
+            "explanation": "User처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "조건을 확인한 뒤 이 분기 안에서 사용할 수 있는 타입을 좁힙니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택 속성이 있는지 확인하기",
+            "answer": "User",
+            "explanation": "User처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택 속성이 있는지 확인하기",
+            "answer": "User",
+            "explanation": "User처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-b-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택 속성이 있는지 확인하기",
+            "answer": "User",
+            "explanation": "User처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 Union 타입과 조건으로 좁히기이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type User = { name: string; nickname?: string };\nfunction label(user: User): string {\n  if (user.nickname) return user.nickname;\n  return user.name;\n}"
+      ],
+      "exampleSource": "type User = { name: string; nickname?: string };\nfunction label(user: User): string {\n  if (user.nickname) return user.nickname;\n  return user.name;\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-narrowing-guided-b",
+        "lessonId": "recovery-typescript-narrowing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-guided-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type User = { name: string; nickname?: string };\nfunction label(user: User): string {\n  if (user.nickname) return user.nickname;\n  return user.name;\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-narrowing-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-guided-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "선택 속성이 있는지 확인하기",
+        "answer": "User",
+        "explanation": "Union 타입과 조건으로 좁히기 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "prompt": "배열인지 확인한 뒤 원소 읽기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function first(value: string | string[]): string {\n  if (Array.isArray(value)) return value[0] ?? \"\";\n  return value;\n}",
+      "initialSource": "function first(value: any | string[]): string {\n  if (Array.isArray(value)) return value[0] ?? \"\";\n  return value;\n}",
+      "referenceSource": "function first(value: string | string[]): string {\n  if (Array.isArray(value)) return value[0] ?? \"\";\n  return value;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "배열인지 확인한 뒤 원소 읽기",
+        "expected": "string"
+      },
+      "examples": "function first(value: string | string[]): string {\n  if (Array.isArray(value)) return value[0] ?? \"\";\n  return value;\n}",
+      "blocks": [
+        {
+          "blockId": "repair-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "배열인지 확인한 뒤 원소 읽기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "조건을 확인한 뒤 이 분기 안에서 사용할 수 있는 타입을 좁힙니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "배열인지 확인한 뒤 원소 읽기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "배열인지 확인한 뒤 원소 읽기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "배열인지 확인한 뒤 원소 읽기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 Union 타입과 조건으로 좁히기이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function first(value: string | string[]): string {\n  if (Array.isArray(value)) return value[0] ?? \"\";\n  return value;\n}"
+      ],
+      "exampleSource": "function first(value: string | string[]): string {\n  if (Array.isArray(value)) return value[0] ?? \"\";\n  return value;\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-narrowing-repair-a",
+        "lessonId": "recovery-typescript-narrowing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-repair-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function first(value: string | string[]): string {\n  if (Array.isArray(value)) return value[0] ?? \"\";\n  return value;\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        "editable": {
+          "initialBody": "function first(value: any | string[]): string {\n  if (Array.isArray(value)) return value[0] ?? \"\";\n  return value;\n}"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-narrowing-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-repair-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "function first(value: any | string[]): string {\n  if (Array.isArray(value)) return value[0] ?? \"\";\n  return value;\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "배열인지 확인한 뒤 원소 읽기",
+        "answer": "string",
+        "explanation": "Union 타입과 조건으로 좁히기 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "prompt": "unknown 값의 타입 확인하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function toText(value: unknown): string {\n  if (typeof value === \"string\") return value;\n  return \"문자열 아님\";\n}",
+      "initialSource": "function toText(value: unknown): any {\n  if (typeof value === \"string\") return value;\n  return \"문자열 아님\";\n}",
+      "referenceSource": "function toText(value: unknown): string {\n  if (typeof value === \"string\") return value;\n  return \"문자열 아님\";\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "unknown 값의 타입 확인하기",
+        "expected": "string"
+      },
+      "examples": "function toText(value: unknown): string {\n  if (typeof value === \"string\") return value;\n  return \"문자열 아님\";\n}",
+      "blocks": [
+        {
+          "blockId": "repair-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "unknown 값의 타입 확인하기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "조건을 확인한 뒤 이 분기 안에서 사용할 수 있는 타입을 좁힙니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "unknown 값의 타입 확인하기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "unknown 값의 타입 확인하기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "unknown 값의 타입 확인하기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 Union 타입과 조건으로 좁히기이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function toText(value: unknown): string {\n  if (typeof value === \"string\") return value;\n  return \"문자열 아님\";\n}"
+      ],
+      "exampleSource": "function toText(value: unknown): string {\n  if (typeof value === \"string\") return value;\n  return \"문자열 아님\";\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-narrowing-repair-b",
+        "lessonId": "recovery-typescript-narrowing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-repair-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function toText(value: unknown): string {\n  if (typeof value === \"string\") return value;\n  return \"문자열 아님\";\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        "editable": {
+          "initialBody": "function toText(value: unknown): any {\n  if (typeof value === \"string\") return value;\n  return \"문자열 아님\";\n}"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-narrowing-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-repair-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "function toText(value: unknown): any {\n  if (typeof value === \"string\") return value;\n  return \"문자열 아님\";\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "unknown 값의 타입 확인하기",
+        "answer": "string",
+        "explanation": "Union 타입과 조건으로 좁히기 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "independent-a",
+      "kind": "independent",
+      "prompt": "두 객체 모양을 공통 속성으로 구분하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type Cat = { kind: \"cat\"; meow: () => string };\ntype Dog = { kind: \"dog\"; bark: () => string };\nfunction speak(pet: Cat | Dog): string {\n  if (pet.kind === \"cat\") return pet.meow();\n  return pet.bark();\n}",
+      "initialSource": "",
+      "referenceSource": "type Cat = { kind: \"cat\"; meow: () => string };\ntype Dog = { kind: \"dog\"; bark: () => string };\nfunction speak(pet: Cat | Dog): string {\n  if (pet.kind === \"cat\") return pet.meow();\n  return pet.bark();\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "두 객체 모양을 공통 속성으로 구분하기",
+        "expected": "Cat 또는 Dog"
+      },
+      "examples": "type Cat = { kind: \"cat\"; meow: () => string };\ntype Dog = { kind: \"dog\"; bark: () => string };\nfunction speak(pet: Cat | Dog): string {\n  if (pet.kind === \"cat\") return pet.meow();\n  return pet.bark();\n}",
+      "blocks": [
+        {
+          "blockId": "independent-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "두 객체 모양을 공통 속성으로 구분하기",
+            "answer": "Cat 또는 Dog",
+            "explanation": "Cat 또는 Dog처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "두 객체 모양을 공통 속성으로 구분하기",
+            "answer": "Cat 또는 Dog",
+            "explanation": "Cat 또는 Dog처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "두 객체 모양을 공통 속성으로 구분하기",
+            "answer": "Cat 또는 Dog",
+            "explanation": "Cat 또는 Dog처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "조건을 확인한 뒤 이 분기 안에서 사용할 수 있는 타입을 좁힙니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "두 객체 모양을 공통 속성으로 구분하기",
+            "answer": "Cat 또는 Dog",
+            "explanation": "Cat 또는 Dog처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-a-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "두 객체 모양을 공통 속성으로 구분하기",
+            "answer": "Cat 또는 Dog",
+            "explanation": "Cat 또는 Dog처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-a-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "두 객체 모양을 공통 속성으로 구분하기",
+            "answer": "Cat 또는 Dog",
+            "explanation": "Cat 또는 Dog처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 Union 타입과 조건으로 좁히기이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type Cat = { kind: \"cat\"; meow: () => string };\ntype Dog = { kind: \"dog\"; bark: () => string };\nfunction speak(pet: Cat | Dog): string {\n  if (pet.kind === \"cat\") return pet.meow();\n  return pet.bark();\n}"
+      ],
+      "exampleSource": "type Cat = { kind: \"cat\"; meow: () => string };\ntype Dog = { kind: \"dog\"; bark: () => string };\nfunction speak(pet: Cat | Dog): string {\n  if (pet.kind === \"cat\") return pet.meow();\n  return pet.bark();\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-narrowing-independent-a",
+        "lessonId": "recovery-typescript-narrowing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-independent-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type Cat = { kind: \"cat\"; meow: () => string };\ntype Dog = { kind: \"dog\"; bark: () => string };\nfunction speak(pet: Cat | Dog): string {\n  if (pet.kind === \"cat\") return pet.meow();\n  return pet.bark();\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-narrowing-independent-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-independent-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "두 객체 모양을 공통 속성으로 구분하기",
+        "answer": "Cat 또는 Dog",
+        "explanation": "Union 타입과 조건으로 좁히기 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "independent-b",
+      "kind": "independent",
+      "prompt": "문자열 값의 선택지를 제한하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type Status = \"loading\" | \"success\" | \"error\";\nfunction isDone(status: Status): boolean {\n  return status === \"success\" || status === \"error\";\n}",
+      "initialSource": "",
+      "referenceSource": "type Status = \"loading\" | \"success\" | \"error\";\nfunction isDone(status: Status): boolean {\n  return status === \"success\" || status === \"error\";\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "문자열 값의 선택지를 제한하기",
+        "expected": "Status"
+      },
+      "examples": "type Status = \"loading\" | \"success\" | \"error\";\nfunction isDone(status: Status): boolean {\n  return status === \"success\" || status === \"error\";\n}",
+      "blocks": [
+        {
+          "blockId": "independent-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "문자열 값의 선택지를 제한하기",
+            "answer": "Status",
+            "explanation": "Status처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "문자열 값의 선택지를 제한하기",
+            "answer": "Status",
+            "explanation": "Status처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "문자열 값의 선택지를 제한하기",
+            "answer": "Status",
+            "explanation": "Status처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "문자열 값의 선택지를 제한하기",
+            "answer": "Status",
+            "explanation": "Status처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 Union 타입과 조건으로 좁히기이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type Status = \"loading\" | \"success\" | \"error\";\nfunction isDone(status: Status): boolean {\n  return status === \"success\" || status === \"error\";\n}"
+      ],
+      "exampleSource": "type Status = \"loading\" | \"success\" | \"error\";\nfunction isDone(status: Status): boolean {\n  return status === \"success\" || status === \"error\";\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-narrowing-independent-b",
+        "lessonId": "recovery-typescript-narrowing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-independent-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type Status = \"loading\" | \"success\" | \"error\";\nfunction isDone(status: Status): boolean {\n  return status === \"success\" || status === \"error\";\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-narrowing-independent-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-independent-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "문자열 값의 선택지를 제한하기",
+        "answer": "Status",
+        "explanation": "Union 타입과 조건으로 좁히기 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "prompt": "입력값을 조건으로 안전하게 다루기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function lengthOf(value: unknown): number {\n  if (typeof value === \"string\") return value.length;\n  return 0;\n}",
+      "initialSource": "",
+      "referenceSource": "function lengthOf(value: unknown): number {\n  if (typeof value === \"string\") return value.length;\n  return 0;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "입력값을 조건으로 안전하게 다루기",
+        "expected": "unknown"
+      },
+      "examples": "function lengthOf(value: unknown): number {\n  if (typeof value === \"string\") return value.length;\n  return 0;\n}",
+      "blocks": [
+        {
+          "blockId": "review-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력값을 조건으로 안전하게 다루기",
+            "answer": "unknown",
+            "explanation": "unknown처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "조건을 확인한 뒤 이 분기 안에서 사용할 수 있는 타입을 좁힙니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력값을 조건으로 안전하게 다루기",
+            "answer": "unknown",
+            "explanation": "unknown처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력값을 조건으로 안전하게 다루기",
+            "answer": "unknown",
+            "explanation": "unknown처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력값을 조건으로 안전하게 다루기",
+            "answer": "unknown",
+            "explanation": "unknown처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 Union 타입과 조건으로 좁히기이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function lengthOf(value: unknown): number {\n  if (typeof value === \"string\") return value.length;\n  return 0;\n}"
+      ],
+      "exampleSource": "function lengthOf(value: unknown): number {\n  if (typeof value === \"string\") return value.length;\n  return 0;\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-narrowing-review-a",
+        "lessonId": "recovery-typescript-narrowing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-review-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function lengthOf(value: unknown): number {\n  if (typeof value === \"string\") return value.length;\n  return 0;\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-narrowing-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-review-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "입력값을 조건으로 안전하게 다루기",
+        "answer": "unknown",
+        "explanation": "Union 타입과 조건으로 좁히기 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "prompt": "null 확인 뒤 기본 문구 고르기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function greeting(name: string | null): string {\n  return name === null ? \"안녕하세요\" : `안녕하세요, ${name}`;\n}",
+      "initialSource": "",
+      "referenceSource": "function greeting(name: string | null): string {\n  return name === null ? \"안녕하세요\" : `안녕하세요, ${name}`;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "null 확인 뒤 기본 문구 고르기",
+        "expected": "string | null"
+      },
+      "examples": "function greeting(name: string | null): string {\n  return name === null ? \"안녕하세요\" : `안녕하세요, ${name}`;\n}",
+      "blocks": [
+        {
+          "blockId": "review-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "null 확인 뒤 기본 문구 고르기",
+            "answer": "string | null",
+            "explanation": "string | null처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "null 확인 뒤 기본 문구 고르기",
+            "answer": "string | null",
+            "explanation": "string | null처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.narrowing"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "Union 타입과 조건으로 좁히기에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "null 확인 뒤 기본 문구 고르기",
+            "answer": "string | null",
+            "explanation": "string | null처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 Union 타입과 조건으로 좁히기이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function greeting(name: string | null): string {\n  return name === null ? \"안녕하세요\" : `안녕하세요, ${name}`;\n}"
+      ],
+      "exampleSource": "function greeting(name: string | null): string {\n  return name === null ? \"안녕하세요\" : `안녕하세요, ${name}`;\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-narrowing-review-b",
+        "lessonId": "recovery-typescript-narrowing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-review-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function greeting(name: string | null): string {\n  return name === null ? \"안녕하세요\" : `안녕하세요, ${name}`;\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-narrowing-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-narrowing-review-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "null 확인 뒤 기본 문구 고르기",
+        "answer": "string | null",
+        "explanation": "Union 타입과 조건으로 좁히기 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    }
+  ]
+}

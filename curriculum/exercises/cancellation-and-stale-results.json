@@ -1,0 +1,75 @@
+{
+  "id": "cancellation-and-stale-results-exercise",
+  "lessonId": "cancellation-and-stale-results",
+  "contentRevision": "draft-1",
+  "graderRevision": "cancellation-and-stale-results-checks-v1",
+  "mode": "body",
+  "instructions": [
+    "`await createLatestController(loader, onCommit, onError)`는 `start(query)`, `cancel()`, `getState()` 메서드를 가진 객체를 제공한다. `loader(query, signal)`는 값이나 Promise를 반환하며 예외를 던질 수도 있다. 나머지 두 콜백은 예외를 던지지 않는다고 가정한다.",
+    "`generation`의 초기값은 0이다. `start()`는 이 값을 1 증가시키고, 새 AbortController를 현재 작업으로 등록한 뒤 이전 작업을 취소한다. 이어 새 작업의 `signal`로 `loader`를 한 번 호출한다. 취소 리스너가 다시 `start()`를 호출하는 경우에는 아래 재진입 조건을 지킨다.",
+    "`loader`가 완료되었을 때 자신의 `generation`이 최신이고 `signal.aborted`가 `false`이면, `onCommit(value, query)` 또는 `onError(reason, query)`를 한 번 호출한다. 원래 값과 실패 이유를 보존한다.",
+    "`start()`가 반환한 Promise는 정상 결과를 반영하면 `'committed'`, 현재 작업의 오류를 반영하면 `'failed'`, 오래되었거나 취소된 결과라면 `'stale'`로 이행한다. 오래된 작업의 거부도 처리하여 처리되지 않은 거부가 남지 않게 한다.",
+    "`cancel()`은 `generation`을 1 증가시키고 현재 작업을 비활성으로 바꾼 뒤 취소 신호를 보낸다. 동기 취소 리스너가 새 작업을 시작하지 않으면 `pending`은 `false`다. 리스너가 새 작업을 시작했다면 그 작업의 `pending: true`를 보존한다. 취소 후에도 `start()`를 다시 사용할 수 있다.",
+    "`getState()`는 새 `{ generation, pending }` 객체를 반환한다. 최신 작업이 완료되면 `pending`은 `false`다. 이전 작업의 `finally`가 새 작업의 상태를 지우면 안 된다. 이미 완료된 과거 작업을 다시 취소할 필요는 없다.",
+    "AbortController는 DOM 표준에 정의된 호스트 API다. `loader`가 취소 신호를 무시하더라도 작업 ID로 오래된 성공과 실패를 걸러야 한다. 이 과제가 물리적인 네트워크 중단까지 강제하는 것은 아니다.",
+    "`abort` 리스너는 동기 실행되므로 리스너 안에서 `start()`가 다시 호출될 수 있다. 새 controller를 현재 작업으로 먼저 등록한 뒤 이전 controller를 취소한다. 오래된 호출이 재진입한 최신 작업의 상태를 덮어쓰지 않게 한다. 최신 작업까지 완료되면 `pending`은 `false`가 된다."
+  ],
+  "template": "export async function createLatestController(loader, onCommit, onError) {\n  // TODO: 수업의 입력·완료·실패 계약을 구현하세요.\n}\n",
+  "profileId": "ecmascript-2026",
+  "profileByVersion": {
+    "ES2026": "ecmascript-2026"
+  },
+  "files": [
+    {
+      "id": "main",
+      "path": "starter/cancellation-and-stale-results.mjs",
+      "editable": true
+    }
+  ],
+  "testFiles": [],
+  "behaviorCriteria": [
+    "최초 상태·값 반영·완료 상태를 유지",
+    "A/B 응답 역전에서 최신 성공만 반영",
+    "취소를 무시한 오래된 실패도 반영하지 않는다",
+    "취소 후 완료를 무시하고 새 작업으로 재시작",
+    "현재 작업의 throw/rejection 원인만 오류 콜백에 전달",
+    "실제 abort 이벤트로 거부한 이전 작업도 stale 처리",
+    "상태 조회 결과를 변경해도 내부 generation이 보존"
+  ],
+  "rubric": [
+    "실제 AbortSignal 전달",
+    "generation 기반 성공·실패 차단",
+    "취소·재시작·pending 정합성"
+  ],
+  "executionVerified": true,
+  "requiredFeatures": [
+    "Promise",
+    "AbortController"
+  ],
+  "runner": {
+    "kind": "function-body",
+    "exportName": "createLatestController",
+    "parameters": [
+      "loader",
+      "onCommit",
+      "onError"
+    ],
+    "async": true
+  },
+  "editable": {
+    "prefix": "export async function createLatestController(loader, onCommit, onError) {\n",
+    "suffix": "\n}\n",
+    "initialBody": "  // TODO: 수업의 입력·완료·실패 계약을 구현하세요."
+  },
+  "graderFile": "curriculum/checks/cancellation-and-stale-results.json",
+  "referenceFile": "reference/cancellation-and-stale-results.mjs",
+  "incorrectFile": "reference/incorrect/cancellation-and-stale-results.mjs",
+  "exampleFile": "curriculum/examples/cancellation-and-stale-results.mjs",
+  "exampleExpectedLogs": [
+    "B committed",
+    "A stale",
+    "A-aborted true",
+    "commit:B:new"
+  ],
+  "verificationRecord": "docs/execution/cancellation-and-stale-results-exercise.json"
+}

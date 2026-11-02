@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-23",
+  "scope": "approved recovery pilot implementation; local macOS arm64 install only",
+  "build": {
+    "build": "r19",
+    "version": "0.1.1",
+    "sourceDirty": true,
+    "zipSha256": "8e71876265755d5f9aebfe72a93cef2932b210c9c4dcf8dd87dd1dccd47ff741",
+    "zipBytes": 41104681,
+    "bundleFiles": 472,
+    "zipExtractedFilesMatch": true,
+    "installedBundleFilesMatch": true,
+    "productionSourceFiles": 464,
+    "productionSourceMatchesInstalled": true,
+    "productionSourceFingerprint": "31f70c50c9168fd461326044d66d0f5727c1b31e85a1080381dd7f9e0309f5e5"
+  },
+  "checks": {
+    "fullCheck": {
+      "tests": 367,
+      "passed": 365,
+      "skipped": 2,
+      "failed": 0,
+      "syntax": 335
+    },
+    "recoveryFinal": {
+      "tests": 20,
+      "passed": 20
+    },
+    "content": {
+      "lessons": 6,
+      "variants": 76,
+      "checks": 144,
+      "observationBlocks": 223,
+      "wrongAnswers": 79,
+      "alternatives": 14
+    },
+    "browser": {
+      "submissions": 169,
+      "references": 76,
+      "incorrect": 79,
+      "alternatives": 14,
+      "structureRejected": 13,
+      "passed": true
+    },
+    "meaningReview": {
+      "guidedExamples": 7,
+      "predictionExamples": 12,
+      "blocks": 64,
+      "remainingAuthoredBlocks": 159
+    }
+  },
+  "native": {
+    "installed": "/Applications/JavaScript-edu-Lite.app",
+    "backup": "dist/lite-install-backups/JavaScript-edu-Lite-before-r19.app",
+    "desktopAliasTarget": "/Applications/JavaScript-edu-Lite.app",
+    "legacyRecordsUnchangedAcrossRestart": 4,
+    "pageZoom200": "installed-origin nonPersistent WKWebView; PASS",
+    "menuAction": "unverified; macOS osascript accessibility -1719"
+  },
+  "cleanup": {
+    "automationSession": "closed",
+    "nativeProbe": "exited",
+    "development4179": "closed",
+    "product48179": "one listener; app left running",
+    "regularChrome": "preserved"
+  },
+  "unverified": [
+    "actual device",
+    "OS IME",
+    "screen reader",
+    "installed app zoom menu click",
+    "user pilot and next-day/week learning outcomes"
+  ],
+  "published": false,
+  "committed": false,
+  "sourceDirty": true,
+  "artifactsRoot": "artifacts/recovery/"
+}

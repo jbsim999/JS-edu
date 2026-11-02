@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "id": "recovery",
+  "revision": "3",
+  "title": "손코딩 다시 시작",
+  "description": "예측하고, 조금 따라 쓰고, 새 문제를 혼자 풀어 봐요.",
+  "policy": "따라쓰기와 실행 통과, 독립 해결, 다른 날 복습은 각각 따로 기록해요. 1·3·7일 일정은 초기 제품 정책이에요.",
+  "lessons": [
+    {
+      "id": "recovery-values-and-const",
+      "title": "값과 const 읽기",
+      "order": 1,
+      "file": "curriculum/recovery/lessons/recovery-values-and-const.json"
+    },
+    {
+      "id": "recovery-let-and-update",
+      "title": "let과 값 바꾸기",
+      "order": 2,
+      "file": "curriculum/recovery/lessons/recovery-let-and-update.json"
+    },
+    {
+      "id": "recovery-functions-and-return",
+      "title": "함수의 입력과 반환",
+      "order": 3,
+      "file": "curriculum/recovery/lessons/recovery-functions-and-return.json"
+    },
+    {
+      "id": "recovery-if-and-comparison",
+      "title": "조건과 경계 읽기",
+      "order": 4,
+      "file": "curriculum/recovery/lessons/recovery-if-and-comparison.json"
+    },
+    {
+      "id": "recovery-arrays-and-mutation",
+      "title": "배열 찾기와 내용 바꾸기",
+      "order": 5,
+      "file": "curriculum/recovery/lessons/recovery-arrays-and-mutation.json"
+    },
+    {
+      "id": "recovery-for-of-and-accumulation",
+      "title": "반복하며 모으기",
+      "order": 6,
+      "file": "curriculum/recovery/lessons/recovery-for-of-and-accumulation.json"
+    },
+    {
+      "id": "recovery-flow-and-scope",
+      "title": "실행 흐름·return·범위 복습",
+      "order": 7,
+      "file": "curriculum/recovery/lessons/recovery-flow-and-scope.json"
+    },
+    {
+      "id": "recovery-object-properties",
+      "title": "객체 속성 읽기와 수정",
+      "order": 8,
+      "file": "curriculum/recovery/lessons/recovery-object-properties.json"
+    },
+    {
+      "id": "recovery-object-lists",
+      "title": "객체 목록을 반복하기",
+      "order": 9,
+      "file": "curriculum/recovery/lessons/recovery-object-lists.json"
+    },
+    {
+      "id": "recovery-function-pipelines",
+      "title": "작은 함수를 연결하기",
+      "order": 10,
+      "file": "curriculum/recovery/lessons/recovery-function-pipelines.json"
+    },
+    {
+      "id": "recovery-callbacks-and-collections",
+      "title": "콜백과 map·filter",
+      "order": 11,
+      "file": "curriculum/recovery/lessons/recovery-callbacks-and-collections.json"
+    },
+    {
+      "id": "recovery-cart-summary",
+      "title": "장바구니 데이터 다루기",
+      "order": 12,
+      "file": "curriculum/recovery/lessons/recovery-cart-summary.json"
+    },
+    {
+      "id": "recovery-dom-text",
+      "title": "화면에서 요소 찾고 글 바꾸기",
+      "order": 13,
+      "file": "curriculum/recovery/lessons/recovery-dom-text.json"
+    },
+    {
+      "id": "recovery-button-events",
+      "title": "버튼을 눌렀을 때 실행하기",
+      "order": 14,
+      "file": "curriculum/recovery/lessons/recovery-button-events.json"
+    },
+    {
+      "id": "recovery-form-input",
+      "title": "입력값을 받아 화면에 보여 주기",
+      "order": 15,
+      "file": "curriculum/recovery/lessons/recovery-form-input.json"
+    },
+    {
+      "id": "recovery-promise-async",
+      "title": "Promise와 async·await",
+      "order": 16,
+      "file": "curriculum/recovery/lessons/recovery-promise-async.json"
+    },
+    {
+      "id": "recovery-fetch-json",
+      "title": "fetch로 JSON 받기",
+      "order": 17,
+      "file": "curriculum/recovery/lessons/recovery-fetch-json.json"
+    },
+    {
+      "id": "recovery-async-ui-states",
+      "title": "로딩·성공·실패 다루기",
+      "order": 18,
+      "file": "curriculum/recovery/lessons/recovery-async-ui-states.json"
+    },
+    {
+      "id": "recovery-render-state",
+      "title": "데이터에서 화면 만들기",
+      "order": 19,
+      "file": "curriculum/recovery/lessons/recovery-render-state.json"
+    },
+    {
+      "id": "recovery-list-actions",
+      "title": "목록 추가·삭제 기능 연결",
+      "order": 20,
+      "file": "curriculum/recovery/lessons/recovery-list-actions.json"
+    },
+    {
+      "id": "recovery-local-storage",
+      "title": "새로고침 뒤에도 저장하기",
+      "order": 21,
+      "file": "curriculum/recovery/lessons/recovery-local-storage.json"
+    },
+    {
+      "id": "recovery-small-app-capstone",
+      "title": "파일을 나눠 작은 앱 완성하기",
+      "order": 22,
+      "file": "curriculum/recovery/lessons/recovery-small-app-capstone.json"
+    },
+    {
+      "id": "recovery-react-components",
+      "title": "컴포넌트·JSX·props",
+      "order": 23,
+      "file": "curriculum/recovery/lessons/recovery-react-components.json"
+    },
+    {
+      "id": "recovery-react-state",
+      "title": "이벤트·state·useState",
+      "order": 24,
+      "file": "curriculum/recovery/lessons/recovery-react-state.json"
+    },
+    {
+      "id": "recovery-react-effects",
+      "title": "외부 동기화·useEffect·useRef",
+      "order": 25,
+      "file": "curriculum/recovery/lessons/recovery-react-effects.json"
+    },
+    {
+      "id": "recovery-react-state-sharing",
+      "title": "state 공유·useReducer·Context·커스텀 Hook",
+      "order": 26,
+      "file": "curriculum/recovery/lessons/recovery-react-state-sharing.json"
+    },
+    {
+      "id": "recovery-react-app",
+      "title": "성능·접근성 Hook과 React 앱 완성",
+      "order": 27,
+      "file": "curriculum/recovery/lessons/recovery-react-app.json"
+    },
+    {
+      "id": "recovery-typescript-values",
+      "title": "기본 타입과 타입 추론",
+      "order": 28,
+      "file": "curriculum/recovery/lessons/recovery-typescript-values.json"
+    },
+    {
+      "id": "recovery-typescript-functions",
+      "title": "함수 매개변수와 반환 타입",
+      "order": 29,
+      "file": "curriculum/recovery/lessons/recovery-typescript-functions.json"
+    },
+    {
+      "id": "recovery-typescript-narrowing",
+      "title": "Union 타입과 조건으로 좁히기",
+      "order": 30,
+      "file": "curriculum/recovery/lessons/recovery-typescript-narrowing.json"
+    },
+    {
+      "id": "recovery-typescript-objects-generics",
+      "title": "객체 타입과 제네릭",
+      "order": 31,
+      "file": "curriculum/recovery/lessons/recovery-typescript-objects-generics.json"
+    },
+    {
+      "id": "recovery-typescript-react",
+      "title": "React 컴포넌트와 TypeScript",
+      "order": 32,
+      "file": "curriculum/recovery/lessons/recovery-typescript-react.json"
+    }
+  ],
+  "assessments": {
+    "baseline": {
+      "title": "시작 전 짧은 기준 문제",
+      "tasks": [
+        {
+          "lessonId": "recovery-values-and-const",
+          "variantId": "assessment-baseline-1"
+        },
+        {
+          "lessonId": "recovery-functions-and-return",
+          "variantId": "assessment-baseline-2"
+        },
+        {
+          "lessonId": "recovery-if-and-comparison",
+          "variantId": "assessment-baseline-3"
+        }
+      ],
+      "minimumDaysAfterBaseline": 0
+    },
+    "post": {
+      "title": "6수업 뒤 새 문제",
+      "tasks": [
+        {
+          "lessonId": "recovery-values-and-const",
+          "variantId": "assessment-post-1"
+        },
+        {
+          "lessonId": "recovery-functions-and-return",
+          "variantId": "assessment-post-2"
+        },
+        {
+          "lessonId": "recovery-for-of-and-accumulation",
+          "variantId": "assessment-post-3"
+        }
+      ],
+      "minimumDaysAfterBaseline": 0
+    },
+    "day": {
+      "title": "다음 날 새 문제",
+      "tasks": [
+        {
+          "lessonId": "recovery-let-and-update",
+          "variantId": "assessment-day-1"
+        },
+        {
+          "lessonId": "recovery-functions-and-return",
+          "variantId": "assessment-day-2"
+        },
+        {
+          "lessonId": "recovery-if-and-comparison",
+          "variantId": "assessment-day-3"
+        }
+      ],
+      "minimumDaysAfterBaseline": 1
+    },
+    "week": {
+      "title": "일주일 뒤 새 문제",
+      "tasks": [
+        {
+          "lessonId": "recovery-values-and-const",
+          "variantId": "assessment-week-1"
+        },
+        {
+          "lessonId": "recovery-functions-and-return",
+          "variantId": "assessment-week-2"
+        },
+        {
+          "lessonId": "recovery-for-of-and-accumulation",
+          "variantId": "assessment-week-3"
+        }
+      ],
+      "minimumDaysAfterBaseline": 7
+    }
+  },
+  "learningStages": [
+    {
+      "id": "foundation-1",
+      "title": "1단계",
+      "description": "값·변수부터 반복·누적까지",
+      "lessonIds": [
+        "recovery-values-and-const",
+        "recovery-let-and-update",
+        "recovery-functions-and-return",
+        "recovery-if-and-comparison",
+        "recovery-arrays-and-mutation",
+        "recovery-for-of-and-accumulation"
+      ]
+    },
+    {
+      "id": "foundation-2",
+      "title": "2단계",
+      "description": "객체와 배열·함수 활용",
+      "lessonIds": [
+        "recovery-flow-and-scope",
+        "recovery-object-properties",
+        "recovery-object-lists",
+        "recovery-function-pipelines",
+        "recovery-callbacks-and-collections",
+        "recovery-cart-summary"
+      ]
+    },
+    {
+      "id": "web-1",
+      "title": "3단계",
+      "description": "요소를 찾고 클릭과 입력에 반응하기",
+      "lessonIds": [
+        "recovery-dom-text",
+        "recovery-button-events",
+        "recovery-form-input"
+      ]
+    },
+    {
+      "id": "async-1",
+      "title": "4단계",
+      "description": "기다리고, 가져오고, 오류를 다루기",
+      "lessonIds": [
+        "recovery-promise-async",
+        "recovery-fetch-json",
+        "recovery-async-ui-states"
+      ]
+    },
+    {
+      "id": "small-app-1",
+      "title": "5단계",
+      "description": "화면·목록·저장 기능을 연결하기",
+      "lessonIds": [
+        "recovery-render-state",
+        "recovery-list-actions",
+        "recovery-local-storage",
+        "recovery-small-app-capstone"
+      ]
+    },
+    {
+      "id": "react-stage-1",
+      "title": "1단계",
+      "description": "JSX로 화면 조각 만들기",
+      "lessonIds": [
+        "recovery-react-components"
+      ]
+    },
+    {
+      "id": "react-stage-2",
+      "title": "2단계",
+      "description": "useState로 화면을 바꾸기",
+      "lessonIds": [
+        "recovery-react-state"
+      ]
+    },
+    {
+      "id": "react-stage-3",
+      "title": "3단계",
+      "description": "useEffect와 useRef를 상황에 맞게 쓰기",
+      "lessonIds": [
+        "recovery-react-effects"
+      ]
+    },
+    {
+      "id": "react-stage-4",
+      "title": "4단계",
+      "description": "useReducer·useContext·커스텀 Hook",
+      "lessonIds": [
+        "recovery-react-state-sharing"
+      ]
+    },
+    {
+      "id": "react-stage-5",
+      "title": "5단계",
+      "description": "최적화와 접근성 Hook 선택",
+      "lessonIds": [
+        "recovery-react-app"
+      ]
+    },
+    {
+      "id": "typescript-stage-1",
+      "title": "1단계",
+      "description": "기본 타입과 타입 추론",
+      "lessonIds": [
+        "recovery-typescript-values"
+      ]
+    },
+    {
+      "id": "typescript-stage-2",
+      "title": "2단계",
+      "description": "함수 매개변수와 반환 타입",
+      "lessonIds": [
+        "recovery-typescript-functions"
+      ]
+    },
+    {
+      "id": "typescript-stage-3",
+      "title": "3단계",
+      "description": "Union 타입과 조건으로 좁히기",
+      "lessonIds": [
+        "recovery-typescript-narrowing"
+      ]
+    },
+    {
+      "id": "typescript-stage-4",
+      "title": "4단계",
+      "description": "객체 타입과 제네릭",
+      "lessonIds": [
+        "recovery-typescript-objects-generics"
+      ]
+    },
+    {
+      "id": "typescript-stage-5",
+      "title": "5단계",
+      "description": "React 컴포넌트와 TypeScript",
+      "lessonIds": [
+        "recovery-typescript-react"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "description": "1~5단계 · 기본 문법부터 작은 웹 앱까지",
+      "stageIds": [
+        "foundation-1",
+        "foundation-2",
+        "web-1",
+        "async-1",
+        "small-app-1"
+      ]
+    },
+    {
+      "id": "react",
+      "title": "React",
+      "description": "1~5단계 · 공식 예제를 읽고 직접 입력해요",
+      "stageIds": [
+        "react-stage-1",
+        "react-stage-2",
+        "react-stage-3",
+        "react-stage-4",
+        "react-stage-5"
+      ]
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "description": "1~5단계 · 값·함수·객체·React에 타입 붙이기",
+      "stageIds": [
+        "typescript-stage-1",
+        "typescript-stage-2",
+        "typescript-stage-3",
+        "typescript-stage-4",
+        "typescript-stage-5"
+      ]
+    }
+  ]
+}

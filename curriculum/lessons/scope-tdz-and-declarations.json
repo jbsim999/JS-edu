@@ -1,0 +1,196 @@
+{
+  "id": "scope-tdz-and-declarations",
+  "contentRevision": "draft-1",
+  "status": "draft",
+  "title": "스코프·TDZ·실행 컨텍스트: 이름이 언제 어디의 값을 읽는가",
+  "track": "language-model",
+  "level": "transition",
+  "goals": [
+    "바인딩 생성·초기화·재할당을 분리해 var/let/const와 TDZ를 설명한다.",
+    "실행 컨텍스트의 환경 구성 요소와 어휘적 외부 환경 연결을 추적한다.",
+    "반복별 바인딩과 원시값 스냅샷으로 지연 호출 결함을 수정한다."
+  ],
+  "prerequisites": [
+    "control-flow-and-operators"
+  ],
+  "supportedVersions": [
+    "ES2026"
+  ],
+  "featureSince": null,
+  "preview": false,
+  "sources": [
+    {
+      "title": "ECMA-262 §9.1 Environment Records · GetBindingValue",
+      "url": "https://ecma-international.org/wp-content/uploads/ECMA-262_17th_edition_june_2026.pdf#page=162",
+      "edition": "17th edition / June 2026",
+      "checkedAt": "2026-10-15"
+    },
+    {
+      "title": "ECMA-262 §9.4 Execution Contexts — Table 21",
+      "url": "https://ecma-international.org/wp-content/uploads/ECMA-262_17th_edition_june_2026.pdf#page=185",
+      "edition": "17th edition / June 2026",
+      "checkedAt": "2026-10-15"
+    },
+    {
+      "title": "ECMA-262 §14.7.4.4 CreatePerIterationEnvironment",
+      "url": "https://ecma-international.org/wp-content/uploads/ECMA-262_17th_edition_june_2026.pdf#page=337",
+      "edition": "17th edition / June 2026",
+      "checkedAt": "2026-10-15"
+    }
+  ],
+  "exerciseId": "scope-tdz-and-declarations-exercise",
+  "steps": {
+    "theory": "반복문 안에서 함수 세 개를 만들었는데 나중에 호출하니 모두 마지막 번호만 읽을 수 있다. 또는 바깥에 같은 이름의 값이 있어도 블록 안의 `let` 선언보다 앞에서 읽으면 `ReferenceError`가 날 수 있다. 두 문제 모두 '이 코드가 어느 이름과 값을 연결해 읽는가'를 따져야 이해할 수 있다.\n\n스코프는 코드에서 이름을 찾을 수 있는 범위다. 바인딩은 이름과 값의 연결이다. 실행 컨텍스트는 현재 실행 중인 함수와 주변 상태를 설명하는 명세의 개념이다. 함수를 호출하면 해당 실행 컨텍스트가 활성화되고 지역 선언을 관리할 환경이 준비된다. 처음에는 '현재 범위에서 이름을 찾고 없으면 바깥 범위로 나간다'는 흐름부터 기억하면 된다.\n\n호이스팅은 작성한 코드가 실제로 파일 위쪽으로 이동한다는 뜻이 아니다. JavaScript가 선언을 언제 준비하고 초기화하는지 설명하는 학습 용어다. 함수 선언은 선언문보다 앞에서 호출할 수 있는 경우가 있다. 일반적인 지역 `var`는 함수 본문 실행 전에 `undefined`로 초기화되므로 할당문보다 앞에서도 읽을 수 있다. `let`과 `const`는 바인딩이 만들어진 뒤에도 선언문의 초기화가 끝나기 전에는 읽을 수 없다. 이 구간을 TDZ(Temporal Dead Zone)라고 하며 `typeof`를 사용해도 `ReferenceError`가 발생한다. `const`가 재할당을 막는 것과 객체 내부의 변경을 막는 것은 서로 다른 규칙이다.\n\n명세에서는 이름을 찾는 환경을 Environment Record라는 추상 구조로 설명한다. ES2026 실행 컨텍스트의 LexicalEnvironment는 식별자 해석에 사용할 Environment Record를 가리키고 VariableEnvironment는 `var` 선언을 보관할 Environment Record를 가리킨다. 둘은 '원본과 복사본' 관계가 아니다. Environment Record는 규칙을 설명하기 위한 모델이며 JavaScript 코드에서 일반 객체처럼 직접 꺼내 쓰는 값도, 고정된 메모리 주소도 아니다.\n\n이름은 현재 환경에서 시작해 바깥 환경 방향으로 찾는다. 함수를 호출한 쪽의 지역 변수로 건너가는 규칙은 없다. `for(let i=...)`는 반복할 때마다 i의 바인딩을 새로 만들어 각 함수가 서로 다른 i를 기억하게 한다. 함수가 이 연결을 계속 사용하는 클로저는 07강에서, 일반 식별자와 다른 `this`의 규칙은 09강에서 자세히 다룬다.",
+    "example": "예제의 `readers`를 만든 뒤 원본 `source[0]`을 바꿔도 결과는 `row[0]=A`다. 반복마다 index를 따로 만들었을 뿐 아니라 그 시점의 원시값도 `const value`에 저장했기 때문이다.\n\n`observeInitialization`은 세 가지 결과를 차례로 기록한다. 할당 전의 `var`를 읽으면 `undefined`, TDZ에 있는 이름을 읽으면 `ReferenceError`, 미리 준비된 함수 선언을 호출하면 function-ready다. 마지막으로 `callElsewhere` 안에 `label='caller'`가 있어도 `readLabel`은 자신이 정의된 바깥 환경의 label을 읽어 definition을 출력한다. 각 결과를 볼 때 이름의 선언 위치, 초기화 시점, 함수가 참조하는 바깥 환경을 하나씩 표시해 보자.",
+    "quiz": "선언되지 않은 이름과 초기화 전 이름을 구분하고 반복마다 함수가 어떤 바인딩을 참조하는지 확인한다. 실행 컨텍스트의 환경 구성 요소, 함수의 정의 위치와 호출 위치, `const` 재할당과 객체 변경도 비교한다. `let`으로 바꿨다는 사실에 그치지 않고 바인딩의 초기화 시점과 참조 관계를 설명한다.",
+    "practice": "교육용 테이블이 행별 클릭 처리 함수를 예약한다고 가정한다. `var index` 하나를 공유하면 클릭 시점에 모두 반복 종료 값을 읽는다. `let index`만 써도 함수 안에서 `values[index]`를 나중에 읽으면 원본 배열의 후속 변경이 반영된다. 화면 생성 당시 문자열을 보존할지 최신 값을 읽을지는 업무 정책이다. 이번 과제는 생성 당시 원시값을 보존한다. 메모에는 스냅샷과 실시간 조회 중 선택한 이유, 오래된 처리 함수를 교체·정리할 시점, 원시값 대신 중첩 객체를 저장하면 달라지는 점을 적는다.",
+    "lab": "`createScopedReaders(values, prefix)`를 구현한다. `values`는 string/유한 number/boolean으로 이루어진 조밀한 배열이고 `prefix`는 문자열이다. 같은 길이의 함수 배열을 반환한다. 각 함수는 인수 없이 호출할 때 생성 당시 `prefix+'['+index+']='+value` 문자열을 반환한다. `values`를 나중에 수정하거나 함수들을 역순·반복 호출해도 결과가 유지돼야 한다. 각 createScopedReaders 호출의 상태를 분리하고 원본 배열을 변경하지 않는다. 빈 배열은 `[]`다. 과제는 행동을 검사하며 `let` 철자 사용 자체를 정답 조건으로 삼지 않는다."
+  },
+  "quiz": {
+    "questions": [
+      {
+        "id": "q1-tdz-typeof",
+        "prompt": "블록 안에서 `typeof x`를 실행한 다음 `let x=1`을 선언한다. 어떤 일이 생기는가?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "\"undefined\"를 반환한다.",
+            "explanation": "선언이 아예 없는 이름에 대한 `typeof` 예외 규칙과 초기화되지 않은 lexical 바인딩을 혼동했다."
+          },
+          {
+            "id": "b",
+            "text": "`ReferenceError`가 발생한다.",
+            "explanation": "블록의 x 바인딩은 존재하지만 선언 실행 전에는 초기화되지 않았다. `typeof`도 이 TDZ 접근을 피하지 못한다."
+          },
+          {
+            "id": "c",
+            "text": "바깥 x의 값을 자동으로 읽는다.",
+            "explanation": "현재 환경에 초기화되지 않은 x가 있으면 그 바인딩이 바깥 이름을 가린다."
+          }
+        ],
+        "correctChoiceId": "b"
+      },
+      {
+        "id": "q2-var-let-loop",
+        "prompt": "`for(var i=0;i<3;i++){readers.push(()=>i)}` 후 호출하면 `[3,3,3]`이다. `let i`로 바꾸면 `[0,1,2]`인 이유는?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "`let`은 매번 함수를 즉시 실행한다.",
+            "explanation": "함수 호출 시점은 바뀌지 않는다. 참조하는 바인딩이 달라진다."
+          },
+          {
+            "id": "b",
+            "text": "`var`는 함수들을 문자열로 저장한다.",
+            "explanation": "두 경우 모두 함수 값이 만들어진다."
+          },
+          {
+            "id": "c",
+            "text": "`let` 반복에서는 반복별 환경을 만들고 `var`는 한 바인딩을 공유한다.",
+            "explanation": "각 함수가 어떤 Environment Record의 i를 참조하는지가 결과를 결정한다."
+          }
+        ],
+        "correctChoiceId": "c"
+      },
+      {
+        "id": "q3-environment-components",
+        "prompt": "ES2026의 LexicalEnvironment와 VariableEnvironment를 가장 정확히 설명한 것은?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "한쪽은 다른 쪽의 영구적인 값 복사본이다.",
+            "explanation": "실행 컨텍스트의 환경 식별 역할이며 상태를 한 번 복사해 보관한다는 계약이 아니다."
+          },
+          {
+            "id": "b",
+            "text": "둘 다 Environment Record를 가리키며 식별자 해석과 `var` 선언 바인딩의 역할을 구분한다.",
+            "explanation": "현재 명세의 구성 요소는 Environment Record다. 코드 경로에 따라 같은 레코드를 가리키거나 달라질 수 있다."
+          },
+          {
+            "id": "c",
+            "text": "JavaScript 코드에서 직접 순회할 수 있는 일반 객체다.",
+            "explanation": "명세의 추상 모델이지 일반 프로퍼티 API로 노출된 객체가 아니다."
+          }
+        ],
+        "correctChoiceId": "b"
+      },
+      {
+        "id": "q4-lexical-not-caller",
+        "prompt": "외부 `label=\"definition\"`을 읽는 `readLabel`을, 지역 `label=\"caller\"`가 있는 함수 안에서 호출하면?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "\"definition\"",
+            "explanation": "자유 식별자는 함수가 정의된 환경의 연결을 따라 해석한다. 호출자의 같은 이름을 자동으로 선택하지 않는다."
+          },
+          {
+            "id": "b",
+            "text": "\"caller\"",
+            "explanation": "호출 위치의 지역 변수를 동적으로 찾는 규칙이 아니다."
+          },
+          {
+            "id": "c",
+            "text": "항상 `undefined`",
+            "explanation": "외부 바인딩이 정상 초기화되어 있으면 그 값을 읽는다."
+          }
+        ],
+        "correctChoiceId": "a"
+      },
+      {
+        "id": "q5-const-binding",
+        "prompt": "`const config={n:1}; config.n=2;`는 성공하지만 `config={n:2};`는 왜 실패하는가?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "`const`는 바인딩 재할당을 막고 객체 프로퍼티 변경까지 막지 않는다.",
+            "explanation": "값을 바꾸는 위치가 이름과 값의 연결인지, 같은 객체 안의 프로퍼티인지 구분한다."
+          },
+          {
+            "id": "b",
+            "text": "`const`는 선언 뒤 모든 연산을 금지한다.",
+            "explanation": "`const` 바인딩을 읽거나 그 객체의 허용된 프로퍼티를 변경할 수 있다."
+          },
+          {
+            "id": "c",
+            "text": "첫 문장도 항상 실패한다.",
+            "explanation": "객체를 별도로 `freeze`하지 않은 예제이며 n은 변경 가능한 프로퍼티다."
+          }
+        ],
+        "correctChoiceId": "a"
+      }
+    ]
+  },
+  "assessmentMap": [
+    {
+      "goalIndex": 0,
+      "quizQuestionIds": [
+        "q1-tdz-typeof",
+        "q5-const-binding"
+      ],
+      "caseIds": [
+        "empty-input"
+      ]
+    },
+    {
+      "goalIndex": 1,
+      "quizQuestionIds": [
+        "q3-environment-components",
+        "q4-lexical-not-caller"
+      ],
+      "caseIds": [
+        "separate-invocations"
+      ]
+    },
+    {
+      "goalIndex": 2,
+      "quizQuestionIds": [
+        "q2-var-let-loop"
+      ],
+      "caseIds": [
+        "per-iteration-index",
+        "snapshot-values",
+        "deferred-repeated-order"
+      ]
+    }
+  ]
+}

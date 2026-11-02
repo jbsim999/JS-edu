@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "exerciseId": "independent-counter",
+  "contentRevision": "draft-1",
+  "graderRevision": "counter-v1",
+  "executedTests": 7,
+  "checkedAt": "2026-10-15T10:02:09.060Z",
+  "startedAt": "2026-10-15T10:01:53.409Z",
+  "actualRuntime": "Chrome155 / Windows / Dedicated Worker",
+  "method": "Actual browser qualification on the loopback developer server",
+  "referenceSourceFingerprint": "sha256:fb07b5fb5183c8d37dec56acf65ec77811c71026037dd6f806af1716b367774f",
+  "referenceChecks": [
+    "returns-function",
+    "default-increments",
+    "explicit-zero",
+    "positive-initial",
+    "negative-initial",
+    "fractional-initial",
+    "interleaved-instances"
+  ],
+  "referenceChecksPassed": 7,
+  "referenceRunPassed": true,
+  "starterRejected": true,
+  "incorrectRejected": true,
+  "scope": "Public self-study behavior checks; not certification or OS isolation"
+}

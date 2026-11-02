@@ -1,0 +1,65 @@
+{
+  "id": "language-host-boundaries-exercise",
+  "lessonId": "language-host-boundaries",
+  "contentRevision": "draft-1",
+  "graderRevision": "language-host-boundaries-checks-v1",
+  "mode": "body",
+  "instructions": [
+    "`requested`와 `provided`는 문자열 배열이다. 두 원본 배열을 변경하지 않는다.",
+    "이 과제의 분류표에서 `Promise`·`Map`·`JSON`은 `language`, `document`·`fetch`는 `web`, `node:fs`·`node:path`는 `node`, `setTimeout`은 `host`다. 이는 과제 전용 분류이며, `web`이 브라우저에서만 사용 가능하다는 뜻은 아니다.",
+    "분류표에 없는 이름은 `unknown`이며, `available`은 `false`다.",
+    "`{ name, layer, available }` 객체의 목록을 요청 순서대로 반환한다. 중복 요청도 그대로 유지한다.",
+    "분류표에 있는 이름이면서 `provided`에도 있을 때만 `available`이 `true`다."
+  ],
+  "template": "export function classifyApis(requested, provided) {\n  // TODO: 표준 소속과 제공 여부를 따로 판단하세요.\n}\n",
+  "profileId": "ecmascript-2026",
+  "profileByVersion": {
+    "ES2026": "ecmascript-2026"
+  },
+  "files": [
+    {
+      "id": "main",
+      "path": "starter/language-host-boundaries.mjs",
+      "editable": true
+    }
+  ],
+  "testFiles": [],
+  "behaviorCriteria": [
+    "언어·문서·파일 API를 구분한다",
+    "표준 소속과 제공 여부를 독립적으로 판단한다",
+    "알 수 없는 API를 지원한다고 추측하지 않는다",
+    "빈 진단은 빈 목록이다",
+    "요청 순서와 중복을 보존한다",
+    "환경 프로필과 요청을 변경하지 않는다"
+  ],
+  "rubric": [
+    "표준·호스트 분류",
+    "미지원·미지정 구분",
+    "입력 순서와 원본 보존"
+  ],
+  "executionVerified": true,
+  "runner": {
+    "kind": "function-body",
+    "exportName": "classifyApis",
+    "parameters": [
+      "requested",
+      "provided"
+    ],
+    "async": false
+  },
+  "editable": {
+    "prefix": "export function classifyApis(requested, provided) {\n",
+    "suffix": "}\n",
+    "initialBody": "  // TODO: 표준 소속과 제공 여부를 따로 판단하세요.\n"
+  },
+  "graderFile": "curriculum/checks/language-host-boundaries.json",
+  "referenceFile": "reference/language-host-boundaries.mjs",
+  "incorrectFile": "reference/incorrect/language-host-boundaries.mjs",
+  "exampleFile": "curriculum/examples/language-host-boundaries.mjs",
+  "exampleExpectedLogs": [
+    "[{\"name\":\"Promise\",\"layer\":\"language\",\"available\":true},{\"name\":\"document\",\"layer\":\"web\",\"available\":false},{\"name\":\"node:fs\",\"layer\":\"node\",\"available\":false}]",
+    "[{\"name\":\"fetch\",\"layer\":\"web\",\"available\":true}]",
+    "true"
+  ],
+  "verificationRecord": "docs/execution/language-host-boundaries-exercise.json"
+}

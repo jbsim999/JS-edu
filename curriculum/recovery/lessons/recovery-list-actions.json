@@ -1,0 +1,1751 @@
+{
+  "id": "recovery-list-actions",
+  "revision": "1",
+  "title": "목록 추가·삭제 기능 연결",
+  "conceptIds": [
+    "app.list-actions"
+  ],
+  "prerequisites": [
+    "recovery-render-state"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "conceptIds": [
+        "app.list-actions"
+      ],
+      "prompt": "새 항목을 기존 목록 뒤에 추가하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 새 항목을 기존 목록 뒤에 추가하기 코드를 완성하세요.",
+      "source": "return [...items, {text}];",
+      "initialSource": "",
+      "referenceSource": "return [...items, {text}];",
+      "invocation": {
+        "signature": "solve(items, text)",
+        "inputsDescription": "items, text 입력값",
+        "call": "solve([{text:\"읽기\"}], \"걷기\")",
+        "expected": [
+          {
+            "text": "읽기"
+          },
+          {
+            "text": "걷기"
+          }
+        ],
+        "observation": {
+          "probe": "const items=[{text:\"읽기\"}];const next=submission.solve(items,\"걷기\");observe({next,original:items});",
+          "expected": {
+            "next": [
+              {
+                "text": "읽기"
+              },
+              {
+                "text": "걷기"
+              }
+            ],
+            "original": [
+              {
+                "text": "읽기"
+              }
+            ]
+          }
+        }
+      },
+      "examples": "function solve(items, text) {\nreturn [...items, {text}];\n}\nsolve([{text:\"읽기\"}], \"걷기\") → [{\"text\":\"읽기\"},{\"text\":\"걷기\"}]",
+      "blocks": [
+        {
+          "blockId": "predict-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "새 항목을 기존 목록 뒤에 추가하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "새 항목을 기존 목록 뒤에 추가하기",
+            "answer": "[{\"text\":\"읽기\"},{\"text\":\"걷기\"}]",
+            "explanation": "새 항목을 기존 목록 뒤에 추가하기",
+            "observation": {
+              "probe": "const items=[{text:\"읽기\"}];const next=submission.solve(items,\"걷기\");observe({next,original:items});",
+              "expected": {
+                "next": [
+                  {
+                    "text": "읽기"
+                  },
+                  {
+                    "text": "걷기"
+                  }
+                ],
+                "original": [
+                  {
+                    "text": "읽기"
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "새 항목을 기존 목록 뒤에 추가하기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "return [...items, {text}];"
+      ],
+      "exercise": {
+        "id": "recovery-list-actions-predict-a",
+        "lessonId": "recovery-list-actions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-predict-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "const items=[{text:\"읽기\"}];const next=submission.solve(items,\"걷기\");observe({next,original:items});"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-list-actions-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-predict-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "새 항목을 기존 목록 뒤에 추가하기",
+            "probe": "const items=[{text:\"읽기\"}];const next=submission.solve(items,\"걷기\");observe({next,original:items});",
+            "expected": {
+              "next": [
+                {
+                  "text": "읽기"
+                },
+                {
+                  "text": "걷기"
+                }
+              ],
+              "original": [
+                {
+                  "text": "읽기"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "새 항목을 기존 목록 뒤에 추가하기",
+        "answer": "[{\"text\":\"읽기\"},{\"text\":\"걷기\"}]",
+        "explanation": "새 항목을 기존 목록 뒤에 추가하기",
+        "observation": {
+          "probe": "const items=[{text:\"읽기\"}];const next=submission.solve(items,\"걷기\");observe({next,original:items});",
+          "expected": {
+            "next": [
+              {
+                "text": "읽기"
+              },
+              {
+                "text": "걷기"
+              }
+            ],
+            "original": [
+              {
+                "text": "읽기"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "conceptIds": [
+        "app.list-actions"
+      ],
+      "prompt": "선택한 항목만 남기기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 선택한 항목만 남기기 코드를 완성하세요.",
+      "source": "return items.filter(item => item.id !== id);",
+      "initialSource": "",
+      "referenceSource": "return items.filter(item => item.id !== id);",
+      "invocation": {
+        "signature": "solve(items, id)",
+        "inputsDescription": "items, id 입력값",
+        "call": "solve([{id:1},{id:2}], 1)",
+        "expected": [
+          {
+            "id": 2
+          }
+        ],
+        "observation": {
+          "probe": "observe(submission.solve([{id:1},{id:2}],1));",
+          "expected": [
+            {
+              "id": 2
+            }
+          ]
+        }
+      },
+      "examples": "function solve(items, id) {\nreturn items.filter(item => item.id !== id);\n}\nsolve([{id:1},{id:2}], 1) → [{\"id\":2}]",
+      "blocks": [
+        {
+          "blockId": "predict-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "조건에 맞는 항목만 새 목록에 남깁니다.",
+          "why": "선택한 항목만 남기기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "선택한 항목만 남기기",
+            "answer": "[{\"id\":2}]",
+            "explanation": "선택한 항목만 남기기",
+            "observation": {
+              "probe": "observe(submission.solve([{id:1},{id:2}],1));",
+              "expected": [
+                {
+                  "id": 2
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "선택한 항목만 남기기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "return items.filter(item => item.id !== id);"
+      ],
+      "exercise": {
+        "id": "recovery-list-actions-predict-b",
+        "lessonId": "recovery-list-actions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-predict-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "id"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([{id:1},{id:2}],1));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-list-actions-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-predict-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "선택한 항목만 남기기",
+            "probe": "observe(submission.solve([{id:1},{id:2}],1));",
+            "expected": [
+              {
+                "id": 2
+              }
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "선택한 항목만 남기기",
+        "answer": "[{\"id\":2}]",
+        "explanation": "선택한 항목만 남기기",
+        "observation": {
+          "probe": "observe(submission.solve([{id:1},{id:2}],1));",
+          "expected": [
+            {
+              "id": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "conceptIds": [
+        "app.list-actions"
+      ],
+      "prompt": "공백 입력은 추가하지 않기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 공백 입력은 추가하지 않기 코드를 완성하세요.",
+      "source": "const value = text.trim();\nif (value === \"\") return items;\nreturn [...items, {text:value}];",
+      "initialSource": "",
+      "referenceSource": "const value = text.trim();\nif (value === \"\") return items;\nreturn [...items, {text:value}];",
+      "invocation": {
+        "signature": "solve(items, text)",
+        "inputsDescription": "items, text 입력값",
+        "call": "solve([{text:\"기존\"}], \"   \")",
+        "expected": [
+          {
+            "text": "기존"
+          }
+        ],
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"기존\"}],\"   \"));",
+          "expected": [
+            {
+              "text": "기존"
+            }
+          ]
+        }
+      },
+      "examples": "function solve(items, text) {\nconst value = text.trim();\nif (value === \"\") return items;\nreturn [...items, {text:value}];\n}\nsolve([{text:\"기존\"}], \"   \") → [{\"text\":\"기존\"}]",
+      "blocks": [
+        {
+          "blockId": "guided-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "뒤에서 쓸 값을 이름에 담습니다.",
+          "why": "공백 입력은 추가하지 않기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "공백 입력은 추가하지 않기",
+            "answer": "[{\"text\":\"기존\"}]",
+            "explanation": "공백 입력은 추가하지 않기",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"기존\"}],\"   \"));",
+              "expected": [
+                {
+                  "text": "기존"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "공백 입력은 추가하지 않기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "공백 입력은 추가하지 않기",
+            "answer": "[{\"text\":\"기존\"}]",
+            "explanation": "공백 입력은 추가하지 않기",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"기존\"}],\"   \"));",
+              "expected": [
+                {
+                  "text": "기존"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "공백 입력은 추가하지 않기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "공백 입력은 추가하지 않기",
+            "answer": "[{\"text\":\"기존\"}]",
+            "explanation": "공백 입력은 추가하지 않기",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"기존\"}],\"   \"));",
+              "expected": [
+                {
+                  "text": "기존"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "공백 입력은 추가하지 않기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const value = text.trim();\nif (value === \"\") return items;\nreturn [...items, {text:value}];"
+      ],
+      "exercise": {
+        "id": "recovery-list-actions-guided-a",
+        "lessonId": "recovery-list-actions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-guided-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([{text:\"기존\"}],\"   \"));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-list-actions-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-guided-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "공백 입력은 추가하지 않기",
+            "probe": "observe(submission.solve([{text:\"기존\"}],\"   \"));",
+            "expected": [
+              {
+                "text": "기존"
+              }
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "공백 입력은 추가하지 않기",
+        "answer": "[{\"text\":\"기존\"}]",
+        "explanation": "공백 입력은 추가하지 않기",
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"기존\"}],\"   \"));",
+          "expected": [
+            {
+              "text": "기존"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "conceptIds": [
+        "app.list-actions"
+      ],
+      "prompt": "선택한 항목 완료 상태 바꾸기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 선택한 항목 완료 상태 바꾸기 코드를 완성하세요.",
+      "source": "return items.map(item => item.id === id ? {...item, done: !item.done} : item);",
+      "initialSource": "",
+      "referenceSource": "return items.map(item => item.id === id ? {...item, done: !item.done} : item);",
+      "invocation": {
+        "signature": "solve(items, id)",
+        "inputsDescription": "items, id 입력값",
+        "call": "solve([{id:1,done:false}], 1)",
+        "expected": [
+          {
+            "id": 1,
+            "done": true
+          }
+        ],
+        "observation": {
+          "probe": "observe(submission.solve([{id:1,done:false}],1));",
+          "expected": [
+            {
+              "id": 1,
+              "done": true
+            }
+          ]
+        }
+      },
+      "examples": "function solve(items, id) {\nreturn items.map(item => item.id === id ? {...item, done: !item.done} : item);\n}\nsolve([{id:1,done:false}], 1) → [{\"id\":1,\"done\":true}]",
+      "blocks": [
+        {
+          "blockId": "guided-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "목록의 각 항목을 새 값으로 바꿉니다.",
+          "why": "선택한 항목 완료 상태 바꾸기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "선택한 항목 완료 상태 바꾸기",
+            "answer": "[{\"id\":1,\"done\":true}]",
+            "explanation": "선택한 항목 완료 상태 바꾸기",
+            "observation": {
+              "probe": "observe(submission.solve([{id:1,done:false}],1));",
+              "expected": [
+                {
+                  "id": 1,
+                  "done": true
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "선택한 항목 완료 상태 바꾸기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "return items.map(item => item.id === id ? {...item, done: !item.done} : item);"
+      ],
+      "exercise": {
+        "id": "recovery-list-actions-guided-b",
+        "lessonId": "recovery-list-actions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-guided-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "id"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([{id:1,done:false}],1));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-list-actions-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-guided-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "선택한 항목 완료 상태 바꾸기",
+            "probe": "observe(submission.solve([{id:1,done:false}],1));",
+            "expected": [
+              {
+                "id": 1,
+                "done": true
+              }
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "선택한 항목 완료 상태 바꾸기",
+        "answer": "[{\"id\":1,\"done\":true}]",
+        "explanation": "선택한 항목 완료 상태 바꾸기",
+        "observation": {
+          "probe": "observe(submission.solve([{id:1,done:false}],1));",
+          "expected": [
+            {
+              "id": 1,
+              "done": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "conceptIds": [
+        "app.list-actions"
+      ],
+      "prompt": "고유 번호를 붙여 추가하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 고유 번호를 붙여 추가하기 코드를 완성하세요.",
+      "source": "const nextId = items.length + 1;\nreturn [...items, {id:nextId, text}];",
+      "initialSource": "return null;",
+      "referenceSource": "const nextId = items.length + 1;\nreturn [...items, {id:nextId, text}];",
+      "invocation": {
+        "signature": "solve(items, text)",
+        "inputsDescription": "items, text 입력값",
+        "call": "solve([{id:1,text:\"기존\"}], \"새 항목\")",
+        "expected": [
+          {
+            "id": 1,
+            "text": "기존"
+          },
+          {
+            "id": 2,
+            "text": "새 항목"
+          }
+        ],
+        "observation": {
+          "probe": "observe(submission.solve([{id:1,text:\"기존\"}],\"새 항목\"));",
+          "expected": [
+            {
+              "id": 1,
+              "text": "기존"
+            },
+            {
+              "id": 2,
+              "text": "새 항목"
+            }
+          ]
+        }
+      },
+      "examples": "function solve(items, text) {\nconst nextId = items.length + 1;\nreturn [...items, {id:nextId, text}];\n}\nsolve([{id:1,text:\"기존\"}], \"새 항목\") → [{\"id\":1,\"text\":\"기존\"},{\"id\":2,\"text\":\"새 항목\"}]",
+      "blocks": [
+        {
+          "blockId": "repair-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "뒤에서 쓸 값을 이름에 담습니다.",
+          "why": "고유 번호를 붙여 추가하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "고유 번호를 붙여 추가하기",
+            "answer": "[{\"id\":1,\"text\":\"기존\"},{\"id\":2,\"text\":\"새 항목\"}]",
+            "explanation": "고유 번호를 붙여 추가하기",
+            "observation": {
+              "probe": "observe(submission.solve([{id:1,text:\"기존\"}],\"새 항목\"));",
+              "expected": [
+                {
+                  "id": 1,
+                  "text": "기존"
+                },
+                {
+                  "id": 2,
+                  "text": "새 항목"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "고유 번호를 붙여 추가하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "고유 번호를 붙여 추가하기",
+            "answer": "[{\"id\":1,\"text\":\"기존\"},{\"id\":2,\"text\":\"새 항목\"}]",
+            "explanation": "고유 번호를 붙여 추가하기",
+            "observation": {
+              "probe": "observe(submission.solve([{id:1,text:\"기존\"}],\"새 항목\"));",
+              "expected": [
+                {
+                  "id": 1,
+                  "text": "기존"
+                },
+                {
+                  "id": 2,
+                  "text": "새 항목"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "고유 번호를 붙여 추가하기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const nextId = items.length + 1;\nreturn [...items, {id:nextId, text}];"
+      ],
+      "exercise": {
+        "id": "recovery-list-actions-repair-a",
+        "lessonId": "recovery-list-actions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-repair-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([{id:1,text:\"기존\"}],\"새 항목\"));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-list-actions-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-repair-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "고유 번호를 붙여 추가하기",
+            "probe": "observe(submission.solve([{id:1,text:\"기존\"}],\"새 항목\"));",
+            "expected": [
+              {
+                "id": 1,
+                "text": "기존"
+              },
+              {
+                "id": 2,
+                "text": "새 항목"
+              }
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "고유 번호를 붙여 추가하기",
+        "answer": "[{\"id\":1,\"text\":\"기존\"},{\"id\":2,\"text\":\"새 항목\"}]",
+        "explanation": "고유 번호를 붙여 추가하기",
+        "observation": {
+          "probe": "observe(submission.solve([{id:1,text:\"기존\"}],\"새 항목\"));",
+          "expected": [
+            {
+              "id": 1,
+              "text": "기존"
+            },
+            {
+              "id": 2,
+              "text": "새 항목"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "conceptIds": [
+        "app.list-actions"
+      ],
+      "prompt": "완료 항목만 모으기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 완료 항목만 모으기 코드를 완성하세요.",
+      "source": "return items.filter(item => item.id === id);",
+      "initialSource": "return null;",
+      "referenceSource": "return items.filter(item => item.id === id);",
+      "invocation": {
+        "signature": "solve(items, id)",
+        "inputsDescription": "items, id 입력값",
+        "call": "solve([{id:\"a\"},{id:\"b\"}], \"b\")",
+        "expected": [
+          {
+            "id": "b"
+          }
+        ],
+        "observation": {
+          "probe": "observe(submission.solve([{id:\"a\"},{id:\"b\"}],\"b\"));",
+          "expected": [
+            {
+              "id": "b"
+            }
+          ]
+        }
+      },
+      "examples": "function solve(items, id) {\nreturn items.filter(item => item.id === id);\n}\nsolve([{id:\"a\"},{id:\"b\"}], \"b\") → [{\"id\":\"b\"}]",
+      "blocks": [
+        {
+          "blockId": "repair-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "조건에 맞는 항목만 새 목록에 남깁니다.",
+          "why": "완료 항목만 모으기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "완료 항목만 모으기",
+            "answer": "[{\"id\":\"b\"}]",
+            "explanation": "완료 항목만 모으기",
+            "observation": {
+              "probe": "observe(submission.solve([{id:\"a\"},{id:\"b\"}],\"b\"));",
+              "expected": [
+                {
+                  "id": "b"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "완료 항목만 모으기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "return items.filter(item => item.id === id);"
+      ],
+      "exercise": {
+        "id": "recovery-list-actions-repair-b",
+        "lessonId": "recovery-list-actions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-repair-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "id"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([{id:\"a\"},{id:\"b\"}],\"b\"));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-list-actions-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-repair-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "완료 항목만 모으기",
+            "probe": "observe(submission.solve([{id:\"a\"},{id:\"b\"}],\"b\"));",
+            "expected": [
+              {
+                "id": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "완료 항목만 모으기",
+        "answer": "[{\"id\":\"b\"}]",
+        "explanation": "완료 항목만 모으기",
+        "observation": {
+          "probe": "observe(submission.solve([{id:\"a\"},{id:\"b\"}],\"b\"));",
+          "expected": [
+            {
+              "id": "b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "conceptIds": [
+        "app.list-actions"
+      ],
+      "prompt": "추가 뒤 목록 개수 함께 알려 주기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 추가 뒤 목록 개수 함께 알려 주기 코드를 완성하세요.",
+      "source": "const next = [...items, {text}];\nreturn {items: next, count: next.length};",
+      "initialSource": "",
+      "referenceSource": "const next = [...items, {text}];\nreturn {items: next, count: next.length};",
+      "invocation": {
+        "signature": "solve(items, text)",
+        "inputsDescription": "items, text 입력값",
+        "call": "solve([], \"공부\")",
+        "expected": {
+          "items": [
+            {
+              "text": "공부"
+            }
+          ],
+          "count": 1
+        },
+        "observation": {
+          "probe": "observe(submission.solve([],\"공부\"));",
+          "expected": {
+            "items": [
+              {
+                "text": "공부"
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "examples": "function solve(items, text) {\nconst next = [...items, {text}];\nreturn {items: next, count: next.length};\n}\nsolve([], \"공부\") → {\"items\":[{\"text\":\"공부\"}],\"count\":1}",
+      "blocks": [
+        {
+          "blockId": "transfer-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "뒤에서 쓸 값을 이름에 담습니다.",
+          "why": "추가 뒤 목록 개수 함께 알려 주기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "추가 뒤 목록 개수 함께 알려 주기",
+            "answer": "{\"items\":[{\"text\":\"공부\"}],\"count\":1}",
+            "explanation": "추가 뒤 목록 개수 함께 알려 주기",
+            "observation": {
+              "probe": "observe(submission.solve([],\"공부\"));",
+              "expected": {
+                "items": [
+                  {
+                    "text": "공부"
+                  }
+                ],
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "추가 뒤 목록 개수 함께 알려 주기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "추가 뒤 목록 개수 함께 알려 주기",
+            "answer": "{\"items\":[{\"text\":\"공부\"}],\"count\":1}",
+            "explanation": "추가 뒤 목록 개수 함께 알려 주기",
+            "observation": {
+              "probe": "observe(submission.solve([],\"공부\"));",
+              "expected": {
+                "items": [
+                  {
+                    "text": "공부"
+                  }
+                ],
+                "count": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "추가 뒤 목록 개수 함께 알려 주기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const next = [...items, {text}];\nreturn {items: next, count: next.length};"
+      ],
+      "exercise": {
+        "id": "recovery-list-actions-transfer-a",
+        "lessonId": "recovery-list-actions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-transfer-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([],\"공부\"));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-list-actions-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-transfer-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "추가 뒤 목록 개수 함께 알려 주기",
+            "probe": "observe(submission.solve([],\"공부\"));",
+            "expected": {
+              "items": [
+                {
+                  "text": "공부"
+                }
+              ],
+              "count": 1
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "추가 뒤 목록 개수 함께 알려 주기",
+        "answer": "{\"items\":[{\"text\":\"공부\"}],\"count\":1}",
+        "explanation": "추가 뒤 목록 개수 함께 알려 주기",
+        "observation": {
+          "probe": "observe(submission.solve([],\"공부\"));",
+          "expected": {
+            "items": [
+              {
+                "text": "공부"
+              }
+            ],
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "conceptIds": [
+        "app.list-actions"
+      ],
+      "prompt": "삭제 버튼을 눌러 화면 목록 갱신하기",
+      "instructions": "버튼을 누른 뒤 id가 일치하는 항목을 배열과 화면에서 제거하세요.",
+      "source": "button.addEventListener(\"click\", () => {\n  const next = items.filter(item => item.id !== id);\n  root.replaceChildren(...next.map(item => {\n    const row = document.createElement(\"li\");\n    row.textContent = item.text;\n    return row;\n  }));\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "button.addEventListener(\"click\", () => {\n  const next = items.filter(item => item.id !== id);\n  root.replaceChildren(...next.map(item => {\n    const row = document.createElement(\"li\");\n    row.textContent = item.text;\n    return row;\n  }));\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(button, root, items, id)",
+        "inputsDescription": "button, root, items, id 입력값",
+        "call": "(()=>{const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];return solve(button,root,items,1);})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];for(const item of items){const row=document.createElement(\"li\");row.textContent=item.text;root.append(row);}const registered=submission.solve(button,root,items,1);button.click();observe({registered,text:[...root.children].map(row=>row.textContent),original:items.length});",
+          "expected": {
+            "registered": "등록됨",
+            "text": [
+              "산책"
+            ],
+            "original": 2
+          }
+        }
+      },
+      "examples": "button.addEventListener(\"click\", () => {\n  const next = items.filter(item => item.id !== id);\n  root.replaceChildren(...next.map(item => {\n    const row = document.createElement(\"li\");\n    row.textContent = item.text;\n    return row;\n  }));\n});\nreturn \"등록됨\";\n(()=>{const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];return solve(button,root,items,1);})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "transfer-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "버튼 클릭 뒤 실행할 동작을 등록합니다.",
+          "why": "버튼을 누른 뒤 id가 일치하는 항목을 배열과 화면에서 제거하세요.",
+          "misconception": "요소를 만들거나 이벤트를 등록하는 줄과 이벤트가 발생한 뒤 실행되는 줄은 시점이 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "answer": "\"등록됨\"",
+            "explanation": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];for(const item of items){const row=document.createElement(\"li\");row.textContent=item.text;root.append(row);}const registered=submission.solve(button,root,items,1);button.click();observe({registered,text:[...root.children].map(row=>row.textContent),original:items.length});",
+              "expected": {
+                "registered": "등록됨",
+                "text": [
+                  "산책"
+                ],
+                "original": 2
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "조건에 맞는 항목만 새 배열에 남깁니다.",
+          "why": "버튼을 누른 뒤 id가 일치하는 항목을 배열과 화면에서 제거하세요.",
+          "misconception": "요소를 만들거나 이벤트를 등록하는 줄과 이벤트가 발생한 뒤 실행되는 줄은 시점이 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "answer": "\"등록됨\"",
+            "explanation": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];for(const item of items){const row=document.createElement(\"li\");row.textContent=item.text;root.append(row);}const registered=submission.solve(button,root,items,1);button.click();observe({registered,text:[...root.children].map(row=>row.textContent),original:items.length});",
+              "expected": {
+                "registered": "등록됨",
+                "text": [
+                  "산책"
+                ],
+                "original": 2
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "화면에 보이는 기존 항목을 새 목록으로 바꿉니다.",
+          "why": "버튼을 누른 뒤 id가 일치하는 항목을 배열과 화면에서 제거하세요.",
+          "misconception": "요소를 만들거나 이벤트를 등록하는 줄과 이벤트가 발생한 뒤 실행되는 줄은 시점이 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "answer": "\"등록됨\"",
+            "explanation": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];for(const item of items){const row=document.createElement(\"li\");row.textContent=item.text;root.append(row);}const registered=submission.solve(button,root,items,1);button.click();observe({registered,text:[...root.children].map(row=>row.textContent),original:items.length});",
+              "expected": {
+                "registered": "등록됨",
+                "text": [
+                  "산책"
+                ],
+                "original": 2
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "새 화면 요소를 만듭니다.",
+          "why": "버튼을 누른 뒤 id가 일치하는 항목을 배열과 화면에서 제거하세요.",
+          "misconception": "요소를 만들거나 이벤트를 등록하는 줄과 이벤트가 발생한 뒤 실행되는 줄은 시점이 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "answer": "\"등록됨\"",
+            "explanation": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];for(const item of items){const row=document.createElement(\"li\");row.textContent=item.text;root.append(row);}const registered=submission.solve(button,root,items,1);button.click();observe({registered,text:[...root.children].map(row=>row.textContent),original:items.length});",
+              "expected": {
+                "registered": "등록됨",
+                "text": [
+                  "산책"
+                ],
+                "original": 2
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "요소에 보여 줄 글을 설정합니다.",
+          "why": "버튼을 누른 뒤 id가 일치하는 항목을 배열과 화면에서 제거하세요.",
+          "misconception": "요소를 만들거나 이벤트를 등록하는 줄과 이벤트가 발생한 뒤 실행되는 줄은 시점이 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "answer": "\"등록됨\"",
+            "explanation": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];for(const item of items){const row=document.createElement(\"li\");row.textContent=item.text;root.append(row);}const registered=submission.solve(button,root,items,1);button.click();observe({registered,text:[...root.children].map(row=>row.textContent),original:items.length});",
+              "expected": {
+                "registered": "등록됨",
+                "text": [
+                  "산책"
+                ],
+                "original": 2
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "결과를 호출한 곳에 돌려줍니다.",
+          "why": "버튼을 누른 뒤 id가 일치하는 항목을 배열과 화면에서 제거하세요.",
+          "misconception": "요소를 만들거나 이벤트를 등록하는 줄과 이벤트가 발생한 뒤 실행되는 줄은 시점이 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "answer": "\"등록됨\"",
+            "explanation": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];for(const item of items){const row=document.createElement(\"li\");row.textContent=item.text;root.append(row);}const registered=submission.solve(button,root,items,1);button.click();observe({registered,text:[...root.children].map(row=>row.textContent),original:items.length});",
+              "expected": {
+                "registered": "등록됨",
+                "text": [
+                  "산책"
+                ],
+                "original": 2
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-7",
+          "sourceRange": {
+            "startLine": 7,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "앞 줄에서 받은 값을 다음 동작에 사용합니다.",
+          "why": "버튼을 누른 뒤 id가 일치하는 항목을 배열과 화면에서 제거하세요.",
+          "misconception": "요소를 만들거나 이벤트를 등록하는 줄과 이벤트가 발생한 뒤 실행되는 줄은 시점이 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "answer": "\"등록됨\"",
+            "explanation": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];for(const item of items){const row=document.createElement(\"li\");row.textContent=item.text;root.append(row);}const registered=submission.solve(button,root,items,1);button.click();observe({registered,text:[...root.children].map(row=>row.textContent),original:items.length});",
+              "expected": {
+                "registered": "등록됨",
+                "text": [
+                  "산책"
+                ],
+                "original": 2
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-8",
+          "sourceRange": {
+            "startLine": 8,
+            "endLine": 8
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "앞 줄에서 받은 값을 다음 동작에 사용합니다.",
+          "why": "버튼을 누른 뒤 id가 일치하는 항목을 배열과 화면에서 제거하세요.",
+          "misconception": "요소를 만들거나 이벤트를 등록하는 줄과 이벤트가 발생한 뒤 실행되는 줄은 시점이 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "answer": "\"등록됨\"",
+            "explanation": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];for(const item of items){const row=document.createElement(\"li\");row.textContent=item.text;root.append(row);}const registered=submission.solve(button,root,items,1);button.click();observe({registered,text:[...root.children].map(row=>row.textContent),original:items.length});",
+              "expected": {
+                "registered": "등록됨",
+                "text": [
+                  "산책"
+                ],
+                "original": 2
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-9",
+          "sourceRange": {
+            "startLine": 9,
+            "endLine": 9
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "결과를 호출한 곳에 돌려줍니다.",
+          "why": "버튼을 누른 뒤 id가 일치하는 항목을 배열과 화면에서 제거하세요.",
+          "misconception": "요소를 만들거나 이벤트를 등록하는 줄과 이벤트가 발생한 뒤 실행되는 줄은 시점이 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "answer": "\"등록됨\"",
+            "explanation": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];for(const item of items){const row=document.createElement(\"li\");row.textContent=item.text;root.append(row);}const registered=submission.solve(button,root,items,1);button.click();observe({registered,text:[...root.children].map(row=>row.textContent),original:items.length});",
+              "expected": {
+                "registered": "등록됨",
+                "text": [
+                  "산책"
+                ],
+                "original": 2
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "삭제 버튼을 눌러 화면 목록 갱신하기",
+        "호출 뒤 화면에 보이는 요소와 배열을 따로 확인해요.",
+        "button.addEventListener(\"click\", () => {\n  const next = items.filter(item => item.id !== id);\n  root.replaceChildren(...next.map(item => {\n    const row = document.createElement(\"li\");\n    row.textContent = item.text;\n    return row;\n  }));\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-list-actions-transfer-b",
+        "lessonId": "recovery-list-actions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-transfer-b-checks-1-screen-screen",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "button",
+            "root",
+            "items",
+            "id"
+          ],
+          "async": false,
+          "runProbe": "const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];for(const item of items){const row=document.createElement(\"li\");row.textContent=item.text;root.append(row);}const registered=submission.solve(button,root,items,1);button.click();observe({registered,text:[...root.children].map(row=>row.textContent),original:items.length});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "document.createElement"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-list-actions-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-transfer-b-checks-1-screen-screen",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "삭제 버튼을 눌러 화면 목록 갱신하기",
+            "probe": "const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];for(const item of items){const row=document.createElement(\"li\");row.textContent=item.text;root.append(row);}const registered=submission.solve(button,root,items,1);button.click();observe({registered,text:[...root.children].map(row=>row.textContent),original:items.length});",
+            "expected": {
+              "registered": "등록됨",
+              "text": [
+                "산책"
+              ],
+              "original": 2
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "삭제 버튼을 눌러 화면 목록 갱신하기",
+        "answer": "\"등록됨\"",
+        "explanation": "삭제 전후 개수 비교하기",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");const root=document.createElement(\"ul\");const items=[{id:1,text:\"읽기\"},{id:2,text:\"산책\"}];for(const item of items){const row=document.createElement(\"li\");row.textContent=item.text;root.append(row);}const registered=submission.solve(button,root,items,1);button.click();observe({registered,text:[...root.children].map(row=>row.textContent),original:items.length});",
+          "expected": {
+            "registered": "등록됨",
+            "text": [
+              "산책"
+            ],
+            "original": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "conceptIds": [
+        "app.list-actions"
+      ],
+      "prompt": "복습: 원본을 유지하며 항목 추가하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 복습: 원본을 유지하며 항목 추가하기 코드를 완성하세요.",
+      "source": "return items.concat({text});",
+      "initialSource": "",
+      "referenceSource": "return items.concat({text});",
+      "invocation": {
+        "signature": "solve(items, text)",
+        "inputsDescription": "items, text 입력값",
+        "call": "solve([], \"복습\")",
+        "expected": [
+          {
+            "text": "복습"
+          }
+        ],
+        "observation": {
+          "probe": "observe(submission.solve([],\"복습\"));",
+          "expected": [
+            {
+              "text": "복습"
+            }
+          ]
+        }
+      },
+      "examples": "function solve(items, text) {\nreturn items.concat({text});\n}\nsolve([], \"복습\") → [{\"text\":\"복습\"}]",
+      "blocks": [
+        {
+          "blockId": "review-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "복습: 원본을 유지하며 항목 추가하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 원본을 유지하며 항목 추가하기",
+            "answer": "[{\"text\":\"복습\"}]",
+            "explanation": "복습: 원본을 유지하며 항목 추가하기",
+            "observation": {
+              "probe": "observe(submission.solve([],\"복습\"));",
+              "expected": [
+                {
+                  "text": "복습"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "복습: 원본을 유지하며 항목 추가하기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "return items.concat({text});"
+      ],
+      "exercise": {
+        "id": "recovery-list-actions-review-a",
+        "lessonId": "recovery-list-actions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-review-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([],\"복습\"));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-list-actions-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-review-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "복습: 원본을 유지하며 항목 추가하기",
+            "probe": "observe(submission.solve([],\"복습\"));",
+            "expected": [
+              {
+                "text": "복습"
+              }
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 원본을 유지하며 항목 추가하기",
+        "answer": "[{\"text\":\"복습\"}]",
+        "explanation": "복습: 원본을 유지하며 항목 추가하기",
+        "observation": {
+          "probe": "observe(submission.solve([],\"복습\"));",
+          "expected": [
+            {
+              "text": "복습"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "conceptIds": [
+        "app.list-actions"
+      ],
+      "prompt": "복습: 일치하는 항목 지우기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 복습: 일치하는 항목 지우기 코드를 완성하세요.",
+      "source": "return items.filter(item => item.id !== id);",
+      "initialSource": "",
+      "referenceSource": "return items.filter(item => item.id !== id);",
+      "invocation": {
+        "signature": "solve(items, id)",
+        "inputsDescription": "items, id 입력값",
+        "call": "solve([{id:1},{id:2}], 2)",
+        "expected": [
+          {
+            "id": 1
+          }
+        ],
+        "observation": {
+          "probe": "observe(submission.solve([{id:1},{id:2}],2));",
+          "expected": [
+            {
+              "id": 1
+            }
+          ]
+        }
+      },
+      "examples": "function solve(items, id) {\nreturn items.filter(item => item.id !== id);\n}\nsolve([{id:1},{id:2}], 2) → [{\"id\":1}]",
+      "blocks": [
+        {
+          "blockId": "review-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.list-actions"
+          ],
+          "meaning": "조건에 맞는 항목만 새 목록에 남깁니다.",
+          "why": "복습: 일치하는 항목 지우기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 일치하는 항목 지우기",
+            "answer": "[{\"id\":1}]",
+            "explanation": "복습: 일치하는 항목 지우기",
+            "observation": {
+              "probe": "observe(submission.solve([{id:1},{id:2}],2));",
+              "expected": [
+                {
+                  "id": 1
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "복습: 일치하는 항목 지우기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "return items.filter(item => item.id !== id);"
+      ],
+      "exercise": {
+        "id": "recovery-list-actions-review-b",
+        "lessonId": "recovery-list-actions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-review-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "id"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([{id:1},{id:2}],2));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-list-actions-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-list-actions-review-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "복습: 일치하는 항목 지우기",
+            "probe": "observe(submission.solve([{id:1},{id:2}],2));",
+            "expected": [
+              {
+                "id": 1
+              }
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 일치하는 항목 지우기",
+        "answer": "[{\"id\":1}]",
+        "explanation": "복습: 일치하는 항목 지우기",
+        "observation": {
+          "probe": "observe(submission.solve([{id:1},{id:2}],2));",
+          "expected": [
+            {
+              "id": 1
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
