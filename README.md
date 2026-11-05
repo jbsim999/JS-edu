@@ -1,3 +1,17 @@
+<!-- branch-work-report:start -->
+# 수정본 보존 브랜치 작업 보고
+
+- 브랜치: `codex/import-javascript-edu-lite`
+- 갱신일: 2026-11-05. 사용자 공개 푸시 승인 후 보존.
+- 기준: hwakyeongso/javascript-edu-lite의 main, `6e7a3c00b01f9ea17370a46703fed216a0b8353f`. 원래 JS-edu main b06ce3b와 공통 조상이 없는 별도 이력이다. 미병합 선행 작업 없음.
+- 목적: 원본 저장소 삭제에 대비해 수정본의 코드와 원래 2개 커밋을 이 저장소에 보존한다.
+- 누적 변경: 기존 JS-edu 대비 복습 경로, 따라쓰기·타자 연습·코드 분석·개발 영어, 교재 보완, Mac Lite 등이 포함되어 있다. 이번 보존 작업은 원본 코드 수정 없이 이 README 상단 보고서만 추가한다.
+- 검증: 원본 Git 객체와 완전한 로컬 bundle 검증, bundle 단독 오프라인 복원 시 커밋/전체 tree 일치 확인. 보고서 외 파일은 원본 tree와 대조한다.
+- 미실행: 앱 테스트·실제 화면·Mac/Windows 빌드. 이번 작업은 보존이며 개선판의 기능/교육 효과 검증은 아니다. 기존 main 병합·패키지 교체·원본 저장소 삭제는 수행하지 않는다.
+- 확인: [원본 보존 커밋](https://github.com/jbsim999/JS-edu/commit/6e7a3c00b01f9ea17370a46703fed216a0b8353f), [기존 main](https://github.com/jbsim999/JS-edu/tree/b06ce3bb5dce5ac2aaecd79c9f7fcaa194934b01), [학습 작성 기획](docs/sol-hand-coding-implementation-brief.md). 로컬 bundle은 GitHub 첨부가 아니다.
+
+<!-- branch-work-report:end -->
+
 # JavaScript-edu Lite
 
 [jbsim999/JS-edu](https://github.com/jbsim999/JS-edu)를 바탕으로 기능을 더한 버전이에요.
