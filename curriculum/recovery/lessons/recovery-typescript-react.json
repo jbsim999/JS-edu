@@ -1,0 +1,1813 @@
+{
+  "id": "recovery-typescript-react",
+  "track": "typescript",
+  "revision": "1",
+  "title": "React 컴포넌트와 TypeScript",
+  "conceptIds": [
+    "typescript.react"
+  ],
+  "prerequisites": [
+    "recovery-cart-summary"
+  ],
+  "officialSource": "https://react.dev/learn/typescript",
+  "stages": [
+    {
+      "id": "stage-1",
+      "kind": "predict",
+      "variantId": "predict-a",
+      "title": "결과 먼저 생각하기"
+    },
+    {
+      "id": "stage-2",
+      "kind": "predict",
+      "variantId": "predict-b",
+      "title": "다른 예로 확인하기"
+    },
+    {
+      "id": "stage-3",
+      "kind": "guided",
+      "variantId": "guided-a",
+      "title": "예제 따라 쓰기"
+    },
+    {
+      "id": "stage-4",
+      "kind": "guided",
+      "variantId": "guided-b",
+      "title": "코드 연결하기"
+    },
+    {
+      "id": "stage-5",
+      "kind": "repair",
+      "variantId": "repair-a",
+      "title": "잘못된 타입 고치기"
+    },
+    {
+      "id": "stage-6",
+      "kind": "repair",
+      "variantId": "repair-b",
+      "title": "다시 고쳐 보기"
+    },
+    {
+      "id": "stage-7",
+      "kind": "independent",
+      "variantId": "independent-a",
+      "title": "새 문제 적용하기"
+    },
+    {
+      "id": "stage-8",
+      "kind": "independent",
+      "variantId": "independent-b",
+      "title": "혼자 다시 써 보기"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "prompt": "props의 타입을 정해 컴포넌트에 전달하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type GreetingProps = { name: string };\nfunction Greeting({ name }: GreetingProps) {\n  return <h1>안녕, {name}!</h1>;\n}",
+      "initialSource": "",
+      "referenceSource": "type GreetingProps = { name: string };\nfunction Greeting({ name }: GreetingProps) {\n  return <h1>안녕, {name}!</h1>;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "props의 타입을 정해 컴포넌트에 전달하기",
+        "expected": "GreetingProps"
+      },
+      "examples": "type GreetingProps = { name: string };\nfunction Greeting({ name }: GreetingProps) {\n  return <h1>안녕, {name}!</h1>;\n}",
+      "blocks": [
+        {
+          "blockId": "predict-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "props의 타입을 정해 컴포넌트에 전달하기",
+            "answer": "GreetingProps",
+            "explanation": "GreetingProps처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "props의 타입을 정해 컴포넌트에 전달하기",
+            "answer": "GreetingProps",
+            "explanation": "GreetingProps처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "props의 타입을 정해 컴포넌트에 전달하기",
+            "answer": "GreetingProps",
+            "explanation": "GreetingProps처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "props의 타입을 정해 컴포넌트에 전달하기",
+            "answer": "GreetingProps",
+            "explanation": "GreetingProps처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 React 컴포넌트와 TypeScript이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type GreetingProps = { name: string };\nfunction Greeting({ name }: GreetingProps) {\n  return <h1>안녕, {name}!</h1>;\n}"
+      ],
+      "exampleSource": "type GreetingProps = { name: string };\nfunction Greeting({ name }: GreetingProps) {\n  return <h1>안녕, {name}!</h1>;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/typescript",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-react-predict-a",
+        "lessonId": "recovery-typescript-react",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-predict-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type GreetingProps = { name: string };\nfunction Greeting({ name }: GreetingProps) {\n  return <h1>안녕, {name}!</h1>;\n}",
+          "exampleUrl": "https://react.dev/learn/typescript"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-react-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-predict-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "props의 타입을 정해 컴포넌트에 전달하기",
+        "answer": "GreetingProps",
+        "explanation": "React 컴포넌트와 TypeScript 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "prompt": "선택 가능한 props에 기본값 주기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type BadgeProps = { label: string; tone?: \"blue\" | \"gray\" };\nfunction Badge({ label, tone = \"blue\" }: BadgeProps) {\n  return <span className={tone}>{label}</span>;\n}",
+      "initialSource": "",
+      "referenceSource": "type BadgeProps = { label: string; tone?: \"blue\" | \"gray\" };\nfunction Badge({ label, tone = \"blue\" }: BadgeProps) {\n  return <span className={tone}>{label}</span>;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "선택 가능한 props에 기본값 주기",
+        "expected": "BadgeProps"
+      },
+      "examples": "type BadgeProps = { label: string; tone?: \"blue\" | \"gray\" };\nfunction Badge({ label, tone = \"blue\" }: BadgeProps) {\n  return <span className={tone}>{label}</span>;\n}",
+      "blocks": [
+        {
+          "blockId": "predict-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택 가능한 props에 기본값 주기",
+            "answer": "BadgeProps",
+            "explanation": "BadgeProps처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택 가능한 props에 기본값 주기",
+            "answer": "BadgeProps",
+            "explanation": "BadgeProps처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택 가능한 props에 기본값 주기",
+            "answer": "BadgeProps",
+            "explanation": "BadgeProps처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택 가능한 props에 기본값 주기",
+            "answer": "BadgeProps",
+            "explanation": "BadgeProps처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 React 컴포넌트와 TypeScript이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type BadgeProps = { label: string; tone?: \"blue\" | \"gray\" };\nfunction Badge({ label, tone = \"blue\" }: BadgeProps) {\n  return <span className={tone}>{label}</span>;\n}"
+      ],
+      "exampleSource": "type BadgeProps = { label: string; tone?: \"blue\" | \"gray\" };\nfunction Badge({ label, tone = \"blue\" }: BadgeProps) {\n  return <span className={tone}>{label}</span>;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/typescript",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-react-predict-b",
+        "lessonId": "recovery-typescript-react",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-predict-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type BadgeProps = { label: string; tone?: \"blue\" | \"gray\" };\nfunction Badge({ label, tone = \"blue\" }: BadgeProps) {\n  return <span className={tone}>{label}</span>;\n}",
+          "exampleUrl": "https://react.dev/learn/typescript"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-react-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-predict-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "선택 가능한 props에 기본값 주기",
+        "answer": "BadgeProps",
+        "explanation": "React 컴포넌트와 TypeScript 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "prompt": "useState가 초기값에서 타입을 추론하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "import { useState } from \"react\";\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(value => value + 1)}>{count}</button>;\n}",
+      "initialSource": "",
+      "referenceSource": "import { useState } from \"react\";\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(value => value + 1)}>{count}</button>;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "useState가 초기값에서 타입을 추론하기",
+        "expected": "number"
+      },
+      "examples": "import { useState } from \"react\";\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(value => value + 1)}>{count}</button>;\n}",
+      "blocks": [
+        {
+          "blockId": "guided-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "React에서 쓸 Hook이나 타입을 가져옵니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "useState가 초기값에서 타입을 추론하기",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "useState가 초기값에서 타입을 추론하기",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "useState가 초기값에서 타입을 추론하기",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "useState가 초기값에서 타입을 추론하기",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-a-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "useState가 초기값에서 타입을 추론하기",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 React 컴포넌트와 TypeScript이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "import { useState } from \"react\";\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(value => value + 1)}>{count}</button>;\n}"
+      ],
+      "exampleSource": "import { useState } from \"react\";\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(value => value + 1)}>{count}</button>;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/typescript",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-react-guided-a",
+        "lessonId": "recovery-typescript-react",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-guided-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "import { useState } from \"react\";\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(value => value + 1)}>{count}</button>;\n}",
+          "exampleUrl": "https://react.dev/learn/typescript"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-react-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-guided-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "useState가 초기값에서 타입을 추론하기",
+        "answer": "number",
+        "explanation": "React 컴포넌트와 TypeScript 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "prompt": "null도 가능한 state를 명시하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "import { useState } from \"react\";\nfunction SelectedName() {\n  const [name, setName] = useState<string | null>(null);\n  return <button onClick={() => setName(\"Jin\")}>{name ?? \"선택 안 됨\"}</button>;\n}",
+      "initialSource": "",
+      "referenceSource": "import { useState } from \"react\";\nfunction SelectedName() {\n  const [name, setName] = useState<string | null>(null);\n  return <button onClick={() => setName(\"Jin\")}>{name ?? \"선택 안 됨\"}</button>;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "null도 가능한 state를 명시하기",
+        "expected": "string | null"
+      },
+      "examples": "import { useState } from \"react\";\nfunction SelectedName() {\n  const [name, setName] = useState<string | null>(null);\n  return <button onClick={() => setName(\"Jin\")}>{name ?? \"선택 안 됨\"}</button>;\n}",
+      "blocks": [
+        {
+          "blockId": "guided-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "React에서 쓸 Hook이나 타입을 가져옵니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "null도 가능한 state를 명시하기",
+            "answer": "string | null",
+            "explanation": "string | null처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "null도 가능한 state를 명시하기",
+            "answer": "string | null",
+            "explanation": "string | null처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "null도 가능한 state를 명시하기",
+            "answer": "string | null",
+            "explanation": "string | null처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "null도 가능한 state를 명시하기",
+            "answer": "string | null",
+            "explanation": "string | null처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-b-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "null도 가능한 state를 명시하기",
+            "answer": "string | null",
+            "explanation": "string | null처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 React 컴포넌트와 TypeScript이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "import { useState } from \"react\";\nfunction SelectedName() {\n  const [name, setName] = useState<string | null>(null);\n  return <button onClick={() => setName(\"Jin\")}>{name ?? \"선택 안 됨\"}</button>;\n}"
+      ],
+      "exampleSource": "import { useState } from \"react\";\nfunction SelectedName() {\n  const [name, setName] = useState<string | null>(null);\n  return <button onClick={() => setName(\"Jin\")}>{name ?? \"선택 안 됨\"}</button>;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/typescript",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-react-guided-b",
+        "lessonId": "recovery-typescript-react",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-guided-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "import { useState } from \"react\";\nfunction SelectedName() {\n  const [name, setName] = useState<string | null>(null);\n  return <button onClick={() => setName(\"Jin\")}>{name ?? \"선택 안 됨\"}</button>;\n}",
+          "exampleUrl": "https://react.dev/learn/typescript"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-react-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-guided-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "null도 가능한 state를 명시하기",
+        "answer": "string | null",
+        "explanation": "React 컴포넌트와 TypeScript 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "prompt": "입력 이벤트에서 문자열 값 읽기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "import { useState } from \"react\";\nfunction SearchBox() {\n  const [query, setQuery] = useState(\"\");\n  return <input value={query} onChange={event => setQuery(event.currentTarget.value)} />;\n}",
+      "initialSource": "import { useState } from \"react\";\nfunction SearchBox() {\n  const [query, setQuery] = useState(\"\");\n  return <input value={query} onChange={event => setQuery(event.currentTarget.value)} />;\n}",
+      "referenceSource": "import { useState } from \"react\";\nfunction SearchBox() {\n  const [query, setQuery] = useState(\"\");\n  return <input value={query} onChange={event => setQuery(event.currentTarget.value)} />;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "입력 이벤트에서 문자열 값 읽기",
+        "expected": "JSX가 event 타입을 추론"
+      },
+      "examples": "import { useState } from \"react\";\nfunction SearchBox() {\n  const [query, setQuery] = useState(\"\");\n  return <input value={query} onChange={event => setQuery(event.currentTarget.value)} />;\n}",
+      "blocks": [
+        {
+          "blockId": "repair-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "React에서 쓸 Hook이나 타입을 가져옵니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력 이벤트에서 문자열 값 읽기",
+            "answer": "JSX가 event 타입을 추론",
+            "explanation": "JSX가 event 타입을 추론처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력 이벤트에서 문자열 값 읽기",
+            "answer": "JSX가 event 타입을 추론",
+            "explanation": "JSX가 event 타입을 추론처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력 이벤트에서 문자열 값 읽기",
+            "answer": "JSX가 event 타입을 추론",
+            "explanation": "JSX가 event 타입을 추론처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력 이벤트에서 문자열 값 읽기",
+            "answer": "JSX가 event 타입을 추론",
+            "explanation": "JSX가 event 타입을 추론처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-a-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력 이벤트에서 문자열 값 읽기",
+            "answer": "JSX가 event 타입을 추론",
+            "explanation": "JSX가 event 타입을 추론처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 React 컴포넌트와 TypeScript이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "import { useState } from \"react\";\nfunction SearchBox() {\n  const [query, setQuery] = useState(\"\");\n  return <input value={query} onChange={event => setQuery(event.currentTarget.value)} />;\n}"
+      ],
+      "exampleSource": "import { useState } from \"react\";\nfunction SearchBox() {\n  const [query, setQuery] = useState(\"\");\n  return <input value={query} onChange={event => setQuery(event.currentTarget.value)} />;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/typescript",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-react-repair-a",
+        "lessonId": "recovery-typescript-react",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-repair-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "import { useState } from \"react\";\nfunction SearchBox() {\n  const [query, setQuery] = useState(\"\");\n  return <input value={query} onChange={event => setQuery(event.currentTarget.value)} />;\n}",
+          "exampleUrl": "https://react.dev/learn/typescript"
+        },
+        "editable": {
+          "initialBody": "import { useState } from \"react\";\nfunction SearchBox() {\n  const [query, setQuery] = useState(\"\");\n  return <input value={query} onChange={event => setQuery(event.currentTarget.value)} />;\n}"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-react-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-repair-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "import { useState } from \"react\";\nfunction SearchBox() {\n  const [query, setQuery] = useState(\"\");\n  return <input value={query} onChange={event => setQuery(event.currentTarget.value)} />;\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "입력 이벤트에서 문자열 값 읽기",
+        "answer": "JSX가 event 타입을 추론",
+        "explanation": "React 컴포넌트와 TypeScript 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "prompt": "DOM ref가 가리킬 요소 타입 적기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "import { useRef } from \"react\";\nfunction NameInput() {\n  const inputRef = useRef<HTMLInputElement>(null);\n  return <input ref={inputRef} />;\n}",
+      "initialSource": "import { useRef } from \"react\";\nfunction NameInput() {\n  const inputRef = useRef<HTMLInputElement>(null);\n  return <input ref={inputRef} />;\n}",
+      "referenceSource": "import { useRef } from \"react\";\nfunction NameInput() {\n  const inputRef = useRef<HTMLInputElement>(null);\n  return <input ref={inputRef} />;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "DOM ref가 가리킬 요소 타입 적기",
+        "expected": "HTMLInputElement | null"
+      },
+      "examples": "import { useRef } from \"react\";\nfunction NameInput() {\n  const inputRef = useRef<HTMLInputElement>(null);\n  return <input ref={inputRef} />;\n}",
+      "blocks": [
+        {
+          "blockId": "repair-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "React에서 쓸 Hook이나 타입을 가져옵니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "DOM ref가 가리킬 요소 타입 적기",
+            "answer": "HTMLInputElement | null",
+            "explanation": "HTMLInputElement | null처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "DOM ref가 가리킬 요소 타입 적기",
+            "answer": "HTMLInputElement | null",
+            "explanation": "HTMLInputElement | null처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "DOM ref가 가리킬 요소 타입 적기",
+            "answer": "HTMLInputElement | null",
+            "explanation": "HTMLInputElement | null처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "DOM ref가 가리킬 요소 타입 적기",
+            "answer": "HTMLInputElement | null",
+            "explanation": "HTMLInputElement | null처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-b-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "DOM ref가 가리킬 요소 타입 적기",
+            "answer": "HTMLInputElement | null",
+            "explanation": "HTMLInputElement | null처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 React 컴포넌트와 TypeScript이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "import { useRef } from \"react\";\nfunction NameInput() {\n  const inputRef = useRef<HTMLInputElement>(null);\n  return <input ref={inputRef} />;\n}"
+      ],
+      "exampleSource": "import { useRef } from \"react\";\nfunction NameInput() {\n  const inputRef = useRef<HTMLInputElement>(null);\n  return <input ref={inputRef} />;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/typescript",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-react-repair-b",
+        "lessonId": "recovery-typescript-react",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-repair-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "import { useRef } from \"react\";\nfunction NameInput() {\n  const inputRef = useRef<HTMLInputElement>(null);\n  return <input ref={inputRef} />;\n}",
+          "exampleUrl": "https://react.dev/learn/typescript"
+        },
+        "editable": {
+          "initialBody": "import { useRef } from \"react\";\nfunction NameInput() {\n  const inputRef = useRef<HTMLInputElement>(null);\n  return <input ref={inputRef} />;\n}"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-react-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-repair-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "import { useRef } from \"react\";\nfunction NameInput() {\n  const inputRef = useRef<HTMLInputElement>(null);\n  return <input ref={inputRef} />;\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "DOM ref가 가리킬 요소 타입 적기",
+        "answer": "HTMLInputElement | null",
+        "explanation": "React 컴포넌트와 TypeScript 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "independent-a",
+      "kind": "independent",
+      "prompt": "컴포넌트 안에 넣을 내용의 타입 받기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "import type { ReactNode } from \"react\";\ntype PanelProps = { children: ReactNode };\nfunction Panel({ children }: PanelProps) {\n  return <section>{children}</section>;\n}",
+      "initialSource": "",
+      "referenceSource": "import type { ReactNode } from \"react\";\ntype PanelProps = { children: ReactNode };\nfunction Panel({ children }: PanelProps) {\n  return <section>{children}</section>;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "컴포넌트 안에 넣을 내용의 타입 받기",
+        "expected": "ReactNode"
+      },
+      "examples": "import type { ReactNode } from \"react\";\ntype PanelProps = { children: ReactNode };\nfunction Panel({ children }: PanelProps) {\n  return <section>{children}</section>;\n}",
+      "blocks": [
+        {
+          "blockId": "independent-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "React에서 쓸 Hook이나 타입을 가져옵니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "컴포넌트 안에 넣을 내용의 타입 받기",
+            "answer": "ReactNode",
+            "explanation": "ReactNode처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "컴포넌트 안에 넣을 내용의 타입 받기",
+            "answer": "ReactNode",
+            "explanation": "ReactNode처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "컴포넌트 안에 넣을 내용의 타입 받기",
+            "answer": "ReactNode",
+            "explanation": "ReactNode처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "컴포넌트 안에 넣을 내용의 타입 받기",
+            "answer": "ReactNode",
+            "explanation": "ReactNode처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-a-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "컴포넌트 안에 넣을 내용의 타입 받기",
+            "answer": "ReactNode",
+            "explanation": "ReactNode처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 React 컴포넌트와 TypeScript이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "import type { ReactNode } from \"react\";\ntype PanelProps = { children: ReactNode };\nfunction Panel({ children }: PanelProps) {\n  return <section>{children}</section>;\n}"
+      ],
+      "exampleSource": "import type { ReactNode } from \"react\";\ntype PanelProps = { children: ReactNode };\nfunction Panel({ children }: PanelProps) {\n  return <section>{children}</section>;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/typescript",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-react-independent-a",
+        "lessonId": "recovery-typescript-react",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-independent-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "import type { ReactNode } from \"react\";\ntype PanelProps = { children: ReactNode };\nfunction Panel({ children }: PanelProps) {\n  return <section>{children}</section>;\n}",
+          "exampleUrl": "https://react.dev/learn/typescript"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-react-independent-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-independent-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "컴포넌트 안에 넣을 내용의 타입 받기",
+        "answer": "ReactNode",
+        "explanation": "React 컴포넌트와 TypeScript 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "independent-b",
+      "kind": "independent",
+      "prompt": "목록 데이터 타입과 key 연결하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type Task = { id: number; title: string };\nfunction TaskList({ tasks }: { tasks: Task[] }) {\n  return <ul>{tasks.map(task => <li key={task.id}>{task.title}</li>)}</ul>;\n}",
+      "initialSource": "",
+      "referenceSource": "type Task = { id: number; title: string };\nfunction TaskList({ tasks }: { tasks: Task[] }) {\n  return <ul>{tasks.map(task => <li key={task.id}>{task.title}</li>)}</ul>;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "목록 데이터 타입과 key 연결하기",
+        "expected": "Task[]"
+      },
+      "examples": "type Task = { id: number; title: string };\nfunction TaskList({ tasks }: { tasks: Task[] }) {\n  return <ul>{tasks.map(task => <li key={task.id}>{task.title}</li>)}</ul>;\n}",
+      "blocks": [
+        {
+          "blockId": "independent-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "목록 데이터 타입과 key 연결하기",
+            "answer": "Task[]",
+            "explanation": "Task[]처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "목록 데이터 타입과 key 연결하기",
+            "answer": "Task[]",
+            "explanation": "Task[]처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "목록 데이터 타입과 key 연결하기",
+            "answer": "Task[]",
+            "explanation": "Task[]처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "목록 데이터 타입과 key 연결하기",
+            "answer": "Task[]",
+            "explanation": "Task[]처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 React 컴포넌트와 TypeScript이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type Task = { id: number; title: string };\nfunction TaskList({ tasks }: { tasks: Task[] }) {\n  return <ul>{tasks.map(task => <li key={task.id}>{task.title}</li>)}</ul>;\n}"
+      ],
+      "exampleSource": "type Task = { id: number; title: string };\nfunction TaskList({ tasks }: { tasks: Task[] }) {\n  return <ul>{tasks.map(task => <li key={task.id}>{task.title}</li>)}</ul>;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/typescript",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-react-independent-b",
+        "lessonId": "recovery-typescript-react",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-independent-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type Task = { id: number; title: string };\nfunction TaskList({ tasks }: { tasks: Task[] }) {\n  return <ul>{tasks.map(task => <li key={task.id}>{task.title}</li>)}</ul>;\n}",
+          "exampleUrl": "https://react.dev/learn/typescript"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-react-independent-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-independent-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "목록 데이터 타입과 key 연결하기",
+        "answer": "Task[]",
+        "explanation": "React 컴포넌트와 TypeScript 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "prompt": "버튼 이벤트를 타입에 맞게 전달하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type SaveButtonProps = { onSave: (id: number) => void };\nfunction SaveButton({ onSave }: SaveButtonProps) {\n  return <button onClick={() => onSave(1)}>저장</button>;\n}",
+      "initialSource": "",
+      "referenceSource": "type SaveButtonProps = { onSave: (id: number) => void };\nfunction SaveButton({ onSave }: SaveButtonProps) {\n  return <button onClick={() => onSave(1)}>저장</button>;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "버튼 이벤트를 타입에 맞게 전달하기",
+        "expected": "(id: number) => void"
+      },
+      "examples": "type SaveButtonProps = { onSave: (id: number) => void };\nfunction SaveButton({ onSave }: SaveButtonProps) {\n  return <button onClick={() => onSave(1)}>저장</button>;\n}",
+      "blocks": [
+        {
+          "blockId": "review-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "버튼 이벤트를 타입에 맞게 전달하기",
+            "answer": "(id: number) => void",
+            "explanation": "(id: number) => void처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "버튼 이벤트를 타입에 맞게 전달하기",
+            "answer": "(id: number) => void",
+            "explanation": "(id: number) => void처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "버튼 이벤트를 타입에 맞게 전달하기",
+            "answer": "(id: number) => void",
+            "explanation": "(id: number) => void처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "버튼 이벤트를 타입에 맞게 전달하기",
+            "answer": "(id: number) => void",
+            "explanation": "(id: number) => void처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 React 컴포넌트와 TypeScript이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type SaveButtonProps = { onSave: (id: number) => void };\nfunction SaveButton({ onSave }: SaveButtonProps) {\n  return <button onClick={() => onSave(1)}>저장</button>;\n}"
+      ],
+      "exampleSource": "type SaveButtonProps = { onSave: (id: number) => void };\nfunction SaveButton({ onSave }: SaveButtonProps) {\n  return <button onClick={() => onSave(1)}>저장</button>;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/typescript",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-react-review-a",
+        "lessonId": "recovery-typescript-react",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-review-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type SaveButtonProps = { onSave: (id: number) => void };\nfunction SaveButton({ onSave }: SaveButtonProps) {\n  return <button onClick={() => onSave(1)}>저장</button>;\n}",
+          "exampleUrl": "https://react.dev/learn/typescript"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-react-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-review-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "버튼 이벤트를 타입에 맞게 전달하기",
+        "answer": "(id: number) => void",
+        "explanation": "React 컴포넌트와 TypeScript 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "prompt": "화면에 좁혀진 데이터 표시하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type LoadState = { status: \"ready\"; name: string } | { status: \"loading\" };\nfunction UserPanel({ state }: { state: LoadState }) {\n  if (state.status === \"loading\") return <p>불러오는 중</p>;\n  return <p>{state.name}</p>;\n}",
+      "initialSource": "",
+      "referenceSource": "type LoadState = { status: \"ready\"; name: string } | { status: \"loading\" };\nfunction UserPanel({ state }: { state: LoadState }) {\n  if (state.status === \"loading\") return <p>불러오는 중</p>;\n  return <p>{state.name}</p>;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "화면에 좁혀진 데이터 표시하기",
+        "expected": "LoadState"
+      },
+      "examples": "type LoadState = { status: \"ready\"; name: string } | { status: \"loading\" };\nfunction UserPanel({ state }: { state: LoadState }) {\n  if (state.status === \"loading\") return <p>불러오는 중</p>;\n  return <p>{state.name}</p>;\n}",
+      "blocks": [
+        {
+          "blockId": "review-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "화면에 좁혀진 데이터 표시하기",
+            "answer": "LoadState",
+            "explanation": "LoadState처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "화면에 좁혀진 데이터 표시하기",
+            "answer": "LoadState",
+            "explanation": "LoadState처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "조건을 확인한 뒤 이 분기 안에서 사용할 수 있는 타입을 좁힙니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "화면에 좁혀진 데이터 표시하기",
+            "answer": "LoadState",
+            "explanation": "LoadState처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "화면에 좁혀진 데이터 표시하기",
+            "answer": "LoadState",
+            "explanation": "LoadState처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-b-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "typescript.react"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "React 컴포넌트와 TypeScript에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "화면에 좁혀진 데이터 표시하기",
+            "answer": "LoadState",
+            "explanation": "LoadState처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 React 컴포넌트와 TypeScript이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type LoadState = { status: \"ready\"; name: string } | { status: \"loading\" };\nfunction UserPanel({ state }: { state: LoadState }) {\n  if (state.status === \"loading\") return <p>불러오는 중</p>;\n  return <p>{state.name}</p>;\n}"
+      ],
+      "exampleSource": "type LoadState = { status: \"ready\"; name: string } | { status: \"loading\" };\nfunction UserPanel({ state }: { state: LoadState }) {\n  if (state.status === \"loading\") return <p>불러오는 중</p>;\n  return <p>{state.name}</p>;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/typescript",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-react-review-b",
+        "lessonId": "recovery-typescript-react",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-review-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type LoadState = { status: \"ready\"; name: string } | { status: \"loading\" };\nfunction UserPanel({ state }: { state: LoadState }) {\n  if (state.status === \"loading\") return <p>불러오는 중</p>;\n  return <p>{state.name}</p>;\n}",
+          "exampleUrl": "https://react.dev/learn/typescript"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-react-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-react-review-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "화면에 좁혀진 데이터 표시하기",
+        "answer": "LoadState",
+        "explanation": "React 컴포넌트와 TypeScript 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    }
+  ]
+}

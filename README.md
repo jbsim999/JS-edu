@@ -1,3 +1,14 @@
+<!-- branch-work-report:start -->
+
+## codex/integrate-lite · Lite 학습 기능을 정식 앱에 통합
+
+- **기준·상태**: 2026-12-01, main `b06ce3bb5dce5ac2aaecd79c9f7fcaa194934b01`에서 분기. 미병합 선행 작업 없음. Lite 원본 `6e7a3c0`은 보존 브랜치에서 가져왔다. 0.2.0 소스 통합과 로컬·독립 브라우저 검사를 마쳤으며 세 CPU 최종 패키징을 준비한다.
+- **변경**: 기존 52강·55실습을 보존하고 설명·따라쓰기·용어 도움·타자·위치 복원을 추가했다. 회복 32강(실행 가능한 JavaScript22강, 예제 입력 전용 React5강·TypeScript5강)을 연결했다. 공개 안내55개와 Acorn을 패키지에 포함하고 기존 0.1.3 UI·vendor 무결성·CI 전송 계약을 유지했다.
+- **검증**: 고정 Node 전체 검사 PASS(378테스트 중373 PASS/5skip), 독립 Chrome157의 회복 JS247변형·397조건·대표오답263개·대안85개 PASS. 독립 UI7그룹과 통합 검토 PASS. [통합 판단·검증 범위](docs/lite-integration.md)를 따른다.
+- **남은 작업**: 동일 커밋의 Windows x64·Mac Intel·Apple Silicon 최종 ZIP·실제 앱 검수와 게시. 아래0.1.3 다운로드는 이전 검증 배포본이며 새 기능을 포함했다고 표시하지 않는다. 미서명/미공증, 실제 기기·OS IME·스크린리더 및 학습 효과는 미검증이다.
+
+<!-- branch-work-report:end -->
+
 <div align="center">
 
 <img src="docs/assets/javascript-edu-banner.svg" alt="JavaScript-edu — 원리를 이해하고, 코드로 확인하는 JavaScript" width="100%" />
@@ -19,6 +30,8 @@
 JavaScript-edu는 **한국어 웹 교재와 로컬 코드 실행·자동 채점을 함께 제공하는 학습 앱**입니다. “같은 객체를 복사했는데 왜 원본이 바뀔까?”, “함수 호출이 끝난 뒤에도 값은 어떻게 남아 있을까?” 같은 질문을 코드를 바꾸고 실행하며 확인합니다.
 
 수업은 **이론 → 예시 → 문제풀이 → 실무 심화 → 직접 코딩**으로 이어집니다. ECMAScript 언어 규칙과 브라우저·Node.js API를 나누어 설명하고, 공식 자료의 출처와 실제 실행 환경을 함께 제공합니다.
+
+개발 소스의 **손코딩 다시 시작** 경로에서는 짧게 예측하고, 예시를 읽고 입력한 뒤, 새 요구를 직접 풀고 다른 날 복습합니다. JavaScript 22강과 React·TypeScript 각5강을 선택할 수 있습니다. React·TypeScript는 예제 입력 비교까지 제공하며 해당 언어의 실행·컴파일 검사와 구분합니다. [회복 학습 로드맵](docs/javascript-learning-roadmap.md) · [통합 범위](docs/lite-integration.md)
 
 > **개발 상태** — 52강·55실습과 코드 문법 색상, 용어 사전, 진도 저장을 제공합니다. 0.1.3 프리뷰에는 오답 강조, 학습 목표·공식 자료 카드, 넓은 화면 목차와 SVG 펼침 아이콘의 중앙 정렬을 반영했습니다. Windows x64·Mac Intel·Apple Silicon의 최종 ZIP 대조·실제 앱 실행 검사를 통과했습니다. [0.1.3 프리뷰](https://github.com/jbsim999/JS-edu/releases/tag/v0.1.3) · [패키지 검증 기록](docs/desktop-0.1.3-evidence.json)
 

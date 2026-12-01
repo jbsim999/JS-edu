@@ -1,0 +1,1657 @@
+{
+  "id": "recovery-fetch-json",
+  "revision": "2",
+  "title": "fetch로 JSON 받기",
+  "conceptIds": [
+    "async.fetch-json"
+  ],
+  "prerequisites": [
+    "recovery-promise-async"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "conceptIds": [
+        "async.fetch-json"
+      ],
+      "prompt": "고정 자료 요청하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 고정 자료 요청하기 코드를 완성하세요.",
+      "source": "const response = await fetch(baseUrl + \"products\");\nreturn response.status;",
+      "initialSource": "",
+      "referenceSource": "const response = await fetch(baseUrl + \"products\");\nreturn response.status;",
+      "invocation": {
+        "signature": "solve(baseUrl)",
+        "inputsDescription": "baseUrl: 인터넷이 아닌 앱의 고정 로컬 실습 주소",
+        "call": "solve(\"/_fixtures/http/\")",
+        "expected": 200,
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": 200
+        }
+      },
+      "examples": "async function solve(baseUrl) {\nconst response = await fetch(baseUrl + \"products\");\nreturn response.status;\n}\nsolve(\"/_fixtures/http/\") → 200",
+      "blocks": [
+        {
+          "blockId": "predict-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch는 Response를 돌려주고 status에는 HTTP 상태 코드가 들어 있어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "고정 자료 요청하기",
+            "answer": "200",
+            "explanation": "fetch는 Response를 돌려주고 status에는 HTTP 상태 코드가 들어 있어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": 200
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "fetch는 Response를 돌려주고 status에는 HTTP 상태 코드가 들어 있어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "고정 자료 요청하기",
+            "answer": "200",
+            "explanation": "fetch는 Response를 돌려주고 status에는 HTTP 상태 코드가 들어 있어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": 200
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "fetch는 Response를 돌려주고 status에는 HTTP 상태 코드가 들어 있어요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const response = await fetch(baseUrl + \"products\");\nreturn response.status;"
+      ],
+      "exercise": {
+        "id": "recovery-fetch-json-predict-a",
+        "lessonId": "recovery-fetch-json",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-predict-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "baseUrl"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(\"/_fixtures/http/\"));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "fetch"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-fetch-json-predict-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-predict-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "고정 자료 요청하기",
+            "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+            "expected": 200
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "고정 자료 요청하기",
+        "answer": "200",
+        "explanation": "fetch는 Response를 돌려주고 status에는 HTTP 상태 코드가 들어 있어요.",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": 200
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "conceptIds": [
+        "async.fetch-json"
+      ],
+      "prompt": "응답이 성공인지 확인하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 응답이 성공인지 확인하기 코드를 완성하세요.",
+      "source": "const response = await fetch(baseUrl + \"products\");\nreturn response.ok;",
+      "initialSource": "",
+      "referenceSource": "const response = await fetch(baseUrl + \"products\");\nreturn response.ok;",
+      "invocation": {
+        "signature": "solve(baseUrl)",
+        "inputsDescription": "baseUrl: 인터넷이 아닌 앱의 고정 로컬 실습 주소",
+        "call": "solve(\"/_fixtures/http/\")",
+        "expected": true,
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": true
+        }
+      },
+      "examples": "async function solve(baseUrl) {\nconst response = await fetch(baseUrl + \"products\");\nreturn response.ok;\n}\nsolve(\"/_fixtures/http/\") → true",
+      "blocks": [
+        {
+          "blockId": "predict-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "응답이 성공인지 확인하기",
+            "answer": "true",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": true
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "HTTP 응답의 성공 여부를 확인합니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "응답이 성공인지 확인하기",
+            "answer": "true",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": true
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const response = await fetch(baseUrl + \"products\");\nreturn response.ok;"
+      ],
+      "exercise": {
+        "id": "recovery-fetch-json-predict-b",
+        "lessonId": "recovery-fetch-json",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-predict-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "baseUrl"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(\"/_fixtures/http/\"));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "fetch"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-fetch-json-predict-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-predict-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "응답이 성공인지 확인하기",
+            "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+            "expected": true
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "응답이 성공인지 확인하기",
+        "answer": "true",
+        "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": true
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "conceptIds": [
+        "async.fetch-json"
+      ],
+      "prompt": "응답 JSON에서 상품 이름 읽기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 응답 JSON에서 상품 이름 읽기 코드를 완성하세요.",
+      "source": "const response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data[0].name;",
+      "initialSource": "",
+      "referenceSource": "const response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data[0].name;",
+      "invocation": {
+        "signature": "solve(baseUrl)",
+        "inputsDescription": "baseUrl: 인터넷이 아닌 앱의 고정 로컬 실습 주소",
+        "call": "solve(\"/_fixtures/http/\")",
+        "expected": "Lemon",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": "Lemon"
+        }
+      },
+      "examples": "async function solve(baseUrl) {\nconst response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data[0].name;\n}\nsolve(\"/_fixtures/http/\") → \"Lemon\"",
+      "blocks": [
+        {
+          "blockId": "guided-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "응답 JSON에서 상품 이름 읽기",
+            "answer": "\"Lemon\"",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": "Lemon"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "응답 JSON에서 상품 이름 읽기",
+            "answer": "\"Lemon\"",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": "Lemon"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "응답 JSON에서 상품 이름 읽기",
+            "answer": "\"Lemon\"",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": "Lemon"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data[0].name;"
+      ],
+      "exercise": {
+        "id": "recovery-fetch-json-guided-a",
+        "lessonId": "recovery-fetch-json",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-guided-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "baseUrl"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(\"/_fixtures/http/\"));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "fetch"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-fetch-json-guided-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-guided-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "응답 JSON에서 상품 이름 읽기",
+            "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+            "expected": "Lemon"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "응답 JSON에서 상품 이름 읽기",
+        "answer": "\"Lemon\"",
+        "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": "Lemon"
+        }
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "conceptIds": [
+        "async.fetch-json"
+      ],
+      "prompt": "실패 응답을 이름으로 바꾸기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 실패 응답을 이름으로 바꾸기 코드를 완성하세요.",
+      "source": "const response = await fetch(baseUrl + \"not-found\");\nif (!response.ok) return \"찾을 수 없어요\";\nreturn \"성공\";",
+      "initialSource": "",
+      "referenceSource": "const response = await fetch(baseUrl + \"not-found\");\nif (!response.ok) return \"찾을 수 없어요\";\nreturn \"성공\";",
+      "invocation": {
+        "signature": "solve(baseUrl)",
+        "inputsDescription": "baseUrl: 인터넷이 아닌 앱의 고정 로컬 실습 주소",
+        "call": "solve(\"/_fixtures/http/\")",
+        "expected": "찾을 수 없어요",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": "찾을 수 없어요"
+        }
+      },
+      "examples": "async function solve(baseUrl) {\nconst response = await fetch(baseUrl + \"not-found\");\nif (!response.ok) return \"찾을 수 없어요\";\nreturn \"성공\";\n}\nsolve(\"/_fixtures/http/\") → \"찾을 수 없어요\"",
+      "blocks": [
+        {
+          "blockId": "guided-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "실패 응답을 이름으로 바꾸기",
+            "answer": "\"찾을 수 없어요\"",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": "찾을 수 없어요"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "HTTP 응답의 성공 여부를 확인합니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "실패 응답을 이름으로 바꾸기",
+            "answer": "\"찾을 수 없어요\"",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": "찾을 수 없어요"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "실패 응답을 이름으로 바꾸기",
+            "answer": "\"찾을 수 없어요\"",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": "찾을 수 없어요"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const response = await fetch(baseUrl + \"not-found\");\nif (!response.ok) return \"찾을 수 없어요\";\nreturn \"성공\";"
+      ],
+      "exercise": {
+        "id": "recovery-fetch-json-guided-b",
+        "lessonId": "recovery-fetch-json",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-guided-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "baseUrl"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(\"/_fixtures/http/\"));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "fetch"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-fetch-json-guided-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-guided-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "실패 응답을 이름으로 바꾸기",
+            "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+            "expected": "찾을 수 없어요"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "실패 응답을 이름으로 바꾸기",
+        "answer": "\"찾을 수 없어요\"",
+        "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": "찾을 수 없어요"
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "conceptIds": [
+        "async.fetch-json"
+      ],
+      "prompt": "응답 실패를 확인하고 멈추기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 응답 실패를 확인하고 멈추기 코드를 완성하세요.",
+      "source": "const response = await fetch(baseUrl + \"not-found\");\nif (!response.ok) throw new Error(\"요청 실패\");\nreturn await response.json();",
+      "initialSource": "const response = await fetch(baseUrl + \"not-found\");\nreturn await response.json();",
+      "referenceSource": "const response = await fetch(baseUrl + \"not-found\");\nif (!response.ok) throw new Error(\"요청 실패\");\nreturn await response.json();",
+      "invocation": {
+        "signature": "solve(baseUrl)",
+        "inputsDescription": "baseUrl: 인터넷이 아닌 앱의 고정 로컬 실습 주소",
+        "call": "solve(\"/_fixtures/http/\")",
+        "expected": "요청 실패",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\").catch(error => error.message));",
+          "expected": "요청 실패"
+        }
+      },
+      "examples": "async function solve(baseUrl) {\nconst response = await fetch(baseUrl + \"not-found\");\nif (!response.ok) throw new Error(\"요청 실패\");\nreturn await response.json();\n}\nsolve(\"/_fixtures/http/\").catch(error => error.message) → \"요청 실패\"",
+      "blocks": [
+        {
+          "blockId": "repair-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "응답 실패를 확인하고 멈추기",
+            "answer": "\"요청 실패\"",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\").catch(error => error.message));",
+              "expected": "요청 실패"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "HTTP 응답의 성공 여부를 확인합니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "응답 실패를 확인하고 멈추기",
+            "answer": "\"요청 실패\"",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\").catch(error => error.message));",
+              "expected": "요청 실패"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "응답 실패를 확인하고 멈추기",
+            "answer": "\"요청 실패\"",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\").catch(error => error.message));",
+              "expected": "요청 실패"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const response = await fetch(baseUrl + \"not-found\");\nif (!response.ok) throw new Error(\"요청 실패\");\nreturn await response.json();"
+      ],
+      "exercise": {
+        "id": "recovery-fetch-json-repair-a",
+        "lessonId": "recovery-fetch-json",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-repair-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "baseUrl"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(\"/_fixtures/http/\").catch(error => error.message));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "fetch"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-fetch-json-repair-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-repair-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "응답 실패를 확인하고 멈추기",
+            "probe": "observe(await submission.solve(\"/_fixtures/http/\").catch(error => error.message));",
+            "expected": "요청 실패"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "const response = await fetch(baseUrl + \"not-found\");\nreturn await response.json();"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "응답 실패를 확인하고 멈추기",
+        "answer": "\"요청 실패\"",
+        "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\").catch(error => error.message));",
+          "expected": "요청 실패"
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "conceptIds": [
+        "async.fetch-json"
+      ],
+      "prompt": "상품 목록 개수 세기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 상품 목록 개수 세기 코드를 완성하세요.",
+      "source": "const response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data.length;",
+      "initialSource": "return Promise.resolve(null);",
+      "referenceSource": "const response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data.length;",
+      "invocation": {
+        "signature": "solve(baseUrl)",
+        "inputsDescription": "baseUrl: 인터넷이 아닌 앱의 고정 로컬 실습 주소",
+        "call": "solve(\"/_fixtures/http/\")",
+        "expected": 2,
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": 2
+        }
+      },
+      "examples": "async function solve(baseUrl) {\nconst response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data.length;\n}\nsolve(\"/_fixtures/http/\") → 2",
+      "blocks": [
+        {
+          "blockId": "repair-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "상품 목록 개수 세기",
+            "answer": "2",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": 2
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "상품 목록 개수 세기",
+            "answer": "2",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": 2
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "상품 목록 개수 세기",
+            "answer": "2",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": 2
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data.length;"
+      ],
+      "exercise": {
+        "id": "recovery-fetch-json-repair-b",
+        "lessonId": "recovery-fetch-json",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-repair-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "baseUrl"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(\"/_fixtures/http/\"));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "fetch"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-fetch-json-repair-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-repair-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "상품 목록 개수 세기",
+            "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+            "expected": 2
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "상품 목록 개수 세기",
+        "answer": "2",
+        "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": 2
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "conceptIds": [
+        "async.fetch-json"
+      ],
+      "prompt": "JSON 자료에서 이름만 새 배열로 만들기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, JSON 자료에서 이름만 새 배열로 만들기 코드를 완성하세요.",
+      "source": "const response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data.map(product => product.name);",
+      "initialSource": "",
+      "referenceSource": "const response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data.map(product => product.name);",
+      "invocation": {
+        "signature": "solve(baseUrl)",
+        "inputsDescription": "baseUrl: 인터넷이 아닌 앱의 고정 로컬 실습 주소",
+        "call": "solve(\"/_fixtures/http/\")",
+        "expected": [
+          "Lemon",
+          "Pistachio"
+        ],
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": [
+            "Lemon",
+            "Pistachio"
+          ]
+        }
+      },
+      "examples": "async function solve(baseUrl) {\nconst response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data.map(product => product.name);\n}\nsolve(\"/_fixtures/http/\") → [\"Lemon\",\"Pistachio\"]",
+      "blocks": [
+        {
+          "blockId": "transfer-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "JSON 자료에서 이름만 새 배열로 만들기",
+            "answer": "[\"Lemon\",\"Pistachio\"]",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": [
+                "Lemon",
+                "Pistachio"
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "JSON 자료에서 이름만 새 배열로 만들기",
+            "answer": "[\"Lemon\",\"Pistachio\"]",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": [
+                "Lemon",
+                "Pistachio"
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "목록의 각 항목을 새 값으로 바꿉니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "JSON 자료에서 이름만 새 배열로 만들기",
+            "answer": "[\"Lemon\",\"Pistachio\"]",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": [
+                "Lemon",
+                "Pistachio"
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data.map(product => product.name);"
+      ],
+      "exercise": {
+        "id": "recovery-fetch-json-transfer-a",
+        "lessonId": "recovery-fetch-json",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-transfer-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "baseUrl"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(\"/_fixtures/http/\"));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "fetch"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-fetch-json-transfer-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-transfer-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "JSON 자료에서 이름만 새 배열로 만들기",
+            "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+            "expected": [
+              "Lemon",
+              "Pistachio"
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "JSON 자료에서 이름만 새 배열로 만들기",
+        "answer": "[\"Lemon\",\"Pistachio\"]",
+        "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": [
+            "Lemon",
+            "Pistachio"
+          ]
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "conceptIds": [
+        "async.fetch-json"
+      ],
+      "prompt": "응답을 기다린 뒤 가격 합계 구하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 응답을 기다린 뒤 가격 합계 구하기 코드를 완성하세요.",
+      "source": "const response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data.reduce((total, product) => total + product.price, 0);",
+      "initialSource": "",
+      "referenceSource": "const response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data.reduce((total, product) => total + product.price, 0);",
+      "invocation": {
+        "signature": "solve(baseUrl)",
+        "inputsDescription": "baseUrl: 인터넷이 아닌 앱의 고정 로컬 실습 주소",
+        "call": "solve(\"/_fixtures/http/\")",
+        "expected": 350,
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": 350
+        }
+      },
+      "examples": "async function solve(baseUrl) {\nconst response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data.reduce((total, product) => total + product.price, 0);\n}\nsolve(\"/_fixtures/http/\") → 350",
+      "blocks": [
+        {
+          "blockId": "transfer-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "응답을 기다린 뒤 가격 합계 구하기",
+            "answer": "350",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": 350
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "응답을 기다린 뒤 가격 합계 구하기",
+            "answer": "350",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": 350
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "응답을 기다린 뒤 가격 합계 구하기",
+            "answer": "350",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": 350
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const response = await fetch(baseUrl + \"products\");\nconst data = await response.json();\nreturn data.reduce((total, product) => total + product.price, 0);"
+      ],
+      "exercise": {
+        "id": "recovery-fetch-json-transfer-b",
+        "lessonId": "recovery-fetch-json",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-transfer-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "baseUrl"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(\"/_fixtures/http/\"));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "fetch"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-fetch-json-transfer-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-transfer-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "응답을 기다린 뒤 가격 합계 구하기",
+            "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+            "expected": 350
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "응답을 기다린 뒤 가격 합계 구하기",
+        "answer": "350",
+        "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": 350
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "conceptIds": [
+        "async.fetch-json"
+      ],
+      "prompt": "복습: 성공 응답의 첫 상품 반환하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 복습: 성공 응답의 첫 상품 반환하기 코드를 완성하세요.",
+      "source": "const response = await fetch(baseUrl + \"products\");\nif (!response.ok) return null;\nconst data = await response.json();\nreturn data[0];",
+      "initialSource": "",
+      "referenceSource": "const response = await fetch(baseUrl + \"products\");\nif (!response.ok) return null;\nconst data = await response.json();\nreturn data[0];",
+      "invocation": {
+        "signature": "solve(baseUrl)",
+        "inputsDescription": "baseUrl: 인터넷이 아닌 앱의 고정 로컬 실습 주소",
+        "call": "solve(\"/_fixtures/http/\")",
+        "expected": {
+          "id": "p1",
+          "name": "Lemon",
+          "price": 120
+        },
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": {
+            "id": "p1",
+            "name": "Lemon",
+            "price": 120
+          }
+        }
+      },
+      "examples": "async function solve(baseUrl) {\nconst response = await fetch(baseUrl + \"products\");\nif (!response.ok) return null;\nconst data = await response.json();\nreturn data[0];\n}\nsolve(\"/_fixtures/http/\") → {\"id\":\"p1\",\"name\":\"Lemon\",\"price\":120}",
+      "blocks": [
+        {
+          "blockId": "review-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 성공 응답의 첫 상품 반환하기",
+            "answer": "{\"id\":\"p1\",\"name\":\"Lemon\",\"price\":120}",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": {
+                "id": "p1",
+                "name": "Lemon",
+                "price": 120
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "HTTP 응답의 성공 여부를 확인합니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 성공 응답의 첫 상품 반환하기",
+            "answer": "{\"id\":\"p1\",\"name\":\"Lemon\",\"price\":120}",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": {
+                "id": "p1",
+                "name": "Lemon",
+                "price": 120
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 성공 응답의 첫 상품 반환하기",
+            "answer": "{\"id\":\"p1\",\"name\":\"Lemon\",\"price\":120}",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": {
+                "id": "p1",
+                "name": "Lemon",
+                "price": 120
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 성공 응답의 첫 상품 반환하기",
+            "answer": "{\"id\":\"p1\",\"name\":\"Lemon\",\"price\":120}",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": {
+                "id": "p1",
+                "name": "Lemon",
+                "price": 120
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const response = await fetch(baseUrl + \"products\");\nif (!response.ok) return null;\nconst data = await response.json();\nreturn data[0];"
+      ],
+      "exercise": {
+        "id": "recovery-fetch-json-review-a",
+        "lessonId": "recovery-fetch-json",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-review-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "baseUrl"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(\"/_fixtures/http/\"));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "fetch"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-fetch-json-review-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-review-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "복습: 성공 응답의 첫 상품 반환하기",
+            "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+            "expected": {
+              "id": "p1",
+              "name": "Lemon",
+              "price": 120
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 성공 응답의 첫 상품 반환하기",
+        "answer": "{\"id\":\"p1\",\"name\":\"Lemon\",\"price\":120}",
+        "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": {
+            "id": "p1",
+            "name": "Lemon",
+            "price": 120
+          }
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "conceptIds": [
+        "async.fetch-json"
+      ],
+      "prompt": "복습: 없는 자료는 안내 문구로 반환하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 복습: 없는 자료는 안내 문구로 반환하기 코드를 완성하세요.",
+      "source": "const response = await fetch(baseUrl + \"not-found\");\nif (!response.ok) return \"자료 없음\";\nreturn \"자료 있음\";",
+      "initialSource": "",
+      "referenceSource": "const response = await fetch(baseUrl + \"not-found\");\nif (!response.ok) return \"자료 없음\";\nreturn \"자료 있음\";",
+      "invocation": {
+        "signature": "solve(baseUrl)",
+        "inputsDescription": "baseUrl: 인터넷이 아닌 앱의 고정 로컬 실습 주소",
+        "call": "solve(\"/_fixtures/http/\")",
+        "expected": "자료 없음",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": "자료 없음"
+        }
+      },
+      "examples": "async function solve(baseUrl) {\nconst response = await fetch(baseUrl + \"not-found\");\nif (!response.ok) return \"자료 없음\";\nreturn \"자료 있음\";\n}\nsolve(\"/_fixtures/http/\") → \"자료 없음\"",
+      "blocks": [
+        {
+          "blockId": "review-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 없는 자료는 안내 문구로 반환하기",
+            "answer": "\"자료 없음\"",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": "자료 없음"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "HTTP 응답의 성공 여부를 확인합니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 없는 자료는 안내 문구로 반환하기",
+            "answer": "\"자료 없음\"",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": "자료 없음"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.fetch-json"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 없는 자료는 안내 문구로 반환하기",
+            "answer": "\"자료 없음\"",
+            "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+            "observation": {
+              "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+              "expected": "자료 없음"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const response = await fetch(baseUrl + \"not-found\");\nif (!response.ok) return \"자료 없음\";\nreturn \"자료 있음\";"
+      ],
+      "exercise": {
+        "id": "recovery-fetch-json-review-b",
+        "lessonId": "recovery-fetch-json",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-review-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "baseUrl"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(\"/_fixtures/http/\"));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "fetch"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-fetch-json-review-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-fetch-json-review-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "복습: 없는 자료는 안내 문구로 반환하기",
+            "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+            "expected": "자료 없음"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 없는 자료는 안내 문구로 반환하기",
+        "answer": "\"자료 없음\"",
+        "explanation": "fetch 응답을 기다리고 상태를 확인한 다음 JSON을 읽어요.",
+        "observation": {
+          "probe": "observe(await submission.solve(\"/_fixtures/http/\"));",
+          "expected": "자료 없음"
+        }
+      }
+    }
+  ]
+}

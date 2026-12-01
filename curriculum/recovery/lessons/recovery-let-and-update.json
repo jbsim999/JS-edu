@@ -1,0 +1,1643 @@
+{
+  "id": "recovery-let-and-update",
+  "revision": "1",
+  "title": "let과 값 바꾸기",
+  "conceptIds": [
+    "binding.assign"
+  ],
+  "prerequisites": [
+    "recovery-values-and-const"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b",
+    "review-c"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "prompt": "더한 뒤 값 예측",
+      "source": "let count = 1;\ncount = count + 2;\nreturn count;",
+      "initialSource": "",
+      "referenceSource": "let count = 1;\ncount = count + 2;\nreturn count;",
+      "blocks": [
+        {
+          "blockId": "predict-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "count을 선언하고 1로 초기화해요.",
+          "why": "다음 줄에서 count에 계산 결과를 다시 넣을 수 있도록 let을 써요.",
+          "misconception": "count을 처음 만드는 선언과 이미 있는 count을 바꾸는 대입은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "let count = 1을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 3,
+            "explanation": "let count = 1의 역할: count을 선언하고 1로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 3
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "계산식은 count + 2예요. 그 결과를 count에 다시 넣어요.",
+          "why": "계산 결과를 count에 넣어야 그 이름의 값이 실제로 바뀌어요.",
+          "misconception": "count + 2만 적으면 계산만 해요. = 왼쪽 이름에 넣는 동작이 필요해요.",
+          "prediction": {
+            "input": null,
+            "question": "count = count + 2을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 3,
+            "explanation": "count = count + 2의 역할: count + 2를 계산한 뒤 count에 다시 넣어요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 3
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "count의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return count을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 3,
+            "explanation": "return count의 역할: count의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 3
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "먼저 시작값을 만들고, 계산한 새 값을 같은 이름에 다시 넣어요.",
+        "let 이름 = 시작값; 이름 = 계산식; return 이름; 순서예요.",
+        "let count = 1;\ncount = count + 2;\nreturn count;"
+      ],
+      "exercise": {
+        "id": "recovery-let-and-update-predict-a",
+        "lessonId": "recovery-let-and-update",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-predict-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-let-and-update-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-predict-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 3
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "모든 줄을 실행한 뒤 count는 어떤 숫자일까요?",
+        "answer": "3",
+        "explanation": "오른쪽의 1 + 2를 계산한 뒤 count를 3으로 바꿔요.",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 3
+        }
+      },
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 3,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 3
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "prompt": "뺀 뒤 값 예측",
+      "source": "let left = 5;\nleft = left - 1;\nreturn left;",
+      "initialSource": "",
+      "referenceSource": "let left = 5;\nleft = left - 1;\nreturn left;",
+      "blocks": [
+        {
+          "blockId": "predict-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "left을 선언하고 5로 초기화해요.",
+          "why": "다음 줄에서 left에 계산 결과를 다시 넣을 수 있도록 let을 써요.",
+          "misconception": "left을 처음 만드는 선언과 이미 있는 left을 바꾸는 대입은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "let left = 5을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 4,
+            "explanation": "let left = 5의 역할: left을 선언하고 5로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 4
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "계산식은 left - 1예요. 그 결과를 left에 다시 넣어요.",
+          "why": "계산 결과를 left에 넣어야 그 이름의 값이 실제로 바뀌어요.",
+          "misconception": "left - 1만 적으면 계산만 해요. = 왼쪽 이름에 넣는 동작이 필요해요.",
+          "prediction": {
+            "input": null,
+            "question": "left = left - 1을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 4,
+            "explanation": "left = left - 1의 역할: left - 1를 계산한 뒤 left에 다시 넣어요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 4
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "left의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return left을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 4,
+            "explanation": "return left의 역할: left의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 4
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "먼저 시작값을 만들고, 계산한 새 값을 같은 이름에 다시 넣어요.",
+        "let 이름 = 시작값; 이름 = 계산식; return 이름; 순서예요.",
+        "let left = 5;\nleft = left - 1;\nreturn left;"
+      ],
+      "exercise": {
+        "id": "recovery-let-and-update-predict-b",
+        "lessonId": "recovery-let-and-update",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-predict-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-let-and-update-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-predict-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 4
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "마지막 left의 숫자를 적어 보세요.",
+        "answer": "4",
+        "explanation": "=는 같다는 질문이 아니라 오른쪽 값을 왼쪽 이름에 넣는 동작이에요.",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 4
+        }
+      },
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 4,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 4
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "prompt": "count를 1에서 3으로 바꾸어 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "let count = 1;\ncount = count + 2;\nreturn count;",
+      "blocks": [
+        {
+          "blockId": "guided-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "count을 선언하고 1로 초기화해요.",
+          "why": "다음 줄에서 count에 계산 결과를 다시 넣을 수 있도록 let을 써요.",
+          "misconception": "count을 처음 만드는 선언과 이미 있는 count을 바꾸는 대입은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "let count = 1을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 3,
+            "explanation": "let count = 1의 역할: count을 선언하고 1로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 3
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "계산식은 count + 2예요. 그 결과를 count에 다시 넣어요.",
+          "why": "계산 결과를 count에 넣어야 그 이름의 값이 실제로 바뀌어요.",
+          "misconception": "count + 2만 적으면 계산만 해요. = 왼쪽 이름에 넣는 동작이 필요해요.",
+          "prediction": {
+            "input": null,
+            "question": "count = count + 2을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 3,
+            "explanation": "count = count + 2의 역할: count + 2를 계산한 뒤 count에 다시 넣어요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 3
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "count의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return count을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 3,
+            "explanation": "return count의 역할: count의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 3
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "먼저 시작값을 만들고, 계산한 새 값을 같은 이름에 다시 넣어요.",
+        "let 이름 = 시작값; 이름 = 계산식; return 이름; 순서예요.",
+        "let count = 1;\ncount = count + 2;\nreturn count;"
+      ],
+      "exercise": {
+        "id": "recovery-let-and-update-guided-a",
+        "lessonId": "recovery-let-and-update",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-guided-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-let-and-update-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-guided-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 3
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 3,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 3
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "prompt": "재할당이 가능하도록 선언 키워드 하나를 고치세요.",
+      "source": "const count = 2;\ncount = count + 3;\nreturn count;",
+      "initialSource": "const count = 2;\ncount = count + 3;\nreturn count;",
+      "referenceSource": "let count = 2;\ncount = count + 3;\nreturn count;",
+      "blocks": [
+        {
+          "blockId": "repair-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "count을 선언하고 2로 초기화해요.",
+          "why": "다음 줄에서 count에 계산 결과를 다시 넣을 수 있도록 let을 써요.",
+          "misconception": "count을 처음 만드는 선언과 이미 있는 count을 바꾸는 대입은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "let count = 2을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 5,
+            "explanation": "let count = 2의 역할: count을 선언하고 2로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "계산식은 count + 3예요. 그 결과를 count에 다시 넣어요.",
+          "why": "계산 결과를 count에 넣어야 그 이름의 값이 실제로 바뀌어요.",
+          "misconception": "count + 3만 적으면 계산만 해요. = 왼쪽 이름에 넣는 동작이 필요해요.",
+          "prediction": {
+            "input": null,
+            "question": "count = count + 3을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 5,
+            "explanation": "count = count + 3의 역할: count + 3를 계산한 뒤 count에 다시 넣어요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "count의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return count을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 5,
+            "explanation": "return count의 역할: count의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "다시 대입할 이름에는 값을 바꿀 수 있는 선언이 필요해요.",
+        "선언의 const를 let으로 바꾸고 아래 계산 줄은 유지해 보세요.",
+        "let count = 2;"
+      ],
+      "exercise": {
+        "id": "recovery-let-and-update-repair-a",
+        "lessonId": "recovery-let-and-update",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-repair-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": "const count = 2;\ncount = count + 3;\nreturn count;"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-let-and-update-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-repair-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 5
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 5,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 5
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "prompt": "left를 실제로 1 줄이도록 한 줄을 고치세요.",
+      "source": "let left = 6;\nleft - 1;\nreturn left;",
+      "initialSource": "let left = 6;\nleft - 1;\nreturn left;",
+      "referenceSource": "let left = 6;\nleft = left - 1;\nreturn left;",
+      "blocks": [
+        {
+          "blockId": "repair-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "left을 선언하고 6로 초기화해요.",
+          "why": "다음 줄에서 left에 계산 결과를 다시 넣을 수 있도록 let을 써요.",
+          "misconception": "left을 처음 만드는 선언과 이미 있는 left을 바꾸는 대입은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "let left = 6을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 5,
+            "explanation": "let left = 6의 역할: left을 선언하고 6로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "계산식은 left - 1예요. 그 결과를 left에 다시 넣어요.",
+          "why": "계산 결과를 left에 넣어야 그 이름의 값이 실제로 바뀌어요.",
+          "misconception": "left - 1만 적으면 계산만 해요. = 왼쪽 이름에 넣는 동작이 필요해요.",
+          "prediction": {
+            "input": null,
+            "question": "left = left - 1을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 5,
+            "explanation": "left = left - 1의 역할: left - 1를 계산한 뒤 left에 다시 넣어요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "left의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return left을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 5,
+            "explanation": "return left의 역할: left의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "뺄셈만 해서는 left에 저장된 값이 바뀌지 않아요.",
+        "left = 계산식; 모양으로 계산 결과를 같은 이름에 다시 넣어요.",
+        "left = left - 1;"
+      ],
+      "exercise": {
+        "id": "recovery-let-and-update-repair-b",
+        "lessonId": "recovery-let-and-update",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-repair-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": "let left = 6;\nleft - 1;\nreturn left;"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-let-and-update-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-repair-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 5
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 5,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 5
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "prompt": "let total을 4로 시작해 3을 더한 후 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "let total = 4;\ntotal = total + 3;\nreturn total;",
+      "blocks": [
+        {
+          "blockId": "transfer-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "total을 선언하고 4로 초기화해요.",
+          "why": "다음 줄에서 total에 계산 결과를 다시 넣을 수 있도록 let을 써요.",
+          "misconception": "total을 처음 만드는 선언과 이미 있는 total을 바꾸는 대입은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "let total = 4을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 7,
+            "explanation": "let total = 4의 역할: total을 선언하고 4로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 7
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "계산식은 total + 3예요. 그 결과를 total에 다시 넣어요.",
+          "why": "계산 결과를 total에 넣어야 그 이름의 값이 실제로 바뀌어요.",
+          "misconception": "total + 3만 적으면 계산만 해요. = 왼쪽 이름에 넣는 동작이 필요해요.",
+          "prediction": {
+            "input": null,
+            "question": "total = total + 3을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 7,
+            "explanation": "total = total + 3의 역할: total + 3를 계산한 뒤 total에 다시 넣어요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 7
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "total의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return total을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 7,
+            "explanation": "return total의 역할: total의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 7
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "먼저 시작값을 만들고, 계산한 새 값을 같은 이름에 다시 넣어요.",
+        "let 이름 = 시작값; 이름 = 계산식; return 이름; 순서예요.",
+        "let total = 4;\ntotal = total + 3;\nreturn total;"
+      ],
+      "exercise": {
+        "id": "recovery-let-and-update-transfer-a",
+        "lessonId": "recovery-let-and-update",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-transfer-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-let-and-update-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-transfer-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 7
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [
+        "let value = 6; value += 1; return value;"
+      ],
+      "structure": {
+        "declarationKind": "let",
+        "requiresAssignment": true
+      },
+      "examples": "입력 없음 → 반환 7",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 7,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 7
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "prompt": "let stock을 9로 시작해 2를 뺀 후 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "let stock = 9;\nstock = stock - 2;\nreturn stock;",
+      "blocks": [
+        {
+          "blockId": "transfer-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "stock을 선언하고 9로 초기화해요.",
+          "why": "다음 줄에서 stock에 계산 결과를 다시 넣을 수 있도록 let을 써요.",
+          "misconception": "stock을 처음 만드는 선언과 이미 있는 stock을 바꾸는 대입은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "let stock = 9을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 7,
+            "explanation": "let stock = 9의 역할: stock을 선언하고 9로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 7
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "계산식은 stock - 2예요. 그 결과를 stock에 다시 넣어요.",
+          "why": "계산 결과를 stock에 넣어야 그 이름의 값이 실제로 바뀌어요.",
+          "misconception": "stock - 2만 적으면 계산만 해요. = 왼쪽 이름에 넣는 동작이 필요해요.",
+          "prediction": {
+            "input": null,
+            "question": "stock = stock - 2을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 7,
+            "explanation": "stock = stock - 2의 역할: stock - 2를 계산한 뒤 stock에 다시 넣어요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 7
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "stock의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return stock을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 7,
+            "explanation": "return stock의 역할: stock의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 7
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "먼저 시작값을 만들고, 계산한 새 값을 같은 이름에 다시 넣어요.",
+        "let 이름 = 시작값; 이름 = 계산식; return 이름; 순서예요.",
+        "let stock = 9;\nstock = stock - 2;\nreturn stock;"
+      ],
+      "exercise": {
+        "id": "recovery-let-and-update-transfer-b",
+        "lessonId": "recovery-let-and-update",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-transfer-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-let-and-update-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-transfer-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 7
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [
+        "let value = 6; value += 1; return value;"
+      ],
+      "structure": {
+        "declarationKind": "let",
+        "requiresAssignment": true
+      },
+      "examples": "입력 없음 → 반환 7",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 7,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 7
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "prompt": "let balance를 12로 시작해 4를 빼고 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "let balance = 12;\nbalance = balance - 4;\nreturn balance;",
+      "blocks": [
+        {
+          "blockId": "review-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "balance을 선언하고 12로 초기화해요.",
+          "why": "다음 줄에서 balance에 계산 결과를 다시 넣을 수 있도록 let을 써요.",
+          "misconception": "balance을 처음 만드는 선언과 이미 있는 balance을 바꾸는 대입은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "let balance = 12을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 8,
+            "explanation": "let balance = 12의 역할: balance을 선언하고 12로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 8
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "계산식은 balance - 4예요. 그 결과를 balance에 다시 넣어요.",
+          "why": "계산 결과를 balance에 넣어야 그 이름의 값이 실제로 바뀌어요.",
+          "misconception": "balance - 4만 적으면 계산만 해요. = 왼쪽 이름에 넣는 동작이 필요해요.",
+          "prediction": {
+            "input": null,
+            "question": "balance = balance - 4을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 8,
+            "explanation": "balance = balance - 4의 역할: balance - 4를 계산한 뒤 balance에 다시 넣어요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 8
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "balance의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return balance을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 8,
+            "explanation": "return balance의 역할: balance의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 8
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "먼저 시작값을 만들고, 계산한 새 값을 같은 이름에 다시 넣어요.",
+        "let 이름 = 시작값; 이름 = 계산식; return 이름; 순서예요.",
+        "let balance = 12;\nbalance = balance - 4;\nreturn balance;"
+      ],
+      "exercise": {
+        "id": "recovery-let-and-update-review-a",
+        "lessonId": "recovery-let-and-update",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-review-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-let-and-update-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-review-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 8
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "structure": {
+        "declarationKind": "let",
+        "requiresAssignment": true
+      },
+      "examples": "입력 없음 → 반환 8",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 8,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 8
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "prompt": "let points를 3으로 시작해 두 배로 바꾸고 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "let points = 3;\npoints = points * 2;\nreturn points;",
+      "blocks": [
+        {
+          "blockId": "review-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "points을 선언하고 3로 초기화해요.",
+          "why": "다음 줄에서 points에 계산 결과를 다시 넣을 수 있도록 let을 써요.",
+          "misconception": "points을 처음 만드는 선언과 이미 있는 points을 바꾸는 대입은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "let points = 3을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "let points = 3의 역할: points을 선언하고 3로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "계산식은 points * 2예요. 그 결과를 points에 다시 넣어요.",
+          "why": "계산 결과를 points에 넣어야 그 이름의 값이 실제로 바뀌어요.",
+          "misconception": "points * 2만 적으면 계산만 해요. = 왼쪽 이름에 넣는 동작이 필요해요.",
+          "prediction": {
+            "input": null,
+            "question": "points = points * 2을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "points = points * 2의 역할: points * 2를 계산한 뒤 points에 다시 넣어요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "points의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return points을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "return points의 역할: points의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "먼저 시작값을 만들고, 계산한 새 값을 같은 이름에 다시 넣어요.",
+        "let 이름 = 시작값; 이름 = 계산식; return 이름; 순서예요.",
+        "let points = 3;\npoints = points * 2;\nreturn points;"
+      ],
+      "exercise": {
+        "id": "recovery-let-and-update-review-b",
+        "lessonId": "recovery-let-and-update",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-review-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-let-and-update-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-review-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 6
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "structure": {
+        "declarationKind": "let",
+        "requiresAssignment": true
+      },
+      "examples": "입력 없음 → 반환 6",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 6,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 6
+        }
+      }
+    },
+    {
+      "id": "assessment-day-1",
+      "kind": "assessment",
+      "prompt": "let energy를 15로 시작해 6을 뺀 뒤 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "let energy = 15;\nenergy = energy - 6;\nreturn energy;",
+      "blocks": [
+        {
+          "blockId": "assessment-day-1-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "energy을 선언하고 15로 초기화해요.",
+          "why": "다음 줄에서 energy에 계산 결과를 다시 넣을 수 있도록 let을 써요.",
+          "misconception": "energy을 처음 만드는 선언과 이미 있는 energy을 바꾸는 대입은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "let energy = 15을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 9,
+            "explanation": "let energy = 15의 역할: energy을 선언하고 15로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 9
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-day-1-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "계산식은 energy - 6예요. 그 결과를 energy에 다시 넣어요.",
+          "why": "계산 결과를 energy에 넣어야 그 이름의 값이 실제로 바뀌어요.",
+          "misconception": "energy - 6만 적으면 계산만 해요. = 왼쪽 이름에 넣는 동작이 필요해요.",
+          "prediction": {
+            "input": null,
+            "question": "energy = energy - 6을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 9,
+            "explanation": "energy = energy - 6의 역할: energy - 6를 계산한 뒤 energy에 다시 넣어요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 9
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-day-1-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "energy의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return energy을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 9,
+            "explanation": "return energy의 역할: energy의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 9
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "먼저 시작값을 만들고, 계산한 새 값을 같은 이름에 다시 넣어요.",
+        "let 이름 = 시작값; 이름 = 계산식; return 이름; 순서예요.",
+        "let energy = 15;\nenergy = energy - 6;\nreturn energy;"
+      ],
+      "exercise": {
+        "id": "recovery-let-and-update-assessment-day-1",
+        "lessonId": "recovery-let-and-update",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-assessment-day-1-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-let-and-update-assessment-day-1",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-assessment-day-1-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 9
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "examples": "입력 없음 → 반환 9",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 9,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 9
+        }
+      }
+    },
+    {
+      "id": "review-c",
+      "kind": "review",
+      "prompt": "let budget을 8로 시작해 5를 더하고 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "let budget = 8;\nbudget = budget + 5;\nreturn budget;",
+      "blocks": [
+        {
+          "blockId": "review-c-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "budget을 선언하고 8로 초기화해요.",
+          "why": "다음 줄에서 budget에 계산 결과를 다시 넣을 수 있도록 let을 써요.",
+          "misconception": "budget을 처음 만드는 선언과 이미 있는 budget을 바꾸는 대입은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "let budget = 8을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 13,
+            "explanation": "let budget = 8의 역할: budget을 선언하고 8로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 13
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-c-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "계산식은 budget + 5예요. 그 결과를 budget에 다시 넣어요.",
+          "why": "계산 결과를 budget에 넣어야 그 이름의 값이 실제로 바뀌어요.",
+          "misconception": "budget + 5만 적으면 계산만 해요. = 왼쪽 이름에 넣는 동작이 필요해요.",
+          "prediction": {
+            "input": null,
+            "question": "budget = budget + 5을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 13,
+            "explanation": "budget = budget + 5의 역할: budget + 5를 계산한 뒤 budget에 다시 넣어요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 13
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-c-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "binding.assign"
+          ],
+          "meaning": "budget의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return budget을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 13,
+            "explanation": "return budget의 역할: budget의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 13
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "먼저 시작값을 만들고, 계산한 새 값을 같은 이름에 다시 넣어요.",
+        "let 이름 = 시작값; 이름 = 계산식; return 이름; 순서예요.",
+        "let budget = 8;\nbudget = budget + 5;\nreturn budget;"
+      ],
+      "exercise": {
+        "id": "recovery-let-and-update-review-c",
+        "lessonId": "recovery-let-and-update",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-review-c-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-let-and-update-review-c",
+        "contentRevision": "1",
+        "graderRevision": "recovery-let-and-update-review-c-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 13
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "structure": {
+        "declarationKind": "let",
+        "requiresAssignment": true
+      },
+      "examples": "입력 없음 → 반환 13",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 13,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 13
+        }
+      }
+    }
+  ]
+}

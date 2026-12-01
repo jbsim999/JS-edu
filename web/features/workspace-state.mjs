@@ -104,3 +104,30 @@ export function writePreferences(storage, namespace, preferences) {
     return true;
   } catch { return false; }
 }
+
+const routeFields = ["lesson", "step", "version", "track", "host", "path", "recoveryLesson", "recoveryVariant", "recoveryPhase"];
+
+export function readLastRoute(storage, namespace) {
+  if (!storage) return null;
+  try {
+    const raw = storage.getItem(`${namespace}:last-route:v1`);
+    if (raw === null) return null;
+    const saved = JSON.parse(raw);
+    if (!saved || saved.version !== 1 || typeof saved.route !== "object") return null;
+    const route = Object.fromEntries(routeFields
+      .filter(field => typeof saved.route[field] === "string" && saved.route[field].length <= 200)
+      .map(field => [field, saved.route[field]]));
+    return Object.keys(route).length ? route : null;
+  } catch { return null; }
+}
+
+export function writeLastRoute(storage, namespace, route) {
+  if (!storage) return false;
+  const saved = Object.fromEntries(routeFields
+    .filter(field => typeof route?.[field] === "string" && route[field].length <= 200)
+    .map(field => [field, route[field]]));
+  try {
+    storage.setItem(`${namespace}:last-route:v1`, JSON.stringify({ version: 1, route: saved }));
+    return true;
+  } catch { return false; }
+}

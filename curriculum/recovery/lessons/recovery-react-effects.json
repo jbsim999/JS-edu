@@ -1,0 +1,1834 @@
+{
+  "id": "recovery-react-effects",
+  "track": "react",
+  "revision": "1",
+  "title": "외부 동기화·useEffect·useRef",
+  "conceptIds": [
+    "react.effects-refs"
+  ],
+  "prerequisites": [
+    "recovery-cart-summary"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "prompt": "채팅방이 바뀔 때 연결 갈아타기",
+      "instructions": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function ChatRoom({ roomId }) {\n  useEffect(() => {\n    const connection = createConnection(roomId);\n    connection.connect();\n    return () => connection.disconnect();\n  }, [roomId]);\n  return <h1>{roomId} 방</h1>;\n}",
+      "initialSource": "",
+      "referenceSource": "function ChatRoom({ roomId }) {\n  useEffect(() => {\n    const connection = createConnection(roomId);\n    connection.connect();\n    return () => connection.disconnect();\n  }, [roomId]);\n  return <h1>{roomId} 방</h1>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "roomId 변경",
+        "expected": "연결 변경"
+      },
+      "examples": "function ChatRoom({ roomId }) {\n  useEffect(() => {\n    const connection = createConnection(roomId);\n    connection.connect();\n    return () => connection.disconnect();\n  }, [roomId]);\n  return <h1>{roomId} 방</h1>;\n}",
+      "blocks": [
+        {
+          "blockId": "predict-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "채팅방이 바뀔 때 연결 갈아타기",
+            "answer": "연결 변경",
+            "explanation": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 바깥의 시스템과 동기화할 작업을 등록합니다.",
+          "why": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "채팅방이 바뀔 때 연결 갈아타기",
+            "answer": "연결 변경",
+            "explanation": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "채팅방이 바뀔 때 연결 갈아타기",
+            "answer": "연결 변경",
+            "explanation": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "채팅방이 바뀔 때 연결 갈아타기",
+            "answer": "연결 변경",
+            "explanation": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-a-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "외부 연결이나 구독을 정리하는 함수를 반환합니다.",
+          "why": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "채팅방이 바뀔 때 연결 갈아타기",
+            "answer": "연결 변경",
+            "explanation": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-a-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "채팅방이 바뀔 때 연결 갈아타기",
+            "answer": "연결 변경",
+            "explanation": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-a-7",
+          "sourceRange": {
+            "startLine": 7,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "채팅방이 바뀔 때 연결 갈아타기",
+            "answer": "연결 변경",
+            "explanation": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-a-8",
+          "sourceRange": {
+            "startLine": 8,
+            "endLine": 8
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "채팅방이 바뀔 때 연결 갈아타기",
+            "answer": "연결 변경",
+            "explanation": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function ChatRoom({ roomId }) {\n  useEffect(() => {\n    const connection = createConnection(roomId);\n    connection.connect();\n    return () => connection.disconnect();\n  }, [roomId]);\n  return <h1>{roomId} 방</h1>;\n}"
+      ],
+      "exampleSource": "function ChatRoom({ roomId }) {\n  useEffect(() => {\n    const connection = createConnection(roomId);\n    connection.connect();\n    return () => connection.disconnect();\n  }, [roomId]);\n  return <h1>{roomId} 방</h1>;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/useEffect",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-effects-predict-a",
+        "lessonId": "recovery-react-effects",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-predict-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function ChatRoom({ roomId }) {\n  useEffect(() => {\n    const connection = createConnection(roomId);\n    connection.connect();\n    return () => connection.disconnect();\n  }, [roomId]);\n  return <h1>{roomId} 방</h1>;\n}",
+          "exampleUrl": "https://react.dev/reference/react/useEffect"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-effects-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-predict-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "채팅방이 바뀔 때 연결 갈아타기",
+        "answer": "연결 변경",
+        "explanation": "useEffect는 React가 관리하지 않는 외부 시스템과 동기화할 때 써요."
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "prompt": "입력칸 DOM에 포커스 주기",
+      "instructions": "useRef는 DOM 노드를 기억하고 바꿔도 렌더를 다시 하지 않아요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function Search() {\n  const inputRef = useRef(null);\n  function focusInput() { inputRef.current.focus(); }\n  return <><input ref={inputRef} /><button onClick={focusInput}>검색창으로</button></>;\n}",
+      "initialSource": "",
+      "referenceSource": "function Search() {\n  const inputRef = useRef(null);\n  function focusInput() { inputRef.current.focus(); }\n  return <><input ref={inputRef} /><button onClick={focusInput}>검색창으로</button></>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "버튼 클릭",
+        "expected": "focus"
+      },
+      "examples": "function Search() {\n  const inputRef = useRef(null);\n  function focusInput() { inputRef.current.focus(); }\n  return <><input ref={inputRef} /><button onClick={focusInput}>검색창으로</button></>;\n}",
+      "blocks": [
+        {
+          "blockId": "predict-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "useRef는 DOM 노드를 기억하고 바꿔도 렌더를 다시 하지 않아요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "입력칸 DOM에 포커스 주기",
+            "answer": "focus",
+            "explanation": "useRef는 DOM 노드를 기억하고 바꿔도 렌더를 다시 하지 않아요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "렌더를 일으키지 않는 값을 ref 객체에 보관합니다.",
+          "why": "useRef는 DOM 노드를 기억하고 바꿔도 렌더를 다시 하지 않아요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "입력칸 DOM에 포커스 주기",
+            "answer": "focus",
+            "explanation": "useRef는 DOM 노드를 기억하고 바꿔도 렌더를 다시 하지 않아요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "useRef는 DOM 노드를 기억하고 바꿔도 렌더를 다시 하지 않아요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "입력칸 DOM에 포커스 주기",
+            "answer": "focus",
+            "explanation": "useRef는 DOM 노드를 기억하고 바꿔도 렌더를 다시 하지 않아요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "useRef는 DOM 노드를 기억하고 바꿔도 렌더를 다시 하지 않아요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "입력칸 DOM에 포커스 주기",
+            "answer": "focus",
+            "explanation": "useRef는 DOM 노드를 기억하고 바꿔도 렌더를 다시 하지 않아요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-b-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "useRef는 DOM 노드를 기억하고 바꿔도 렌더를 다시 하지 않아요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "입력칸 DOM에 포커스 주기",
+            "answer": "focus",
+            "explanation": "useRef는 DOM 노드를 기억하고 바꿔도 렌더를 다시 하지 않아요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "useRef는 DOM 노드를 기억하고 바꿔도 렌더를 다시 하지 않아요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function Search() {\n  const inputRef = useRef(null);\n  function focusInput() { inputRef.current.focus(); }\n  return <><input ref={inputRef} /><button onClick={focusInput}>검색창으로</button></>;\n}"
+      ],
+      "exampleSource": "function Search() {\n  const inputRef = useRef(null);\n  function focusInput() { inputRef.current.focus(); }\n  return <><input ref={inputRef} /><button onClick={focusInput}>검색창으로</button></>;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/useEffect",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-effects-predict-b",
+        "lessonId": "recovery-react-effects",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-predict-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function Search() {\n  const inputRef = useRef(null);\n  function focusInput() { inputRef.current.focus(); }\n  return <><input ref={inputRef} /><button onClick={focusInput}>검색창으로</button></>;\n}",
+          "exampleUrl": "https://react.dev/reference/react/useEffect"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-effects-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-predict-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "입력칸 DOM에 포커스 주기",
+        "answer": "focus",
+        "explanation": "useRef는 DOM 노드를 기억하고 바꿔도 렌더를 다시 하지 않아요."
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "prompt": "Effect에서 연결 만들고 정리하기",
+      "instructions": "cleanup은 의존 값이 바뀌거나 컴포넌트가 사라질 때 실행돼요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function ChatRoom({ serverUrl }) {\nuseEffect(() => {\n  const connection = connect(serverUrl);\n  connection.open();\n  return () => connection.close();\n}, [serverUrl]);\n}",
+      "initialSource": "",
+      "referenceSource": "function ChatRoom({ serverUrl }) {\nuseEffect(() => {\n  const connection = connect(serverUrl);\n  connection.open();\n  return () => connection.close();\n}, [serverUrl]);\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "serverUrl이 바뀜",
+        "expected": "정리 후 재연결"
+      },
+      "examples": "function ChatRoom({ serverUrl }) {\nuseEffect(() => {\n  const connection = connect(serverUrl);\n  connection.open();\n  return () => connection.close();\n}, [serverUrl]);\n}",
+      "blocks": [
+        {
+          "blockId": "guided-a-1",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 바깥의 시스템과 동기화할 작업을 등록합니다.",
+          "why": "cleanup은 의존 값이 바뀌거나 컴포넌트가 사라질 때 실행돼요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "Effect에서 연결 만들고 정리하기",
+            "answer": "정리 후 재연결",
+            "explanation": "cleanup은 의존 값이 바뀌거나 컴포넌트가 사라질 때 실행돼요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-a-2",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "cleanup은 의존 값이 바뀌거나 컴포넌트가 사라질 때 실행돼요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "Effect에서 연결 만들고 정리하기",
+            "answer": "정리 후 재연결",
+            "explanation": "cleanup은 의존 값이 바뀌거나 컴포넌트가 사라질 때 실행돼요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-a-3",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "cleanup은 의존 값이 바뀌거나 컴포넌트가 사라질 때 실행돼요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "Effect에서 연결 만들고 정리하기",
+            "answer": "정리 후 재연결",
+            "explanation": "cleanup은 의존 값이 바뀌거나 컴포넌트가 사라질 때 실행돼요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-a-4",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "외부 연결이나 구독을 정리하는 함수를 반환합니다.",
+          "why": "cleanup은 의존 값이 바뀌거나 컴포넌트가 사라질 때 실행돼요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "Effect에서 연결 만들고 정리하기",
+            "answer": "정리 후 재연결",
+            "explanation": "cleanup은 의존 값이 바뀌거나 컴포넌트가 사라질 때 실행돼요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-a-5",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "cleanup은 의존 값이 바뀌거나 컴포넌트가 사라질 때 실행돼요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "Effect에서 연결 만들고 정리하기",
+            "answer": "정리 후 재연결",
+            "explanation": "cleanup은 의존 값이 바뀌거나 컴포넌트가 사라질 때 실행돼요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "cleanup은 의존 값이 바뀌거나 컴포넌트가 사라질 때 실행돼요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function ChatRoom({ serverUrl }) {\nuseEffect(() => {\n  const connection = connect(serverUrl);\n  connection.open();\n  return () => connection.close();\n}, [serverUrl]);\n}"
+      ],
+      "exampleSource": "function ChatRoom({ serverUrl }) {\nuseEffect(() => {\n  const connection = connect(serverUrl);\n  connection.open();\n  return () => connection.close();\n}, [serverUrl]);\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/useEffect",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-effects-guided-a",
+        "lessonId": "recovery-react-effects",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-guided-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function ChatRoom({ serverUrl }) {\nuseEffect(() => {\n  const connection = connect(serverUrl);\n  connection.open();\n  return () => connection.close();\n}, [serverUrl]);\n}",
+          "exampleUrl": "https://react.dev/reference/react/useEffect"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-effects-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-guided-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "Effect에서 연결 만들고 정리하기",
+        "answer": "정리 후 재연결",
+        "explanation": "cleanup은 의존 값이 바뀌거나 컴포넌트가 사라질 때 실행돼요."
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "prompt": "ref에 DOM 요소 연결하기",
+      "instructions": "ref 속성이 JSX 요소와 ref 객체를 연결해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function TextInput() {\n  const inputRef = useRef(null);\n  return <input ref={inputRef} />;\n}",
+      "initialSource": "",
+      "referenceSource": "function TextInput() {\n  const inputRef = useRef(null);\n  return <input ref={inputRef} />;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "inputRef.current",
+        "expected": "DOM 참조"
+      },
+      "examples": "function TextInput() {\n  const inputRef = useRef(null);\n  return <input ref={inputRef} />;\n}",
+      "blocks": [
+        {
+          "blockId": "guided-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "ref 속성이 JSX 요소와 ref 객체를 연결해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "ref에 DOM 요소 연결하기",
+            "answer": "DOM 참조",
+            "explanation": "ref 속성이 JSX 요소와 ref 객체를 연결해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "렌더를 일으키지 않는 값을 ref 객체에 보관합니다.",
+          "why": "ref 속성이 JSX 요소와 ref 객체를 연결해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "ref에 DOM 요소 연결하기",
+            "answer": "DOM 참조",
+            "explanation": "ref 속성이 JSX 요소와 ref 객체를 연결해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "ref 속성이 JSX 요소와 ref 객체를 연결해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "ref에 DOM 요소 연결하기",
+            "answer": "DOM 참조",
+            "explanation": "ref 속성이 JSX 요소와 ref 객체를 연결해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "ref 속성이 JSX 요소와 ref 객체를 연결해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "ref에 DOM 요소 연결하기",
+            "answer": "DOM 참조",
+            "explanation": "ref 속성이 JSX 요소와 ref 객체를 연결해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "ref 속성이 JSX 요소와 ref 객체를 연결해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function TextInput() {\n  const inputRef = useRef(null);\n  return <input ref={inputRef} />;\n}"
+      ],
+      "exampleSource": "function TextInput() {\n  const inputRef = useRef(null);\n  return <input ref={inputRef} />;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/useEffect",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-effects-guided-b",
+        "lessonId": "recovery-react-effects",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-guided-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function TextInput() {\n  const inputRef = useRef(null);\n  return <input ref={inputRef} />;\n}",
+          "exampleUrl": "https://react.dev/reference/react/useEffect"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-effects-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-guided-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "ref에 DOM 요소 연결하기",
+        "answer": "DOM 참조",
+        "explanation": "ref 속성이 JSX 요소와 ref 객체를 연결해요."
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "prompt": "렌더링 계산에 Effect 쓰지 않기",
+      "instructions": "React 공식 문서는 외부 동기화가 아니라면 Effect가 필요 없을 수 있다고 설명해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function Cart({ items }) {\n  const total = items.reduce((sum, item) => sum + item.price, 0);\n  return <p>{total}</p>;\n}",
+      "initialSource": "function Cart({ items }) {\n  const [total, setTotal] = useState(0);\n  useEffect(() => { setTotal(items.reduce((sum, item) => sum + item.price, 0)); }, [items]);\n  return <p>{total}</p>;\n}",
+      "referenceSource": "function Cart({ items }) {\n  const total = items.reduce((sum, item) => sum + item.price, 0);\n  return <p>{total}</p>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "props에서 계산 가능한 값",
+        "expected": "계산된 값"
+      },
+      "examples": "function Cart({ items }) {\n  const total = items.reduce((sum, item) => sum + item.price, 0);\n  return <p>{total}</p>;\n}",
+      "blocks": [
+        {
+          "blockId": "repair-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "React 공식 문서는 외부 동기화가 아니라면 Effect가 필요 없을 수 있다고 설명해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "렌더링 계산에 Effect 쓰지 않기",
+            "answer": "계산된 값",
+            "explanation": "React 공식 문서는 외부 동기화가 아니라면 Effect가 필요 없을 수 있다고 설명해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "React 공식 문서는 외부 동기화가 아니라면 Effect가 필요 없을 수 있다고 설명해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "렌더링 계산에 Effect 쓰지 않기",
+            "answer": "계산된 값",
+            "explanation": "React 공식 문서는 외부 동기화가 아니라면 Effect가 필요 없을 수 있다고 설명해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "React 공식 문서는 외부 동기화가 아니라면 Effect가 필요 없을 수 있다고 설명해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "렌더링 계산에 Effect 쓰지 않기",
+            "answer": "계산된 값",
+            "explanation": "React 공식 문서는 외부 동기화가 아니라면 Effect가 필요 없을 수 있다고 설명해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "React 공식 문서는 외부 동기화가 아니라면 Effect가 필요 없을 수 있다고 설명해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "렌더링 계산에 Effect 쓰지 않기",
+            "answer": "계산된 값",
+            "explanation": "React 공식 문서는 외부 동기화가 아니라면 Effect가 필요 없을 수 있다고 설명해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "React 공식 문서는 외부 동기화가 아니라면 Effect가 필요 없을 수 있다고 설명해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function Cart({ items }) {\n  const total = items.reduce((sum, item) => sum + item.price, 0);\n  return <p>{total}</p>;\n}"
+      ],
+      "exampleSource": "function Cart({ items }) {\n  const total = items.reduce((sum, item) => sum + item.price, 0);\n  return <p>{total}</p>;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/useEffect",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-effects-repair-a",
+        "lessonId": "recovery-react-effects",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-repair-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function Cart({ items }) {\n  const total = items.reduce((sum, item) => sum + item.price, 0);\n  return <p>{total}</p>;\n}",
+          "exampleUrl": "https://react.dev/reference/react/useEffect"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-effects-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-repair-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "function Cart({ items }) {\n  const [total, setTotal] = useState(0);\n  useEffect(() => { setTotal(items.reduce((sum, item) => sum + item.price, 0)); }, [items]);\n  return <p>{total}</p>;\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "렌더링 계산에 Effect 쓰지 않기",
+        "answer": "계산된 값",
+        "explanation": "React 공식 문서는 외부 동기화가 아니라면 Effect가 필요 없을 수 있다고 설명해요."
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "prompt": "Effect 의존 값 빠뜨리지 않기",
+      "instructions": "Effect 안에서 읽는 반응형 값은 의존 목록에 포함해야 해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function ChatRoom({ roomId }) {\nuseEffect(() => {\n  const connection = connect(roomId);\n  connection.open();\n  return () => connection.close();\n}, [roomId]);\n}",
+      "initialSource": "function ChatRoom({ roomId }) {\nuseEffect(() => {\n  const connection = connect(roomId);\n  connection.open();\n  return () => connection.close();\n}, []);\n}",
+      "referenceSource": "function ChatRoom({ roomId }) {\nuseEffect(() => {\n  const connection = connect(roomId);\n  connection.open();\n  return () => connection.close();\n}, [roomId]);\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "roomId 변경",
+        "expected": "roomId 반영"
+      },
+      "examples": "function ChatRoom({ roomId }) {\nuseEffect(() => {\n  const connection = connect(roomId);\n  connection.open();\n  return () => connection.close();\n}, [roomId]);\n}",
+      "blocks": [
+        {
+          "blockId": "repair-b-1",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 바깥의 시스템과 동기화할 작업을 등록합니다.",
+          "why": "Effect 안에서 읽는 반응형 값은 의존 목록에 포함해야 해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "Effect 의존 값 빠뜨리지 않기",
+            "answer": "roomId 반영",
+            "explanation": "Effect 안에서 읽는 반응형 값은 의존 목록에 포함해야 해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-2",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "Effect 안에서 읽는 반응형 값은 의존 목록에 포함해야 해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "Effect 의존 값 빠뜨리지 않기",
+            "answer": "roomId 반영",
+            "explanation": "Effect 안에서 읽는 반응형 값은 의존 목록에 포함해야 해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-3",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "Effect 안에서 읽는 반응형 값은 의존 목록에 포함해야 해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "Effect 의존 값 빠뜨리지 않기",
+            "answer": "roomId 반영",
+            "explanation": "Effect 안에서 읽는 반응형 값은 의존 목록에 포함해야 해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-4",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "외부 연결이나 구독을 정리하는 함수를 반환합니다.",
+          "why": "Effect 안에서 읽는 반응형 값은 의존 목록에 포함해야 해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "Effect 의존 값 빠뜨리지 않기",
+            "answer": "roomId 반영",
+            "explanation": "Effect 안에서 읽는 반응형 값은 의존 목록에 포함해야 해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-5",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "Effect 안에서 읽는 반응형 값은 의존 목록에 포함해야 해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "Effect 의존 값 빠뜨리지 않기",
+            "answer": "roomId 반영",
+            "explanation": "Effect 안에서 읽는 반응형 값은 의존 목록에 포함해야 해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "Effect 안에서 읽는 반응형 값은 의존 목록에 포함해야 해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function ChatRoom({ roomId }) {\nuseEffect(() => {\n  const connection = connect(roomId);\n  connection.open();\n  return () => connection.close();\n}, [roomId]);\n}"
+      ],
+      "exampleSource": "function ChatRoom({ roomId }) {\nuseEffect(() => {\n  const connection = connect(roomId);\n  connection.open();\n  return () => connection.close();\n}, [roomId]);\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/useEffect",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-effects-repair-b",
+        "lessonId": "recovery-react-effects",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-repair-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function ChatRoom({ roomId }) {\nuseEffect(() => {\n  const connection = connect(roomId);\n  connection.open();\n  return () => connection.close();\n}, [roomId]);\n}",
+          "exampleUrl": "https://react.dev/reference/react/useEffect"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-effects-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-repair-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "function ChatRoom({ roomId }) {\nuseEffect(() => {\n  const connection = connect(roomId);\n  connection.open();\n  return () => connection.close();\n}, []);\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "Effect 의존 값 빠뜨리지 않기",
+        "answer": "roomId 반영",
+        "explanation": "Effect 안에서 읽는 반응형 값은 의존 목록에 포함해야 해요."
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "prompt": "타이머 ID를 ref에 보관하기",
+      "instructions": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function Timer() {\n  const timerRef = useRef(null);\n  function start() { timerRef.current = setTimeout(tick, 1000); }\n  function stop() { clearTimeout(timerRef.current); }\n  return <><button onClick={start}>시작</button><button onClick={stop}>정지</button></>;\n}",
+      "initialSource": "",
+      "referenceSource": "function Timer() {\n  const timerRef = useRef(null);\n  function start() { timerRef.current = setTimeout(tick, 1000); }\n  function stop() { clearTimeout(timerRef.current); }\n  return <><button onClick={start}>시작</button><button onClick={stop}>정지</button></>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "정지 클릭",
+        "expected": "타이머 취소"
+      },
+      "examples": "function Timer() {\n  const timerRef = useRef(null);\n  function start() { timerRef.current = setTimeout(tick, 1000); }\n  function stop() { clearTimeout(timerRef.current); }\n  return <><button onClick={start}>시작</button><button onClick={stop}>정지</button></>;\n}",
+      "blocks": [
+        {
+          "blockId": "transfer-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "타이머 ID를 ref에 보관하기",
+            "answer": "타이머 취소",
+            "explanation": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "렌더를 일으키지 않는 값을 ref 객체에 보관합니다.",
+          "why": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "타이머 ID를 ref에 보관하기",
+            "answer": "타이머 취소",
+            "explanation": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "타이머 ID를 ref에 보관하기",
+            "answer": "타이머 취소",
+            "explanation": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "타이머 ID를 ref에 보관하기",
+            "answer": "타이머 취소",
+            "explanation": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "타이머 ID를 ref에 보관하기",
+            "answer": "타이머 취소",
+            "explanation": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "타이머 ID를 ref에 보관하기",
+            "answer": "타이머 취소",
+            "explanation": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function Timer() {\n  const timerRef = useRef(null);\n  function start() { timerRef.current = setTimeout(tick, 1000); }\n  function stop() { clearTimeout(timerRef.current); }\n  return <><button onClick={start}>시작</button><button onClick={stop}>정지</button></>;\n}"
+      ],
+      "exampleSource": "function Timer() {\n  const timerRef = useRef(null);\n  function start() { timerRef.current = setTimeout(tick, 1000); }\n  function stop() { clearTimeout(timerRef.current); }\n  return <><button onClick={start}>시작</button><button onClick={stop}>정지</button></>;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/useEffect",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-effects-transfer-a",
+        "lessonId": "recovery-react-effects",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-transfer-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function Timer() {\n  const timerRef = useRef(null);\n  function start() { timerRef.current = setTimeout(tick, 1000); }\n  function stop() { clearTimeout(timerRef.current); }\n  return <><button onClick={start}>시작</button><button onClick={stop}>정지</button></>;\n}",
+          "exampleUrl": "https://react.dev/reference/react/useEffect"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-effects-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-transfer-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "타이머 ID를 ref에 보관하기",
+        "answer": "타이머 취소",
+        "explanation": "화면에 보이지 않는 타이머 ID는 ref에 보관할 수 있어요."
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "prompt": "외부 이벤트 구독 정리하기",
+      "instructions": "등록한 외부 구독은 cleanup에서 해제해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function OnlineIndicator({ handleOnline }) {\nuseEffect(() => {\n  window.addEventListener(\"online\", handleOnline);\n  return () => window.removeEventListener(\"online\", handleOnline);\n}, [handleOnline]);\n  return null;\n}",
+      "initialSource": "",
+      "referenceSource": "function OnlineIndicator({ handleOnline }) {\nuseEffect(() => {\n  window.addEventListener(\"online\", handleOnline);\n  return () => window.removeEventListener(\"online\", handleOnline);\n}, [handleOnline]);\n  return null;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "컴포넌트가 사라짐",
+        "expected": "리스너 정리"
+      },
+      "examples": "function OnlineIndicator({ handleOnline }) {\nuseEffect(() => {\n  window.addEventListener(\"online\", handleOnline);\n  return () => window.removeEventListener(\"online\", handleOnline);\n}, [handleOnline]);\n  return null;\n}",
+      "blocks": [
+        {
+          "blockId": "transfer-b-1",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 바깥의 시스템과 동기화할 작업을 등록합니다.",
+          "why": "등록한 외부 구독은 cleanup에서 해제해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "외부 이벤트 구독 정리하기",
+            "answer": "리스너 정리",
+            "explanation": "등록한 외부 구독은 cleanup에서 해제해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-b-2",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "등록한 외부 구독은 cleanup에서 해제해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "외부 이벤트 구독 정리하기",
+            "answer": "리스너 정리",
+            "explanation": "등록한 외부 구독은 cleanup에서 해제해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-b-3",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "외부 연결이나 구독을 정리하는 함수를 반환합니다.",
+          "why": "등록한 외부 구독은 cleanup에서 해제해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "외부 이벤트 구독 정리하기",
+            "answer": "리스너 정리",
+            "explanation": "등록한 외부 구독은 cleanup에서 해제해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-b-4",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "등록한 외부 구독은 cleanup에서 해제해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "외부 이벤트 구독 정리하기",
+            "answer": "리스너 정리",
+            "explanation": "등록한 외부 구독은 cleanup에서 해제해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "등록한 외부 구독은 cleanup에서 해제해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function OnlineIndicator({ handleOnline }) {\nuseEffect(() => {\n  window.addEventListener(\"online\", handleOnline);\n  return () => window.removeEventListener(\"online\", handleOnline);\n}, [handleOnline]);\n  return null;\n}"
+      ],
+      "exampleSource": "function OnlineIndicator({ handleOnline }) {\nuseEffect(() => {\n  window.addEventListener(\"online\", handleOnline);\n  return () => window.removeEventListener(\"online\", handleOnline);\n}, [handleOnline]);\n  return null;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/useEffect",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-effects-transfer-b",
+        "lessonId": "recovery-react-effects",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-transfer-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function OnlineIndicator({ handleOnline }) {\nuseEffect(() => {\n  window.addEventListener(\"online\", handleOnline);\n  return () => window.removeEventListener(\"online\", handleOnline);\n}, [handleOnline]);\n  return null;\n}",
+          "exampleUrl": "https://react.dev/reference/react/useEffect"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-effects-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-transfer-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "외부 이벤트 구독 정리하기",
+        "answer": "리스너 정리",
+        "explanation": "등록한 외부 구독은 cleanup에서 해제해요."
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "prompt": "복습: state와 ref 용도 고르기",
+      "instructions": "값 변경이 화면에 보여야 하면 state, 렌더를 일으킬 필요 없으면 ref를 고려해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function DelayedNotice() {\n  const [visible, setVisible] = useState(false);\n  const timerRef = useRef(null);\n  return <button onClick={() => { clearTimeout(timerRef.current); timerRef.current = setTimeout(() => setVisible(true), 300); }}>{visible ? \"표시됨\" : \"잠시 기다리기\"}</button>;\n}",
+      "initialSource": "",
+      "referenceSource": "function DelayedNotice() {\n  const [visible, setVisible] = useState(false);\n  const timerRef = useRef(null);\n  return <button onClick={() => { clearTimeout(timerRef.current); timerRef.current = setTimeout(() => setVisible(true), 300); }}>{visible ? \"표시됨\" : \"잠시 기다리기\"}</button>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "화면에 표시할 열림 상태는 state, 타이머 ID는 ref",
+        "expected": "state + ref"
+      },
+      "examples": "function DelayedNotice() {\n  const [visible, setVisible] = useState(false);\n  const timerRef = useRef(null);\n  return <button onClick={() => { clearTimeout(timerRef.current); timerRef.current = setTimeout(() => setVisible(true), 300); }}>{visible ? \"표시됨\" : \"잠시 기다리기\"}</button>;\n}",
+      "blocks": [
+        {
+          "blockId": "review-a-1",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "화면이 기억할 상태와 바꾸는 함수를 선언합니다.",
+          "why": "값 변경이 화면에 보여야 하면 state, 렌더를 일으킬 필요 없으면 ref를 고려해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: state와 ref 용도 고르기",
+            "answer": "state + ref",
+            "explanation": "값 변경이 화면에 보여야 하면 state, 렌더를 일으킬 필요 없으면 ref를 고려해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-a-2",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "렌더를 일으키지 않는 값을 ref 객체에 보관합니다.",
+          "why": "값 변경이 화면에 보여야 하면 state, 렌더를 일으킬 필요 없으면 ref를 고려해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: state와 ref 용도 고르기",
+            "answer": "state + ref",
+            "explanation": "값 변경이 화면에 보여야 하면 state, 렌더를 일으킬 필요 없으면 ref를 고려해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "값 변경이 화면에 보여야 하면 state, 렌더를 일으킬 필요 없으면 ref를 고려해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function DelayedNotice() {\n  const [visible, setVisible] = useState(false);\n  const timerRef = useRef(null);\n  return <button onClick={() => { clearTimeout(timerRef.current); timerRef.current = setTimeout(() => setVisible(true), 300); }}>{visible ? \"표시됨\" : \"잠시 기다리기\"}</button>;\n}"
+      ],
+      "exampleSource": "function DelayedNotice() {\n  const [visible, setVisible] = useState(false);\n  const timerRef = useRef(null);\n  return <button onClick={() => { clearTimeout(timerRef.current); timerRef.current = setTimeout(() => setVisible(true), 300); }}>{visible ? \"표시됨\" : \"잠시 기다리기\"}</button>;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/useEffect",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-effects-review-a",
+        "lessonId": "recovery-react-effects",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-review-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function DelayedNotice() {\n  const [visible, setVisible] = useState(false);\n  const timerRef = useRef(null);\n  return <button onClick={() => { clearTimeout(timerRef.current); timerRef.current = setTimeout(() => setVisible(true), 300); }}>{visible ? \"표시됨\" : \"잠시 기다리기\"}</button>;\n}",
+          "exampleUrl": "https://react.dev/reference/react/useEffect"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-effects-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-review-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: state와 ref 용도 고르기",
+        "answer": "state + ref",
+        "explanation": "값 변경이 화면에 보여야 하면 state, 렌더를 일으킬 필요 없으면 ref를 고려해요."
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "prompt": "복습: Effect를 쓸 상황 판단하기",
+      "instructions": "Effect는 외부 시스템과의 연결 수명 주기를 동기화해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function UserStatus({ userId }) {\nuseEffect(() => {\n  const subscription = subscribe(userId);\n  return () => subscription.unsubscribe();\n}, [userId]);\n  return null;\n}",
+      "initialSource": "",
+      "referenceSource": "function UserStatus({ userId }) {\nuseEffect(() => {\n  const subscription = subscribe(userId);\n  return () => subscription.unsubscribe();\n}, [userId]);\n  return null;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "외부 구독을 userId와 동기화",
+        "expected": "구독 관리"
+      },
+      "examples": "function UserStatus({ userId }) {\nuseEffect(() => {\n  const subscription = subscribe(userId);\n  return () => subscription.unsubscribe();\n}, [userId]);\n  return null;\n}",
+      "blocks": [
+        {
+          "blockId": "review-b-1",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 바깥의 시스템과 동기화할 작업을 등록합니다.",
+          "why": "Effect는 외부 시스템과의 연결 수명 주기를 동기화해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: Effect를 쓸 상황 판단하기",
+            "answer": "구독 관리",
+            "explanation": "Effect는 외부 시스템과의 연결 수명 주기를 동기화해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-2",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "Effect는 외부 시스템과의 연결 수명 주기를 동기화해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: Effect를 쓸 상황 판단하기",
+            "answer": "구독 관리",
+            "explanation": "Effect는 외부 시스템과의 연결 수명 주기를 동기화해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-3",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "외부 연결이나 구독을 정리하는 함수를 반환합니다.",
+          "why": "Effect는 외부 시스템과의 연결 수명 주기를 동기화해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: Effect를 쓸 상황 판단하기",
+            "answer": "구독 관리",
+            "explanation": "Effect는 외부 시스템과의 연결 수명 주기를 동기화해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-4",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.effects-refs"
+          ],
+          "meaning": "React 밖의 시스템과 동기화하는 작업에 필요한 값을 연결합니다.",
+          "why": "Effect는 외부 시스템과의 연결 수명 주기를 동기화해요.",
+          "misconception": "useEffect는 렌더 뒤에 실행된다는 이유만으로 모든 코드를 넣는 칸이 아니에요. 외부 시스템과 동기화할 때 써요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: Effect를 쓸 상황 판단하기",
+            "answer": "구독 관리",
+            "explanation": "Effect는 외부 시스템과의 연결 수명 주기를 동기화해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "Effect는 외부 시스템과의 연결 수명 주기를 동기화해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function UserStatus({ userId }) {\nuseEffect(() => {\n  const subscription = subscribe(userId);\n  return () => subscription.unsubscribe();\n}, [userId]);\n  return null;\n}"
+      ],
+      "exampleSource": "function UserStatus({ userId }) {\nuseEffect(() => {\n  const subscription = subscribe(userId);\n  return () => subscription.unsubscribe();\n}, [userId]);\n  return null;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/useEffect",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-effects-review-b",
+        "lessonId": "recovery-react-effects",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-review-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function UserStatus({ userId }) {\nuseEffect(() => {\n  const subscription = subscribe(userId);\n  return () => subscription.unsubscribe();\n}, [userId]);\n  return null;\n}",
+          "exampleUrl": "https://react.dev/reference/react/useEffect"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-effects-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-effects-review-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: Effect를 쓸 상황 판단하기",
+        "answer": "구독 관리",
+        "explanation": "Effect는 외부 시스템과의 연결 수명 주기를 동기화해요."
+      }
+    }
+  ],
+  "officialSource": {
+    "title": "React 공식 문서",
+    "url": "https://react.dev/reference/react/useEffect",
+    "license": "CC BY 4.0"
+  }
+}

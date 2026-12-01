@@ -6,6 +6,13 @@ MIT license and component provenance: resources/app/web/vendor/prism/LICENSE.md
 and resources/app/web/vendor/prism/provenance.json. Original grammar components
 are retained in a token-only module; application token rendering preserves source text.
 
+Acorn (JavaScript parser)
+Version and pinned upstream provenance: resources/app/web/vendor/acorn/NOTICE.json
+MIT license: resources/app/web/vendor/acorn/LICENSE
+Parser source: resources/app/web/vendor/acorn/acorn.mjs
+The parser supports syntax analysis; it does not validate the educational meaning
+of a program or replace the separate execution and behavior checks.
+
 Electron 44.9.0
 Official release: https://github.com/electron/electron/releases/tag/v44.9.0
 Electron is MIT-licensed. The complete official Windows x64 distribution is preserved.

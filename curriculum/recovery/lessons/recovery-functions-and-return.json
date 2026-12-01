@@ -1,0 +1,2266 @@
+{
+  "id": "recovery-functions-and-return",
+  "revision": "2",
+  "title": "함수의 입력과 반환",
+  "conceptIds": [
+    "function.return"
+  ],
+  "prerequisites": [
+    "recovery-let-and-update"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b",
+    "review-c"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "prompt": "호출의 입력과 결과",
+      "source": "function double(value) {\n  return value * 2;\n}\nreturn double(3);",
+      "initialSource": "",
+      "referenceSource": "function double(value) {\n  return value * 2;\n}\nreturn double(3);",
+      "blocks": [
+        {
+          "blockId": "predict-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "double(value) 함수를 정의해요. 아직 이 본문을 실행하지는 않아요.",
+          "why": "value 이름으로 호출할 때 받은 값을 사용해요.",
+          "misconception": "double은 함수 값이고 double(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "function double(value) {을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "function double(value) {의 역할: double(value) 함수를 정의해요. 아직 이 본문을 실행하지는 않아요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "value * 2의 값을 double를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "이 return은 double만 끝내요. 이 함수를 감싼 solve의 반환과 구별해요.",
+          "prediction": {
+            "input": null,
+            "question": "return value * 2을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "return value * 2의 역할: value * 2의 값을 double를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "double의 함수 본문을 닫아요.",
+          "why": "뒤에 오는 호출이나 다른 문장이 함수 정의에 포함되지 않도록 경계를 나눠요.",
+          "misconception": "함수 정의를 닫는 것과 그 함수를 호출하는 것은 별개예요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "}의 역할: double의 함수 본문을 닫아요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-line-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "double(3)의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return double(3)을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "return double(3)의 역할: double(3)의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "함수를 정의하는 줄, 호출하는 줄, 결과를 반환하는 줄을 구별해요.",
+        "함수이름(입력값)을 써야 본문이 실행되고 반환값을 받아요.",
+        "function double(value) {\n  return value * 2;\n}\nreturn double(3);"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-predict-a",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-predict-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-predict-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 6
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "double(3)을 실행하고 solve가 돌려줄 숫자는?",
+        "answer": "6",
+        "explanation": "3이 value로 들어가고, double이 6을 반환해요.",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 6
+        }
+      },
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 6,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 6
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "prompt": "정의와 호출 구별",
+      "source": "let count = 0;\nfunction add() {\n  count = count + 1;\n}\nreturn count;",
+      "initialSource": "",
+      "referenceSource": "let count = 0;\nfunction add() {\n  count = count + 1;\n}\nreturn count;",
+      "blocks": [
+        {
+          "blockId": "predict-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "count을 선언하고 0로 초기화해요.",
+          "why": "다음 줄에서 count에 계산 결과를 다시 넣을 수 있도록 let을 써요.",
+          "misconception": "count을 처음 만드는 선언과 이미 있는 count을 바꾸는 대입은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "let count = 0을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 0,
+            "explanation": "let count = 0의 역할: count을 선언하고 0로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 0
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "add() 함수를 정의해요. 아직 이 본문을 실행하지는 않아요.",
+          "why": "add 안에 나중에 실행할 동작을 묶어 두는 부분이에요.",
+          "misconception": "add은 함수 값이고 add(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "function add() {을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 0,
+            "explanation": "function add() {의 역할: add() 함수를 정의해요. 아직 이 본문을 실행하지는 않아요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 0
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "add를 호출할 때만 count + 1을 계산해 count에 다시 넣어요.",
+          "why": "지금 코드는 add를 호출하지 않으므로 이 대입은 아직 실행되지 않아요.",
+          "misconception": "함수 본문에 적었다고 선언 시점에 count가 바뀌지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "count = count + 1을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 0,
+            "explanation": "add 본문의 대입: 함수를 호출해야 이 줄이 실행돼요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 0
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-line-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "add의 함수 본문을 닫아요.",
+          "why": "뒤에 오는 호출이나 다른 문장이 함수 정의에 포함되지 않도록 경계를 나눠요.",
+          "misconception": "함수 정의를 닫는 것과 그 함수를 호출하는 것은 별개예요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 0,
+            "explanation": "}의 역할: add의 함수 본문을 닫아요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 0
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-line-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "count의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return count을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 0,
+            "explanation": "return count의 역할: count의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 0
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "본문을 읽었다는 것과 그 본문을 실행했다는 것은 달라요.",
+        "add()처럼 호출하는 줄이 있는지 찾아 보세요.",
+        "let count = 0;\nfunction add() {\n  count = count + 1;\n}\nreturn count;"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-predict-b",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-predict-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-predict-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 0
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "add를 호출하지 않은 이 코드에서 마지막 count는?",
+        "answer": "0",
+        "explanation": "add를 호출하지 않았으므로 본문은 아직 실행되지 않았어요.",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 0
+        }
+      },
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 0,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 0
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "prompt": "double을 정의하고 3으로 호출하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "function double(value) {\n  return value * 2;\n}\nreturn double(3);",
+      "blocks": [
+        {
+          "blockId": "guided-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "double(value) 함수를 정의해요. 아직 이 본문을 실행하지는 않아요.",
+          "why": "value 이름으로 호출할 때 받은 값을 사용해요.",
+          "misconception": "double은 함수 값이고 double(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "function double(value) {을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "function double(value) {의 역할: double(value) 함수를 정의해요. 아직 이 본문을 실행하지는 않아요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "value * 2의 값을 double를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "이 return은 double만 끝내요. 이 함수를 감싼 solve의 반환과 구별해요.",
+          "prediction": {
+            "input": null,
+            "question": "return value * 2을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "return value * 2의 역할: value * 2의 값을 double를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "double의 함수 본문을 닫아요.",
+          "why": "뒤에 오는 호출이나 다른 문장이 함수 정의에 포함되지 않도록 경계를 나눠요.",
+          "misconception": "함수 정의를 닫는 것과 그 함수를 호출하는 것은 별개예요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "}의 역할: double의 함수 본문을 닫아요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-line-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "double(3)의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return double(3)을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "return double(3)의 역할: double(3)의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "함수를 정의하는 줄, 호출하는 줄, 결과를 반환하는 줄을 구별해요.",
+        "함수이름(입력값)을 써야 본문이 실행되고 반환값을 받아요.",
+        "function double(value) {\n  return value * 2;\n}\nreturn double(3);"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-guided-a",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-guided-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-guided-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 6
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 6,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 6
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "prompt": "출력만 하는 대신 값을 돌려주는 함수를 만드세요.",
+      "source": "export function addOne(value) {\n  console.log(value + 1);\n}",
+      "initialSource": "export function addOne(value) {\n  console.log(value + 1);\n}",
+      "referenceSource": "export function addOne(value) {\n  return value + 1;\n}",
+      "blocks": [
+        {
+          "blockId": "repair-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "addOne(value) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+          "why": "value 이름으로 호출할 때 받은 값을 사용해요.",
+          "misconception": "addOne은 함수 값이고 addOne(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "export function addOne(value) {을 포함한 전체 코드를 실행했을 때, addOne의 최종 반환값은 무엇일까요?",
+            "answer": 5,
+            "explanation": "export function addOne(value) {의 역할: addOne(value) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+            "observation": {
+              "probe": "observe(submission.addOne(4));",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "value + 1의 값을 addOne를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "이 return은 addOne만 끝내요. 이 함수를 감싼 solve의 반환과 구별해요.",
+          "prediction": {
+            "input": null,
+            "question": "return value + 1을 포함한 전체 코드를 실행했을 때, addOne의 최종 반환값은 무엇일까요?",
+            "answer": 5,
+            "explanation": "return value + 1의 역할: value + 1의 값을 addOne를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.addOne(4));",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "addOne의 함수 본문을 닫아요.",
+          "why": "뒤에 오는 호출이나 다른 문장이 함수 정의에 포함되지 않도록 경계를 나눠요.",
+          "misconception": "함수 정의를 닫는 것과 그 함수를 호출하는 것은 별개예요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, addOne의 최종 반환값은 무엇일까요?",
+            "answer": 5,
+            "explanation": "}의 역할: addOne의 함수 본문을 닫아요.",
+            "observation": {
+              "probe": "observe(submission.addOne(4));",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "화면에 숫자를 출력해도 함수의 반환값이 되지는 않아요.",
+        "console.log(...) 대신 return 뒤에 반환할 계산식을 놓아요.",
+        "return value + 1;"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-repair-a",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-repair-a-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.addOne(4));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": "export function addOne(value) {\n  console.log(value + 1);\n}"
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-repair-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.addOne(4));",
+            "expected": 5
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.addOne(-1));",
+            "expected": 0
+          }
+        ]
+      },
+      "incorrectSources": [
+        "export function addOne() { return null; }"
+      ],
+      "alternativeSources": [],
+      "invocation": {
+        "signature": "addOne(value)",
+        "inputsDescription": "value: 숫자 · 입력값",
+        "call": "addOne(4);",
+        "expected": 5,
+        "observation": {
+          "probe": "observe(submission.addOne(4));",
+          "expected": 5
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "prompt": "addOne에 2를 넣어 호출하세요. 반환된 3을 three에 저장한 뒤, three를 반환하세요.",
+      "source": "function addOne(value) { return value + 1; }\nconst three = addOne;\nreturn three;",
+      "initialSource": "function addOne(value) { return value + 1; }\nconst three = addOne;\nreturn three;",
+      "referenceSource": "function addOne(value) { return value + 1; }\nconst three = addOne(2);\nreturn three;",
+      "blocks": [
+        {
+          "blockId": "repair-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "숫자 value를 받아 1을 더해 반환하는 addOne을 정의해요. 이 줄만으로는 실행하지 않아요.",
+          "why": "value 이름으로 호출할 때 받은 값을 사용해요.",
+          "misconception": "addOne은 함수 값이고 addOne(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "function addOne(value) { return value + 1; }을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 3,
+            "explanation": "function addOne(value) { return value + 1; }의 역할: addOne(value) 함수를 정의해요. 아직 이 본문을 실행하지는 않아요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 3
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "2"
+        },
+        {
+          "blockId": "repair-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "addOne(2)를 호출하면 value에 2가 들어가요. 반환된 3을 three에 저장해요.",
+          "why": "three이 함수 자체 대신 반환값을 가리켜야 다음 줄에서 그 결과를 쓸 수 있어요.",
+          "misconception": "호출 괄호를 빼면 결과가 아니라 함수 값이 저장돼요.",
+          "prediction": {
+            "input": null,
+            "question": "const three = addOne(2)을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 3,
+            "explanation": "const three = addOne(2)의 역할: addOne(2)의 호출 결과를 three에 저장해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 3
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "2"
+        },
+        {
+          "blockId": "repair-b-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "three에 저장된 숫자 3을 solve의 결과로 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return three을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 3,
+            "explanation": "return three의 역할: three의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 3
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "2"
+        }
+      ],
+      "hints": [
+        "addOne만 적으면 함수 값이고, 실행 결과는 아니에요.",
+        "addOne(2)처럼 괄호 안에 숫자 2를 넣어 호출해요.",
+        "const three = addOne(2);"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-repair-b",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "2",
+        "graderRevision": "recovery-functions-and-return-repair-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": "function addOne(value) { return value + 1; }\nconst three = addOne;\nreturn three;"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-repair-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-functions-and-return-repair-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 3
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "solve 입력 없음 · 안쪽 addOne(value)는 숫자를 받아요.",
+        "call": "solve();",
+        "expected": 3,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 3
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "prompt": "price에 fee를 더해 반환하는 addFee 함수를 export로 작성하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "export function addFee(price, fee) {\n  return price + fee;\n}",
+      "blocks": [
+        {
+          "blockId": "transfer-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "addFee(price, fee) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+          "why": "price와 fee 이름으로 호출할 때 받은 값을 사용해요.",
+          "misconception": "addFee은 함수 값이고 addFee(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "export function addFee(price, fee) {을 포함한 전체 코드를 실행했을 때, addFee의 최종 반환값은 무엇일까요?",
+            "answer": 1200,
+            "explanation": "export function addFee(price, fee) {의 역할: addFee(price, fee) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+            "observation": {
+              "probe": "observe(submission.addFee(1000, 200));",
+              "expected": 1200
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "price + fee의 값을 addFee를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "이 return은 addFee만 끝내요. 이 함수를 감싼 solve의 반환과 구별해요.",
+          "prediction": {
+            "input": null,
+            "question": "return price + fee을 포함한 전체 코드를 실행했을 때, addFee의 최종 반환값은 무엇일까요?",
+            "answer": 1200,
+            "explanation": "return price + fee의 역할: price + fee의 값을 addFee를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.addFee(1000, 200));",
+              "expected": 1200
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "addFee의 함수 본문을 닫아요.",
+          "why": "뒤에 오는 호출이나 다른 문장이 함수 정의에 포함되지 않도록 경계를 나눠요.",
+          "misconception": "함수 정의를 닫는 것과 그 함수를 호출하는 것은 별개예요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, addFee의 최종 반환값은 무엇일까요?",
+            "answer": 1200,
+            "explanation": "}의 역할: addFee의 함수 본문을 닫아요.",
+            "observation": {
+              "probe": "observe(submission.addFee(1000, 200));",
+              "expected": 1200
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "addFee(price, fee)의 입력을 계산하고 그 값을 호출한 곳에 돌려줘야 해요.",
+        "export function addFee(price, fee) { return 계산식; } 모양으로 정의해요.",
+        "export function addFee(price, fee) {\n  return price + fee;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-transfer-a",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-transfer-a-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.addFee(1000, 200));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-transfer-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.addFee(1000, 200));",
+            "expected": 1200
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.addFee(0, 50));",
+            "expected": 50
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.addFee(10, 0));",
+            "expected": 10
+          }
+        ]
+      },
+      "incorrectSources": [
+        "export function addFee() { return null; }"
+      ],
+      "alternativeSources": [
+        "export function addFee(price, fee) { return fee + price; }"
+      ],
+      "examples": "입력 [1000,200] → 반환 1200\n입력 [0,50] → 반환 50",
+      "invocation": {
+        "signature": "addFee(price, fee)",
+        "inputsDescription": "price: 숫자 · 상품값\nfee: 숫자 · 추가 요금",
+        "call": "addFee(1000, 200);",
+        "expected": 1200,
+        "observation": {
+          "probe": "observe(submission.addFee(1000, 200));",
+          "expected": 1200
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "prompt": "전체 total에서 사용한 used를 빼는 remaining 함수를 export로 작성하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "export function remaining(total, used) {\n  return total - used;\n}",
+      "blocks": [
+        {
+          "blockId": "transfer-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "remaining(total, used) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+          "why": "total와 used 이름으로 호출할 때 받은 값을 사용해요.",
+          "misconception": "remaining은 함수 값이고 remaining(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "export function remaining(total, used) {을 포함한 전체 코드를 실행했을 때, remaining의 최종 반환값은 무엇일까요?",
+            "answer": 5,
+            "explanation": "export function remaining(total, used) {의 역할: remaining(total, used) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+            "observation": {
+              "probe": "observe(submission.remaining(8, 3));",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "total - used의 값을 remaining를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "이 return은 remaining만 끝내요. 이 함수를 감싼 solve의 반환과 구별해요.",
+          "prediction": {
+            "input": null,
+            "question": "return total - used을 포함한 전체 코드를 실행했을 때, remaining의 최종 반환값은 무엇일까요?",
+            "answer": 5,
+            "explanation": "return total - used의 역할: total - used의 값을 remaining를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.remaining(8, 3));",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "remaining의 함수 본문을 닫아요.",
+          "why": "뒤에 오는 호출이나 다른 문장이 함수 정의에 포함되지 않도록 경계를 나눠요.",
+          "misconception": "함수 정의를 닫는 것과 그 함수를 호출하는 것은 별개예요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, remaining의 최종 반환값은 무엇일까요?",
+            "answer": 5,
+            "explanation": "}의 역할: remaining의 함수 본문을 닫아요.",
+            "observation": {
+              "probe": "observe(submission.remaining(8, 3));",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "remaining(total, used)의 입력을 계산하고 그 값을 호출한 곳에 돌려줘야 해요.",
+        "export function remaining(total, used) { return 계산식; } 모양으로 정의해요.",
+        "export function remaining(total, used) {\n  return total - used;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-transfer-b",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-transfer-b-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.remaining(8, 3));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-transfer-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.remaining(8, 3));",
+            "expected": 5
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.remaining(4, 4));",
+            "expected": 0
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.remaining(10, 0));",
+            "expected": 10
+          }
+        ]
+      },
+      "incorrectSources": [
+        "export function remaining() { return null; }"
+      ],
+      "alternativeSources": [
+        "export function remaining(total, used) { const rest = total - used; return rest; }"
+      ],
+      "examples": "입력 [8,3] → 반환 5\n입력 [4,4] → 반환 0",
+      "invocation": {
+        "signature": "remaining(total, used)",
+        "inputsDescription": "total: 숫자 · 전체 값\nused: 숫자 · 사용한 값",
+        "call": "remaining(8, 3);",
+        "expected": 5,
+        "observation": {
+          "probe": "observe(submission.remaining(8, 3));",
+          "expected": 5
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "prompt": "너비와 높이를 곱해 반환하는 area 함수를 export로 작성하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "export function area(width, height) {\n  return width * height;\n}",
+      "blocks": [
+        {
+          "blockId": "review-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "area(width, height) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+          "why": "width와 height 이름으로 호출할 때 받은 값을 사용해요.",
+          "misconception": "area은 함수 값이고 area(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "export function area(width, height) {을 포함한 전체 코드를 실행했을 때, area의 최종 반환값은 무엇일까요?",
+            "answer": 12,
+            "explanation": "export function area(width, height) {의 역할: area(width, height) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+            "observation": {
+              "probe": "observe(submission.area(3, 4));",
+              "expected": 12
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "width * height의 값을 area를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "이 return은 area만 끝내요. 이 함수를 감싼 solve의 반환과 구별해요.",
+          "prediction": {
+            "input": null,
+            "question": "return width * height을 포함한 전체 코드를 실행했을 때, area의 최종 반환값은 무엇일까요?",
+            "answer": 12,
+            "explanation": "return width * height의 역할: width * height의 값을 area를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.area(3, 4));",
+              "expected": 12
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "area의 함수 본문을 닫아요.",
+          "why": "뒤에 오는 호출이나 다른 문장이 함수 정의에 포함되지 않도록 경계를 나눠요.",
+          "misconception": "함수 정의를 닫는 것과 그 함수를 호출하는 것은 별개예요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, area의 최종 반환값은 무엇일까요?",
+            "answer": 12,
+            "explanation": "}의 역할: area의 함수 본문을 닫아요.",
+            "observation": {
+              "probe": "observe(submission.area(3, 4));",
+              "expected": 12
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "area(width, height)의 입력을 계산하고 그 값을 호출한 곳에 돌려줘야 해요.",
+        "export function area(width, height) { return 계산식; } 모양으로 정의해요.",
+        "export function area(width, height) {\n  return width * height;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-review-a",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-review-a-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.area(3, 4));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-review-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.area(3, 4));",
+            "expected": 12
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.area(0, 5));",
+            "expected": 0
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.area(2, 7));",
+            "expected": 14
+          }
+        ]
+      },
+      "incorrectSources": [
+        "export function area() { return null; }"
+      ],
+      "alternativeSources": [],
+      "examples": "입력 [3,4] → 반환 12\n입력 [0,5] → 반환 0",
+      "invocation": {
+        "signature": "area(width, height)",
+        "inputsDescription": "width: 숫자 · 너비\nheight: 숫자 · 높이",
+        "call": "area(3, 4);",
+        "expected": 12,
+        "observation": {
+          "probe": "observe(submission.area(3, 4));",
+          "expected": 12
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "prompt": "total을 양수 count로 나누어 반환하는 unitPrice를 export로 작성하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "export function unitPrice(total, count) {\n  return total / count;\n}",
+      "blocks": [
+        {
+          "blockId": "review-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "unitPrice(total, count) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+          "why": "total와 count 이름으로 호출할 때 받은 값을 사용해요.",
+          "misconception": "unitPrice은 함수 값이고 unitPrice(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "export function unitPrice(total, count) {을 포함한 전체 코드를 실행했을 때, unitPrice의 최종 반환값은 무엇일까요?",
+            "answer": 4,
+            "explanation": "export function unitPrice(total, count) {의 역할: unitPrice(total, count) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+            "observation": {
+              "probe": "observe(submission.unitPrice(12, 3));",
+              "expected": 4
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "total / count의 값을 unitPrice를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "이 return은 unitPrice만 끝내요. 이 함수를 감싼 solve의 반환과 구별해요.",
+          "prediction": {
+            "input": null,
+            "question": "return total / count을 포함한 전체 코드를 실행했을 때, unitPrice의 최종 반환값은 무엇일까요?",
+            "answer": 4,
+            "explanation": "return total / count의 역할: total / count의 값을 unitPrice를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.unitPrice(12, 3));",
+              "expected": 4
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "unitPrice의 함수 본문을 닫아요.",
+          "why": "뒤에 오는 호출이나 다른 문장이 함수 정의에 포함되지 않도록 경계를 나눠요.",
+          "misconception": "함수 정의를 닫는 것과 그 함수를 호출하는 것은 별개예요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, unitPrice의 최종 반환값은 무엇일까요?",
+            "answer": 4,
+            "explanation": "}의 역할: unitPrice의 함수 본문을 닫아요.",
+            "observation": {
+              "probe": "observe(submission.unitPrice(12, 3));",
+              "expected": 4
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "unitPrice(total, count)의 입력을 계산하고 그 값을 호출한 곳에 돌려줘야 해요.",
+        "export function unitPrice(total, count) { return 계산식; } 모양으로 정의해요.",
+        "export function unitPrice(total, count) {\n  return total / count;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-review-b",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-review-b-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.unitPrice(12, 3));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-review-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.unitPrice(12, 3));",
+            "expected": 4
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.unitPrice(5, 2));",
+            "expected": 2.5
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.unitPrice(0, 4));",
+            "expected": 0
+          }
+        ]
+      },
+      "incorrectSources": [
+        "export function unitPrice() { return null; }"
+      ],
+      "alternativeSources": [],
+      "examples": "입력 [12,3] → 반환 4\n입력 [5,2] → 반환 2.5",
+      "invocation": {
+        "signature": "unitPrice(total, count)",
+        "inputsDescription": "total: 숫자 · 전체 값\ncount: 숫자 · 나눌 개수(양수)",
+        "call": "unitPrice(12, 3);",
+        "expected": 4,
+        "observation": {
+          "probe": "observe(submission.unitPrice(12, 3));",
+          "expected": 4
+        }
+      }
+    },
+    {
+      "id": "assessment-baseline-2",
+      "kind": "assessment",
+      "prompt": "두 숫자 a와 b를 더하는 plus 함수를 export로 작성하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "export function plus(a, b) {\n  return a + b;\n}",
+      "blocks": [
+        {
+          "blockId": "assessment-baseline-2-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "plus(a, b) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+          "why": "a와 b 이름으로 호출할 때 받은 값을 사용해요.",
+          "misconception": "plus은 함수 값이고 plus(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "export function plus(a, b) {을 포함한 전체 코드를 실행했을 때, plus의 최종 반환값은 무엇일까요?",
+            "answer": 7,
+            "explanation": "export function plus(a, b) {의 역할: plus(a, b) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+            "observation": {
+              "probe": "observe(submission.plus(2, 5));",
+              "expected": 7
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-baseline-2-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "a + b의 값을 plus를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "이 return은 plus만 끝내요. 이 함수를 감싼 solve의 반환과 구별해요.",
+          "prediction": {
+            "input": null,
+            "question": "return a + b을 포함한 전체 코드를 실행했을 때, plus의 최종 반환값은 무엇일까요?",
+            "answer": 7,
+            "explanation": "return a + b의 역할: a + b의 값을 plus를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.plus(2, 5));",
+              "expected": 7
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-baseline-2-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "plus의 함수 본문을 닫아요.",
+          "why": "뒤에 오는 호출이나 다른 문장이 함수 정의에 포함되지 않도록 경계를 나눠요.",
+          "misconception": "함수 정의를 닫는 것과 그 함수를 호출하는 것은 별개예요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, plus의 최종 반환값은 무엇일까요?",
+            "answer": 7,
+            "explanation": "}의 역할: plus의 함수 본문을 닫아요.",
+            "observation": {
+              "probe": "observe(submission.plus(2, 5));",
+              "expected": 7
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "plus(a, b)의 입력을 계산하고 그 값을 호출한 곳에 돌려줘야 해요.",
+        "export function plus(a, b) { return 계산식; } 모양으로 정의해요.",
+        "export function plus(a, b) {\n  return a + b;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-assessment-baseline-2",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-assessment-baseline-2-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.plus(2, 5));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-assessment-baseline-2",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-assessment-baseline-2-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.plus(2, 5));",
+            "expected": 7
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.plus(0, 3));",
+            "expected": 3
+          }
+        ]
+      },
+      "incorrectSources": [
+        "export function plus() { return null; }"
+      ],
+      "alternativeSources": [],
+      "examples": "입력 [2,5] → 반환 7\n입력 [0,3] → 반환 3",
+      "invocation": {
+        "signature": "plus(a, b)",
+        "inputsDescription": "a: 숫자 · 첫 번째 숫자\nb: 숫자 · 두 번째 숫자",
+        "call": "plus(2, 5);",
+        "expected": 7,
+        "observation": {
+          "probe": "observe(submission.plus(2, 5));",
+          "expected": 7
+        }
+      }
+    },
+    {
+      "id": "assessment-post-2",
+      "kind": "assessment",
+      "prompt": "price에서 amount를 빼는 discount 함수를 export로 작성하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "export function discount(price, amount) {\n  return price - amount;\n}",
+      "blocks": [
+        {
+          "blockId": "assessment-post-2-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "discount(price, amount) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+          "why": "price와 amount 이름으로 호출할 때 받은 값을 사용해요.",
+          "misconception": "discount은 함수 값이고 discount(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "export function discount(price, amount) {을 포함한 전체 코드를 실행했을 때, discount의 최종 반환값은 무엇일까요?",
+            "answer": 9,
+            "explanation": "export function discount(price, amount) {의 역할: discount(price, amount) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+            "observation": {
+              "probe": "observe(submission.discount(12, 3));",
+              "expected": 9
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-post-2-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "price - amount의 값을 discount를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "이 return은 discount만 끝내요. 이 함수를 감싼 solve의 반환과 구별해요.",
+          "prediction": {
+            "input": null,
+            "question": "return price - amount을 포함한 전체 코드를 실행했을 때, discount의 최종 반환값은 무엇일까요?",
+            "answer": 9,
+            "explanation": "return price - amount의 역할: price - amount의 값을 discount를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.discount(12, 3));",
+              "expected": 9
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-post-2-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "discount의 함수 본문을 닫아요.",
+          "why": "뒤에 오는 호출이나 다른 문장이 함수 정의에 포함되지 않도록 경계를 나눠요.",
+          "misconception": "함수 정의를 닫는 것과 그 함수를 호출하는 것은 별개예요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, discount의 최종 반환값은 무엇일까요?",
+            "answer": 9,
+            "explanation": "}의 역할: discount의 함수 본문을 닫아요.",
+            "observation": {
+              "probe": "observe(submission.discount(12, 3));",
+              "expected": 9
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "discount(price, amount)의 입력을 계산하고 그 값을 호출한 곳에 돌려줘야 해요.",
+        "export function discount(price, amount) { return 계산식; } 모양으로 정의해요.",
+        "export function discount(price, amount) {\n  return price - amount;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-assessment-post-2",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-assessment-post-2-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.discount(12, 3));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-assessment-post-2",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-assessment-post-2-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.discount(12, 3));",
+            "expected": 9
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.discount(4, 4));",
+            "expected": 0
+          }
+        ]
+      },
+      "incorrectSources": [
+        "export function discount() { return null; }"
+      ],
+      "alternativeSources": [],
+      "examples": "입력 [12,3] → 반환 9\n입력 [4,4] → 반환 0",
+      "invocation": {
+        "signature": "discount(price, amount)",
+        "inputsDescription": "price: 숫자 · 상품값\namount: 숫자 · 금액",
+        "call": "discount(12, 3);",
+        "expected": 9,
+        "observation": {
+          "probe": "observe(submission.discount(12, 3));",
+          "expected": 9
+        }
+      }
+    },
+    {
+      "id": "assessment-day-2",
+      "kind": "assessment",
+      "prompt": "value의 세 배를 반환하는 triple 함수를 export로 작성하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "export function triple(value) {\n  return value * 3;\n}",
+      "blocks": [
+        {
+          "blockId": "assessment-day-2-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "triple(value) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+          "why": "value 이름으로 호출할 때 받은 값을 사용해요.",
+          "misconception": "triple은 함수 값이고 triple(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "export function triple(value) {을 포함한 전체 코드를 실행했을 때, triple의 최종 반환값은 무엇일까요?",
+            "answer": 12,
+            "explanation": "export function triple(value) {의 역할: triple(value) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+            "observation": {
+              "probe": "observe(submission.triple(4));",
+              "expected": 12
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-day-2-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "value * 3의 값을 triple를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "이 return은 triple만 끝내요. 이 함수를 감싼 solve의 반환과 구별해요.",
+          "prediction": {
+            "input": null,
+            "question": "return value * 3을 포함한 전체 코드를 실행했을 때, triple의 최종 반환값은 무엇일까요?",
+            "answer": 12,
+            "explanation": "return value * 3의 역할: value * 3의 값을 triple를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.triple(4));",
+              "expected": 12
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-day-2-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "triple의 함수 본문을 닫아요.",
+          "why": "뒤에 오는 호출이나 다른 문장이 함수 정의에 포함되지 않도록 경계를 나눠요.",
+          "misconception": "함수 정의를 닫는 것과 그 함수를 호출하는 것은 별개예요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, triple의 최종 반환값은 무엇일까요?",
+            "answer": 12,
+            "explanation": "}의 역할: triple의 함수 본문을 닫아요.",
+            "observation": {
+              "probe": "observe(submission.triple(4));",
+              "expected": 12
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "triple(value)의 입력을 계산하고 그 값을 호출한 곳에 돌려줘야 해요.",
+        "export function triple(value) { return 계산식; } 모양으로 정의해요.",
+        "export function triple(value) {\n  return value * 3;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-assessment-day-2",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-assessment-day-2-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.triple(4));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-assessment-day-2",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-assessment-day-2-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.triple(4));",
+            "expected": 12
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.triple(-2));",
+            "expected": -6
+          }
+        ]
+      },
+      "incorrectSources": [
+        "export function triple() { return null; }"
+      ],
+      "alternativeSources": [],
+      "examples": "입력 [4] → 반환 12\n입력 [-2] → 반환 -6",
+      "invocation": {
+        "signature": "triple(value)",
+        "inputsDescription": "value: 숫자 · 입력값",
+        "call": "triple(4);",
+        "expected": 12,
+        "observation": {
+          "probe": "observe(submission.triple(4));",
+          "expected": 12
+        }
+      }
+    },
+    {
+      "id": "assessment-week-2",
+      "kind": "assessment",
+      "prompt": "paid에서 price를 뺀 값을 반환하는 change 함수를 export로 작성하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "export function change(paid, price) {\n  return paid - price;\n}",
+      "blocks": [
+        {
+          "blockId": "assessment-week-2-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "change(paid, price) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+          "why": "paid와 price 이름으로 호출할 때 받은 값을 사용해요.",
+          "misconception": "change은 함수 값이고 change(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "export function change(paid, price) {을 포함한 전체 코드를 실행했을 때, change의 최종 반환값은 무엇일까요?",
+            "answer": 8,
+            "explanation": "export function change(paid, price) {의 역할: change(paid, price) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+            "observation": {
+              "probe": "observe(submission.change(20, 12));",
+              "expected": 8
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-week-2-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "paid - price의 값을 change를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "이 return은 change만 끝내요. 이 함수를 감싼 solve의 반환과 구별해요.",
+          "prediction": {
+            "input": null,
+            "question": "return paid - price을 포함한 전체 코드를 실행했을 때, change의 최종 반환값은 무엇일까요?",
+            "answer": 8,
+            "explanation": "return paid - price의 역할: paid - price의 값을 change를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.change(20, 12));",
+              "expected": 8
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-week-2-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "change의 함수 본문을 닫아요.",
+          "why": "뒤에 오는 호출이나 다른 문장이 함수 정의에 포함되지 않도록 경계를 나눠요.",
+          "misconception": "함수 정의를 닫는 것과 그 함수를 호출하는 것은 별개예요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, change의 최종 반환값은 무엇일까요?",
+            "answer": 8,
+            "explanation": "}의 역할: change의 함수 본문을 닫아요.",
+            "observation": {
+              "probe": "observe(submission.change(20, 12));",
+              "expected": 8
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "change(paid, price)의 입력을 계산하고 그 값을 호출한 곳에 돌려줘야 해요.",
+        "export function change(paid, price) { return 계산식; } 모양으로 정의해요.",
+        "export function change(paid, price) {\n  return paid - price;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-assessment-week-2",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-assessment-week-2-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.change(20, 12));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-assessment-week-2",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-assessment-week-2-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.change(20, 12));",
+            "expected": 8
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.change(5, 5));",
+            "expected": 0
+          }
+        ]
+      },
+      "incorrectSources": [
+        "export function change() { return null; }"
+      ],
+      "alternativeSources": [],
+      "examples": "입력 [20,12] → 반환 8\n입력 [5,5] → 반환 0",
+      "invocation": {
+        "signature": "change(paid, price)",
+        "inputsDescription": "paid: 숫자 · 지불한 값\nprice: 숫자 · 상품값",
+        "call": "change(20, 12);",
+        "expected": 8,
+        "observation": {
+          "probe": "observe(submission.change(20, 12));",
+          "expected": 8
+        }
+      }
+    },
+    {
+      "id": "review-c",
+      "kind": "review",
+      "prompt": "value의 절반을 반환하는 half 함수를 export로 작성하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "export function half(value) {\n  return value / 2;\n}",
+      "blocks": [
+        {
+          "blockId": "review-c-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "half(value) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+          "why": "value 이름으로 호출할 때 받은 값을 사용해요.",
+          "misconception": "half은 함수 값이고 half(...)는 호출이에요. 선언 줄을 읽는 것만으로 본문이 실행되지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "export function half(value) {을 포함한 전체 코드를 실행했을 때, half의 최종 반환값은 무엇일까요?",
+            "answer": 4,
+            "explanation": "export function half(value) {의 역할: half(value) 함수를 정의해요. export로 다른 파일에서도 호출할 수 있게 해요.",
+            "observation": {
+              "probe": "observe(submission.half(8));",
+              "expected": 4
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-c-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "value / 2의 값을 half를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "이 return은 half만 끝내요. 이 함수를 감싼 solve의 반환과 구별해요.",
+          "prediction": {
+            "input": null,
+            "question": "return value / 2을 포함한 전체 코드를 실행했을 때, half의 최종 반환값은 무엇일까요?",
+            "answer": 4,
+            "explanation": "return value / 2의 역할: value / 2의 값을 half를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.half(8));",
+              "expected": 4
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-c-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.return"
+          ],
+          "meaning": "half의 함수 본문을 닫아요.",
+          "why": "뒤에 오는 호출이나 다른 문장이 함수 정의에 포함되지 않도록 경계를 나눠요.",
+          "misconception": "함수 정의를 닫는 것과 그 함수를 호출하는 것은 별개예요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, half의 최종 반환값은 무엇일까요?",
+            "answer": 4,
+            "explanation": "}의 역할: half의 함수 본문을 닫아요.",
+            "observation": {
+              "probe": "observe(submission.half(8));",
+              "expected": 4
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "half(value)의 입력을 계산하고 그 값을 호출한 곳에 돌려줘야 해요.",
+        "export function half(value) { return 계산식; } 모양으로 정의해요.",
+        "export function half(value) {\n  return value / 2;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-functions-and-return-review-c",
+        "lessonId": "recovery-functions-and-return",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-review-c-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.half(8));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-functions-and-return-review-c",
+        "contentRevision": "1",
+        "graderRevision": "recovery-functions-and-return-review-c-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.half(8));",
+            "expected": 4
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.half(0));",
+            "expected": 0
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.half(5));",
+            "expected": 2.5
+          }
+        ]
+      },
+      "incorrectSources": [
+        "export function half(value) { return value; }"
+      ],
+      "alternativeSources": [],
+      "examples": "입력 [8] → 반환 4\n입력 [0] → 반환 0",
+      "invocation": {
+        "signature": "half(value)",
+        "inputsDescription": "value: 숫자 · 입력값",
+        "call": "half(8);",
+        "expected": 4,
+        "observation": {
+          "probe": "observe(submission.half(8));",
+          "expected": 4
+        }
+      }
+    }
+  ]
+}

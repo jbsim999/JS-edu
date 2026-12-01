@@ -56,19 +56,42 @@ function codeCandidate(value) {
   return true;
 }
 
-function unmarkedText(source) {
+function beginnerText(source, state) {
+  if (!state?.terms?.length || state.used.size >= state.maximum) return escapeCode(source);
+  const choices = state.terms.flatMap(term => term.triggers.map(trigger => ({ term, trigger })))
+    .sort((a, b) => b.trigger.length - a.trigger.length);
+  const byTrigger = new Map(choices.map(choice => [choice.trigger, choice.term]));
+  const escaped = choices.map(choice => choice.trigger.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&'));
+  if (!escaped.length) return escapeCode(source);
+  const matches = new RegExp(`(?:${escaped.join('|')})`, 'gu');
+  let result = '', end = 0;
+  for (const match of source.matchAll(matches)) {
+    const term = byTrigger.get(match[0]);
+    const before = source[match.index - 1] ?? '';
+    const after = source[match.index + match[0].length] ?? '';
+    if (/^[A-Za-z]/u.test(match[0]) && (/[A-Za-z0-9_]/u.test(before) || /[A-Za-z0-9_]/u.test(after))) continue;
+    if (!term || state.used.has(term.id) || state.used.size >= state.maximum) continue;
+    result += escapeCode(source.slice(end, match.index));
+    result += `<button type="button" class="inline-term beginner-term" data-term="${escapeCode(term.id)}" aria-haspopup="dialog" aria-label="${escapeCode(match[0])} 쉬운 뜻 보기" title="${escapeCode(term.summary)}">${escapeCode(match[0])}</button>`;
+    end = match.index + match[0].length;
+    state.used.add(term.id);
+  }
+  return result + escapeCode(source.slice(end));
+}
+
+function unmarkedText(source, termState) {
   const matches = new RegExp(`(?<![A-Za-z0-9_$])(?:${patterns.join('|')})(?![A-Za-z0-9_$])`, 'gu');
   let result = '', end = 0;
   for (const match of source.matchAll(matches)) {
     const technicalName = match.groups?.term || match.groups?.product;
     if (!technicalName && !codeCandidate(match[0])) continue;
-    result += escapeCode(source.slice(end, match.index));
+    result += beginnerText(source.slice(end, match.index), termState);
     result += technicalName
       ? `<span class="technical-term">${escapeCode(match[0])}</span>`
       : `<code class="inline-code">${highlightCode(match[0])}</code>`;
     end = match.index + match[0].length;
   }
-  return result + escapeCode(source.slice(end));
+  return result + beginnerText(source.slice(end), termState);
 }
 
 // Authors mark complete expressions with matching backtick runs. Only these
@@ -103,28 +126,29 @@ function codeSegments(source) {
   return segments;
 }
 
-const renderSegment = segment => segment.code
+const renderSegment = (segment, termState) => segment.code
   ? `<code class="inline-code">${highlightCode(segment.text)}</code>`
-  : unmarkedText(segment.text);
+  : unmarkedText(segment.text, termState);
 
 export function learningText(value) {
   const source = String(value ?? '');
   if (source.length > 200_000) return escapeCode(source);
-  return codeSegments(source).map(renderSegment).join('');
+  return codeSegments(source).map(segment => renderSegment(segment)).join('');
 }
 
-export function learningParagraphs(value) {
+export function learningParagraphs(value, { terms = [], maximum = 5 } = {}) {
   const source = String(value ?? '');
   if (source.length > 200_000) return source.split(/\n\s*\n/u).filter(Boolean).map(part => `<p>${escapeCode(part)}</p>`).join('');
+  const termState = { terms, maximum: Math.max(0, Math.min(8, maximum)), used: new Set() };
   const paragraphs = [];
   let current = '';
   for (const segment of codeSegments(source)) {
-    if (segment.code) { current += renderSegment(segment); continue; }
+    if (segment.code) { current += renderSegment(segment, termState); continue; }
     const parts = segment.text.split(/\n\s*\n/u);
-    current += unmarkedText(parts[0]);
+    current += unmarkedText(parts[0], termState);
     for (const part of parts.slice(1)) {
       if (current) paragraphs.push(`<p>${current}</p>`);
-      current = unmarkedText(part);
+      current = unmarkedText(part, termState);
     }
   }
   if (current) paragraphs.push(`<p>${current}</p>`);

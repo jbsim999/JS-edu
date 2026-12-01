@@ -1,0 +1,12 @@
+{
+  "name": "acorn",
+  "version": "8.15.0",
+  "license": "MIT",
+  "source": "https://registry.npmjs.org/acorn/-/acorn-8.15.0.tgz",
+  "upstream": "https://github.com/acornjs/acorn/tree/8.15.0/acorn",
+  "tarballSha256": "e46eae89bd9761f16d1d25563b837b55b4b78f3ece06ee0b9789cb2644f523b3",
+  "moduleSha256": "b4c8c70200e72bae33cf1085e0ecb1e792c1b6924ed50cab817caf14f51bb249",
+  "mode": "unmodified official browser ES module; strict parse with onToken",
+  "syntax": "Acorn 8.15.0 ecmaVersion latest; finalized syntax supported by this pinned release only. Unsupported target syntax is analysis unavailable, not a learning failure.",
+  "documentation": "https://github.com/acornjs/acorn/blob/8.15.0/acorn/README.md"
+}

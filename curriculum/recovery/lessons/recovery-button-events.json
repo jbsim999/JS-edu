@@ -1,0 +1,2461 @@
+{
+  "id": "recovery-button-events",
+  "revision": "2",
+  "title": "버튼을 눌렀을 때 실행하기",
+  "conceptIds": [
+    "web.button-event"
+  ],
+  "prerequisites": [
+    "recovery-dom-text"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "conceptIds": [
+        "web.button-event"
+      ],
+      "prompt": "클릭 뒤 안내문 바꾸기",
+      "instructions": "클릭 뒤 안내문 바꾸기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "button.addEventListener(\"click\", () => {\n  output.textContent = message;\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "button.addEventListener(\"click\", () => {\n  output.textContent = message;\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(button, output, message)",
+        "inputsDescription": "button: 클릭할 버튼, output: 결과를 표시할 요소, message: 클릭 뒤 보여 줄 문구",
+        "call": "(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "선택 완료",
+            "count": 0
+          }
+        }
+      },
+      "examples": "button.addEventListener(\"click\", () => {\n  output.textContent = message;\n});\nreturn \"등록됨\";\n(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "predict-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 뒤 안내문 바꾸기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 뒤 안내문 바꾸기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 뒤 안내문 바꾸기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 뒤 안내문 바꾸기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "button.addEventListener(\"click\", () => {\n  output.textContent = message;\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-button-events-predict-a",
+        "lessonId": "recovery-button-events",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-predict-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "button",
+            "output",
+            "message"
+          ],
+          "async": false,
+          "runProbe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(button, output, message) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-button-events-predict-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-predict-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "클릭 뒤 안내문 바꾸기",
+            "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "선택 완료",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "button.addEventListener(\"submit\", () => { output.textContent = \"오류\"; });\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "클릭 뒤 안내문 바꾸기",
+        "answer": "\"등록됨\"",
+        "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "선택 완료",
+            "count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "conceptIds": [
+        "web.button-event"
+      ],
+      "prompt": "클릭 횟수 화면에 표시하기",
+      "instructions": "클릭 횟수 화면에 표시하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count = count + 1;\n  output.textContent = String(count);\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count = count + 1;\n  output.textContent = String(count);\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(button, output, message)",
+        "inputsDescription": "button: 클릭할 버튼, output: 결과를 표시할 요소, message: 클릭 뒤 보여 줄 문구",
+        "call": "(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"확인\");})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "1",
+            "count": 0
+          }
+        }
+      },
+      "examples": "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count = count + 1;\n  output.textContent = String(count);\n});\nreturn \"등록됨\";\n(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"확인\");})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "predict-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "뒤에서 쓸 값을 이름에 담아요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 횟수 화면에 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "1",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 횟수 화면에 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "1",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "클릭 이벤트에 필요한 동작을 이어 줘요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 횟수 화면에 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "1",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 횟수 화면에 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "1",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 횟수 화면에 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "1",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 횟수 화면에 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "1",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count = count + 1;\n  output.textContent = String(count);\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-button-events-predict-b",
+        "lessonId": "recovery-button-events",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-predict-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "button",
+            "output",
+            "message"
+          ],
+          "async": false,
+          "runProbe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(button, output, message) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-button-events-predict-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-predict-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "클릭 횟수 화면에 표시하기",
+            "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "1",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "button.addEventListener(\"submit\", () => { output.textContent = \"오류\"; });\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "클릭 횟수 화면에 표시하기",
+        "answer": "\"등록됨\"",
+        "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "1",
+            "count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "conceptIds": [
+        "web.button-event"
+      ],
+      "prompt": "두 번 클릭한 횟수 세기",
+      "instructions": "두 번 클릭한 횟수 세기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count = count + 1;\n  output.textContent = String(count);\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count = count + 1;\n  output.textContent = String(count);\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(button, output, message)",
+        "inputsDescription": "button: 클릭할 버튼, output: 결과를 표시할 요소, message: 클릭 뒤 보여 줄 문구",
+        "call": "(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "2",
+            "count": 0
+          }
+        }
+      },
+      "examples": "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count = count + 1;\n  output.textContent = String(count);\n});\nreturn \"등록됨\";\n(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "guided-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "뒤에서 쓸 값을 이름에 담아요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "두 번 클릭한 횟수 세기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "2",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "두 번 클릭한 횟수 세기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "2",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "클릭 이벤트에 필요한 동작을 이어 줘요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "두 번 클릭한 횟수 세기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "2",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "두 번 클릭한 횟수 세기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "2",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "두 번 클릭한 횟수 세기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "2",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "두 번 클릭한 횟수 세기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "2",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count = count + 1;\n  output.textContent = String(count);\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-button-events-guided-a",
+        "lessonId": "recovery-button-events",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-guided-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "button",
+            "output",
+            "message"
+          ],
+          "async": false,
+          "runProbe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(button, output, message) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-button-events-guided-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-guided-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "두 번 클릭한 횟수 세기",
+            "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "2",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "button.addEventListener(\"submit\", () => { output.textContent = \"오류\"; });\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "두 번 클릭한 횟수 세기",
+        "answer": "\"등록됨\"",
+        "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "2",
+            "count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "conceptIds": [
+        "web.button-event"
+      ],
+      "prompt": "클릭한 버튼의 글 표시하기",
+      "instructions": "클릭한 버튼의 글 표시하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "button.addEventListener(\"click\", (event) => {\n  output.textContent = event.currentTarget.textContent;\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "button.addEventListener(\"click\", (event) => {\n  output.textContent = event.currentTarget.textContent;\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(button, output, message)",
+        "inputsDescription": "button: 클릭할 버튼, output: 결과를 표시할 요소, message: 클릭 뒤 보여 줄 문구",
+        "call": "(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "고르기",
+            "count": 0
+          }
+        }
+      },
+      "examples": "button.addEventListener(\"click\", (event) => {\n  output.textContent = event.currentTarget.textContent;\n});\nreturn \"등록됨\";\n(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "guided-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭한 버튼의 글 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "고르기",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭한 버튼의 글 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "고르기",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭한 버튼의 글 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "고르기",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "클릭한 버튼의 글 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "고르기",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "button.addEventListener(\"click\", (event) => {\n  output.textContent = event.currentTarget.textContent;\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-button-events-guided-b",
+        "lessonId": "recovery-button-events",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-guided-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "button",
+            "output",
+            "message"
+          ],
+          "async": false,
+          "runProbe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(button, output, message) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-button-events-guided-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-guided-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "클릭한 버튼의 글 표시하기",
+            "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "고르기",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "button.addEventListener(\"submit\", () => { output.textContent = \"오류\"; });\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "클릭한 버튼의 글 표시하기",
+        "answer": "\"등록됨\"",
+        "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "고르기",
+            "count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "conceptIds": [
+        "web.button-event"
+      ],
+      "prompt": "submit 대신 click 이벤트에 등록하기",
+      "instructions": "클릭 이벤트 이름 바로잡기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "button.addEventListener(\"click\", () => {\n  output.textContent = message;\n});\nreturn \"등록됨\";",
+      "initialSource": "button.addEventListener(\"submit\", () => {\n  output.textContent = message;\n});\nreturn \"등록됨\";",
+      "referenceSource": "button.addEventListener(\"click\", () => {\n  output.textContent = message;\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(button, output, message)",
+        "inputsDescription": "button: 클릭할 버튼, output: 결과를 표시할 요소, message: 클릭 뒤 보여 줄 문구",
+        "call": "(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "선택 완료",
+            "count": 0
+          }
+        }
+      },
+      "examples": "button.addEventListener(\"click\", () => {\n  output.textContent = message;\n});\nreturn \"등록됨\";\n(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "repair-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이벤트 뒤에 실행할 함수를 등록합니다.",
+          "why": "submit 대신 click 이벤트에 등록하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "submit 대신 click 이벤트에 등록하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 대신 click 이벤트에 등록하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "submit 대신 click 이벤트에 등록하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "submit 대신 click 이벤트에 등록하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 대신 click 이벤트에 등록하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "앞에서 받은 값을 다음 동작에 사용합니다.",
+          "why": "submit 대신 click 이벤트에 등록하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "submit 대신 click 이벤트에 등록하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 대신 click 이벤트에 등록하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "submit 대신 click 이벤트에 등록하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "submit 대신 click 이벤트에 등록하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 대신 click 이벤트에 등록하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "button.addEventListener(\"submit\", () => {\n  output.textContent = message;\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-button-events-repair-a",
+        "lessonId": "recovery-button-events",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-repair-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "button",
+            "output",
+            "message"
+          ],
+          "async": false,
+          "runProbe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(button, output, message) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-button-events-repair-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-repair-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "클릭 이벤트 이름 바로잡기",
+            "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "선택 완료",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "button.addEventListener(\"submit\", () => {\n  output.textContent = message;\n});\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "submit 대신 click 이벤트에 등록하기",
+        "answer": "\"등록됨\"",
+        "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "선택 완료",
+            "count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "conceptIds": [
+        "web.button-event"
+      ],
+      "prompt": "클릭 동작을 이벤트 안에서 실행하기",
+      "instructions": "등록할 때 바로 실행되지 않게 하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "button.addEventListener(\"click\", () => {\n  output.textContent = message;\n});\nreturn \"등록됨\";",
+      "initialSource": "output.textContent = \"너무 일찍 실행\";\nreturn \"등록됨\";",
+      "referenceSource": "button.addEventListener(\"click\", () => {\n  output.textContent = message;\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(button, output, message)",
+        "inputsDescription": "button: 클릭할 버튼, output: 결과를 표시할 요소, message: 클릭 뒤 보여 줄 문구",
+        "call": "(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "선택 완료",
+            "count": 0
+          }
+        }
+      },
+      "examples": "button.addEventListener(\"click\", () => {\n  output.textContent = message;\n});\nreturn \"등록됨\";\n(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "repair-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이벤트 뒤에 실행할 함수를 등록합니다.",
+          "why": "클릭 동작을 이벤트 안에서 실행하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 동작을 이벤트 안에서 실행하기",
+            "answer": "\"등록됨\"",
+            "explanation": "클릭 동작을 이벤트 안에서 실행하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "클릭 동작을 이벤트 안에서 실행하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 동작을 이벤트 안에서 실행하기",
+            "answer": "\"등록됨\"",
+            "explanation": "클릭 동작을 이벤트 안에서 실행하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "앞에서 받은 값을 다음 동작에 사용합니다.",
+          "why": "클릭 동작을 이벤트 안에서 실행하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 동작을 이벤트 안에서 실행하기",
+            "answer": "\"등록됨\"",
+            "explanation": "클릭 동작을 이벤트 안에서 실행하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "클릭 동작을 이벤트 안에서 실행하기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "클릭 동작을 이벤트 안에서 실행하기",
+            "answer": "\"등록됨\"",
+            "explanation": "클릭 동작을 이벤트 안에서 실행하기",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "output.textContent = message;\nbutton.addEventListener(\"click\", () => {\n  output.textContent = \"실행\";\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-button-events-repair-b",
+        "lessonId": "recovery-button-events",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-repair-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "button",
+            "output",
+            "message"
+          ],
+          "async": false,
+          "runProbe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(button, output, message) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-button-events-repair-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-repair-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "등록할 때 바로 실행되지 않게 하기",
+            "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "선택 완료",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "output.textContent = \"너무 일찍 실행\";\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "클릭 동작을 이벤트 안에서 실행하기",
+        "answer": "\"등록됨\"",
+        "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "선택 완료",
+            "count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "conceptIds": [
+        "web.button-event"
+      ],
+      "prompt": "한 번만 실행되는 클릭 등록하기",
+      "instructions": "한 번만 실행되는 클릭 등록하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count = count + 1;\n  output.textContent = String(count);\n}, { once: true });\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count = count + 1;\n  output.textContent = String(count);\n}, { once: true });\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(button, output, message)",
+        "inputsDescription": "button: 클릭할 버튼, output: 결과를 표시할 요소, message: 클릭 뒤 보여 줄 문구",
+        "call": "(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"확인\");})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "1",
+            "count": 0
+          }
+        }
+      },
+      "examples": "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count = count + 1;\n  output.textContent = String(count);\n}, { once: true });\nreturn \"등록됨\";\n(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"확인\");})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "transfer-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "뒤에서 쓸 값을 이름에 담아요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "한 번만 실행되는 클릭 등록하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "1",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "한 번만 실행되는 클릭 등록하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "1",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "클릭 이벤트에 필요한 동작을 이어 줘요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "한 번만 실행되는 클릭 등록하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "1",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "한 번만 실행되는 클릭 등록하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "1",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "한 번만 실행되는 클릭 등록하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "1",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "한 번만 실행되는 클릭 등록하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "1",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count = count + 1;\n  output.textContent = String(count);\n}, { once: true });\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-button-events-transfer-a",
+        "lessonId": "recovery-button-events",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-transfer-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "button",
+            "output",
+            "message"
+          ],
+          "async": false,
+          "runProbe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(button, output, message) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-button-events-transfer-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-transfer-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "한 번만 실행되는 클릭 등록하기",
+            "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "1",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "button.addEventListener(\"submit\", () => { output.textContent = \"오류\"; });\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "한 번만 실행되는 클릭 등록하기",
+        "answer": "\"등록됨\"",
+        "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"확인\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "1",
+            "count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "conceptIds": [
+        "web.button-event"
+      ],
+      "prompt": "이벤트 종류를 화면에 표시하기",
+      "instructions": "이벤트 종류를 화면에 표시하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "button.addEventListener(\"click\", (event) => {\n  output.textContent = event.type;\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "button.addEventListener(\"click\", (event) => {\n  output.textContent = event.type;\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(button, output, message)",
+        "inputsDescription": "button: 클릭할 버튼, output: 결과를 표시할 요소, message: 클릭 뒤 보여 줄 문구",
+        "call": "(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"사용 안 함\");})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"사용 안 함\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "click",
+            "count": 0
+          }
+        }
+      },
+      "examples": "button.addEventListener(\"click\", (event) => {\n  output.textContent = event.type;\n});\nreturn \"등록됨\";\n(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"사용 안 함\");})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "transfer-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "이벤트 종류를 화면에 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"사용 안 함\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "click",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "이벤트 종류를 화면에 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"사용 안 함\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "click",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "이벤트 종류를 화면에 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"사용 안 함\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "click",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "이벤트 종류를 화면에 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"사용 안 함\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "click",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "button.addEventListener(\"click\", (event) => {\n  output.textContent = event.type;\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-button-events-transfer-b",
+        "lessonId": "recovery-button-events",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-transfer-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "button",
+            "output",
+            "message"
+          ],
+          "async": false,
+          "runProbe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"사용 안 함\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(button, output, message) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-button-events-transfer-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-transfer-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "이벤트 종류를 화면에 표시하기",
+            "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"사용 안 함\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "click",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "button.addEventListener(\"submit\", () => { output.textContent = \"오류\"; });\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "이벤트 종류를 화면에 표시하기",
+        "answer": "\"등록됨\"",
+        "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"사용 안 함\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "click",
+            "count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "conceptIds": [
+        "web.button-event"
+      ],
+      "prompt": "버튼 글과 안내문을 연결하기",
+      "instructions": "버튼 글과 안내문을 연결하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "button.addEventListener(\"click\", (event) => {\n  output.textContent = message + \": \" + event.currentTarget.textContent;\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "button.addEventListener(\"click\", (event) => {\n  output.textContent = message + \": \" + event.currentTarget.textContent;\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(button, output, message)",
+        "inputsDescription": "button: 클릭할 버튼, output: 결과를 표시할 요소, message: 클릭 뒤 보여 줄 문구",
+        "call": "(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "선택 완료: 고르기",
+            "count": 0
+          }
+        }
+      },
+      "examples": "button.addEventListener(\"click\", (event) => {\n  output.textContent = message + \": \" + event.currentTarget.textContent;\n});\nreturn \"등록됨\";\n(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "review-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "버튼 글과 안내문을 연결하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료: 고르기",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "버튼 글과 안내문을 연결하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료: 고르기",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "버튼 글과 안내문을 연결하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료: 고르기",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "버튼 글과 안내문을 연결하기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료: 고르기",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "button.addEventListener(\"click\", (event) => {\n  output.textContent = message + \": \" + event.currentTarget.textContent;\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-button-events-review-a",
+        "lessonId": "recovery-button-events",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-review-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "button",
+            "output",
+            "message"
+          ],
+          "async": false,
+          "runProbe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(button, output, message) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-button-events-review-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-review-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "버튼 글과 안내문을 연결하기",
+            "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "선택 완료: 고르기",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "button.addEventListener(\"submit\", () => { output.textContent = \"오류\"; });\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "버튼 글과 안내문을 연결하기",
+        "answer": "\"등록됨\"",
+        "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<1;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "선택 완료: 고르기",
+            "count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "conceptIds": [
+        "web.button-event"
+      ],
+      "prompt": "다시 클릭할수록 숫자 올리기",
+      "instructions": "다시 클릭할수록 숫자 올리기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count += 1;\n  output.textContent = message + \" \" + count;\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count += 1;\n  output.textContent = message + \" \" + count;\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(button, output, message)",
+        "inputsDescription": "button: 클릭할 버튼, output: 결과를 표시할 요소, message: 클릭 뒤 보여 줄 문구",
+        "call": "(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "선택 완료 2",
+            "count": 0
+          }
+        }
+      },
+      "examples": "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count += 1;\n  output.textContent = message + \" \" + count;\n});\nreturn \"등록됨\";\n(()=>{const button=document.createElement(\"button\");const output=document.createElement(\"p\");return solve(button,output,\"선택 완료\");})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "review-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "뒤에서 쓸 값을 이름에 담아요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "다시 클릭할수록 숫자 올리기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료 2",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "다시 클릭할수록 숫자 올리기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료 2",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "클릭 이벤트에 필요한 동작을 이어 줘요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "다시 클릭할수록 숫자 올리기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료 2",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "다시 클릭할수록 숫자 올리기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료 2",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "다시 클릭할수록 숫자 올리기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료 2",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "web.button-event"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+          "misconception": "addEventListener 줄에 도착해도 등록한 함수는 클릭 전까지 실행되지 않.",
+          "prediction": {
+            "input": [],
+            "question": "다시 클릭할수록 숫자 올리기",
+            "answer": "\"등록됨\"",
+            "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+            "observation": {
+              "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "선택 완료 2",
+                "count": 0
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "let count = 0;\nbutton.addEventListener(\"click\", () => {\n  count += 1;\n  output.textContent = message + \" \" + count;\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-button-events-review-b",
+        "lessonId": "recovery-button-events",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-review-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "button",
+            "output",
+            "message"
+          ],
+          "async": false,
+          "runProbe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(button, output, message) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-button-events-review-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-button-events-review-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "다시 클릭할수록 숫자 올리기",
+            "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "선택 완료 2",
+              "count": 0
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "button.addEventListener(\"submit\", () => { output.textContent = \"오류\"; });\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "다시 클릭할수록 숫자 올리기",
+        "answer": "\"등록됨\"",
+        "explanation": "이벤트 등록과 실제 클릭은 서로 다른 시점에 일어나요.",
+        "observation": {
+          "probe": "const button=document.createElement(\"button\");button.textContent=\"고르기\";const output=document.createElement(\"p\");output.textContent=\"대기\";const registered=submission.solve(button,output,\"선택 완료\");for(let i=0;i<2;i++)button.click();observe({registered,text:output.textContent,count:button.childElementCount});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "선택 완료 2",
+            "count": 0
+          }
+        }
+      }
+    }
+  ]
+}

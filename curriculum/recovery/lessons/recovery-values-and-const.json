@@ -1,0 +1,1610 @@
+{
+  "id": "recovery-values-and-const",
+  "revision": "1",
+  "title": "값과 const 읽기",
+  "conceptIds": [
+    "binding.const"
+  ],
+  "prerequisites": [],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b",
+    "review-c"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "prompt": "이름으로 값 읽기",
+      "source": "const price = 1200;\nreturn price;",
+      "initialSource": "",
+      "referenceSource": "const price = 1200;\nreturn price;",
+      "blocks": [
+        {
+          "blockId": "predict-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "price을 선언하고 1200로 초기화해요.",
+          "why": "price이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const와 price은 서로 다른 토큰이에요. 이름을 읽을 때는 따옴표를 붙이지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const price = 1200을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 1200,
+            "explanation": "const price = 1200의 역할: price을 선언하고 1200로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 1200
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "price의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return price을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 1200,
+            "explanation": "return price의 역할: price의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 1200
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "새 이름에 값을 넣는 선언과 그 이름의 값을 읽는 반환을 구별해요.",
+        "const 이름 = 값; 다음에 return 이름; 형태로 연결해요.",
+        "const price = 1200;\nreturn price;"
+      ],
+      "exercise": {
+        "id": "recovery-values-and-const-predict-a",
+        "lessonId": "recovery-values-and-const",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-predict-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-values-and-const-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-predict-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 1200
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "solve()가 반환하는 숫자를 적어 보세요.",
+        "answer": "1200",
+        "explanation": "price는 문자열이 아니라 1200을 가리키는 이름이에요.",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 1200
+        }
+      },
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 1200,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 1200
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "prompt": "따옴표와 이름 구별",
+      "source": "const name = 'Mina';\nreturn 'name';",
+      "initialSource": "",
+      "referenceSource": "const name = 'Mina';\nreturn 'name';",
+      "blocks": [
+        {
+          "blockId": "predict-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "name을 선언하고 'Mina'로 초기화해요.",
+          "why": "name이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const와 name은 서로 다른 토큰이에요. 이름을 읽을 때는 따옴표를 붙이지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const name = 'Mina'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "name",
+            "explanation": "const name = 'Mina'의 역할: name을 선언하고 'Mina'로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": "name"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "'name'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "따옴표 안의 name는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'name'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "name",
+            "explanation": "return 'name'의 역할: 'name'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": "name"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "새 이름에 값을 넣는 선언과 그 이름의 값을 읽는 반환을 구별해요.",
+        "const 이름 = 값; 다음에 return 이름; 형태로 연결해요.",
+        "const name = 'Mina';\nreturn 'name';"
+      ],
+      "exercise": {
+        "id": "recovery-values-and-const-predict-b",
+        "lessonId": "recovery-values-and-const",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-predict-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-values-and-const-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-predict-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": "name"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "마지막 return이 돌려줄 문자열은 무엇일까요?",
+        "answer": "name",
+        "explanation": "따옴표 안의 name은 이름을 읽는 코드가 아니라 문자열이에요.",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": "name"
+        }
+      },
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": "name",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": "name"
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "prompt": "price에 1200을 넣고 그 값을 반환해 보세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "const price = 1200;\nreturn price;",
+      "blocks": [
+        {
+          "blockId": "guided-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "price을 선언하고 1200로 초기화해요.",
+          "why": "price이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const와 price은 서로 다른 토큰이에요. 이름을 읽을 때는 따옴표를 붙이지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const price = 1200을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 1200,
+            "explanation": "const price = 1200의 역할: price을 선언하고 1200로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 1200
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "price의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return price을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 1200,
+            "explanation": "return price의 역할: price의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 1200
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "새 이름에 값을 넣는 선언과 그 이름의 값을 읽는 반환을 구별해요.",
+        "const 이름 = 값; 다음에 return 이름; 형태로 연결해요.",
+        "const price = 1200;\nreturn price;"
+      ],
+      "exercise": {
+        "id": "recovery-values-and-const-guided-a",
+        "lessonId": "recovery-values-and-const",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-guided-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-values-and-const-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-guided-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 1200
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 1200,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 1200
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "prompt": "빠진 공백을 고쳐 price라는 이름을 선언하세요.",
+      "source": "constprice = 1200;\nreturn price;",
+      "initialSource": "constprice = 1200;\nreturn price;",
+      "referenceSource": "const price = 1200;\nreturn price;",
+      "blocks": [
+        {
+          "blockId": "repair-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "price을 선언하고 1200로 초기화해요.",
+          "why": "price이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const와 price은 서로 다른 토큰이에요. 이름을 읽을 때는 따옴표를 붙이지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const price = 1200을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 1200,
+            "explanation": "const price = 1200의 역할: price을 선언하고 1200로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 1200
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "price의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return price을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 1200,
+            "explanation": "return price의 역할: price의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 1200
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "const는 선언 키워드이고 price는 새 이름이에요.",
+        "두 토큰 사이를 공백으로 나누세요.",
+        "const price = 1200;"
+      ],
+      "exercise": {
+        "id": "recovery-values-and-const-repair-a",
+        "lessonId": "recovery-values-and-const",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-repair-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": "constprice = 1200;\nreturn price;"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-values-and-const-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-repair-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 1200
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 1200,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 1200
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "prompt": "문자열이 아니라 delivery의 숫자 값을 반환하세요.",
+      "source": "const delivery = 300;\nreturn 'delivery';",
+      "initialSource": "const delivery = 300;\nreturn 'delivery';",
+      "referenceSource": "const delivery = 300;\nreturn delivery;",
+      "blocks": [
+        {
+          "blockId": "repair-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "delivery을 선언하고 300로 초기화해요.",
+          "why": "delivery이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const와 delivery은 서로 다른 토큰이에요. 이름을 읽을 때는 따옴표를 붙이지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const delivery = 300을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 300,
+            "explanation": "const delivery = 300의 역할: delivery을 선언하고 300로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 300
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "delivery의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return delivery을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 300,
+            "explanation": "return delivery의 역할: delivery의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 300
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "delivery의 값을 읽는 것과 글자 delivery를 만드는 것은 달라요.",
+        "return 뒤에서 따옴표를 빼고 이름을 읽어 보세요.",
+        "return delivery;"
+      ],
+      "exercise": {
+        "id": "recovery-values-and-const-repair-b",
+        "lessonId": "recovery-values-and-const",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-repair-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": "const delivery = 300;\nreturn 'delivery';"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-values-and-const-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-repair-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 300
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 300,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 300
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "prompt": "ticket이라는 const 이름에 2500을 선언하고 ticket의 값을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "const ticket = 2500;\nreturn ticket;",
+      "blocks": [
+        {
+          "blockId": "transfer-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "ticket을 선언하고 2500로 초기화해요.",
+          "why": "ticket이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const와 ticket은 서로 다른 토큰이에요. 이름을 읽을 때는 따옴표를 붙이지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const ticket = 2500을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 2500,
+            "explanation": "const ticket = 2500의 역할: ticket을 선언하고 2500로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 2500
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "ticket의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return ticket을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 2500,
+            "explanation": "return ticket의 역할: ticket의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 2500
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "새 이름에 값을 넣는 선언과 그 이름의 값을 읽는 반환을 구별해요.",
+        "const 이름 = 값; 다음에 return 이름; 형태로 연결해요.",
+        "const ticket = 2500;\nreturn ticket;"
+      ],
+      "exercise": {
+        "id": "recovery-values-and-const-transfer-a",
+        "lessonId": "recovery-values-and-const",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-transfer-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-values-and-const-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-transfer-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 2500
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [
+        "const ticket=2500\nreturn (ticket)"
+      ],
+      "structure": {
+        "declarationKind": "const",
+        "bindingName": "ticket"
+      },
+      "examples": "입력 없음 → 반환 2500",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 2500,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 2500
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "prompt": "message라는 const 이름에 문자열 ready를 선언하세요. 따옴표 없는 message를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "const message = 'ready';\nreturn message;",
+      "blocks": [
+        {
+          "blockId": "transfer-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "message을 선언하고 'ready'로 초기화해요.",
+          "why": "message이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const와 message은 서로 다른 토큰이에요. 이름을 읽을 때는 따옴표를 붙이지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const message = 'ready'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "ready",
+            "explanation": "const message = 'ready'의 역할: message을 선언하고 'ready'로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": "ready"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "message의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return message을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "ready",
+            "explanation": "return message의 역할: message의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": "ready"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "새 이름에 값을 넣는 선언과 그 이름의 값을 읽는 반환을 구별해요.",
+        "const 이름 = 값; 다음에 return 이름; 형태로 연결해요.",
+        "const message = 'ready';\nreturn message;"
+      ],
+      "exercise": {
+        "id": "recovery-values-and-const-transfer-b",
+        "lessonId": "recovery-values-and-const",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-transfer-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-values-and-const-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-transfer-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": "ready"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [
+        "const message = \"ready\"; return message;"
+      ],
+      "structure": {
+        "declarationKind": "const",
+        "bindingName": "message"
+      },
+      "examples": "입력 없음 → 반환 \"ready\"",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": "ready",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": "ready"
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "prompt": "새 const 이름 limit에 8을 선언하고 limit를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "const limit = 8;\nreturn limit;",
+      "blocks": [
+        {
+          "blockId": "review-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "limit을 선언하고 8로 초기화해요.",
+          "why": "limit이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const와 limit은 서로 다른 토큰이에요. 이름을 읽을 때는 따옴표를 붙이지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const limit = 8을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 8,
+            "explanation": "const limit = 8의 역할: limit을 선언하고 8로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 8
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "limit의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return limit을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 8,
+            "explanation": "return limit의 역할: limit의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 8
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "새 이름에 값을 넣는 선언과 그 이름의 값을 읽는 반환을 구별해요.",
+        "const 이름 = 값; 다음에 return 이름; 형태로 연결해요.",
+        "const limit = 8;\nreturn limit;"
+      ],
+      "exercise": {
+        "id": "recovery-values-and-const-review-a",
+        "lessonId": "recovery-values-and-const",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-review-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-values-and-const-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-review-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 8
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "structure": {
+        "declarationKind": "const",
+        "bindingName": "limit"
+      },
+      "examples": "입력 없음 → 반환 8",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 8,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 8
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "prompt": "const 이름 status에 문자열 open을 넣고 그 이름의 값을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "const status = 'open';\nreturn status;",
+      "blocks": [
+        {
+          "blockId": "review-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "status을 선언하고 'open'로 초기화해요.",
+          "why": "status이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const와 status은 서로 다른 토큰이에요. 이름을 읽을 때는 따옴표를 붙이지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const status = 'open'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "open",
+            "explanation": "const status = 'open'의 역할: status을 선언하고 'open'로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": "open"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "status의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return status을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "open",
+            "explanation": "return status의 역할: status의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": "open"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "새 이름에 값을 넣는 선언과 그 이름의 값을 읽는 반환을 구별해요.",
+        "const 이름 = 값; 다음에 return 이름; 형태로 연결해요.",
+        "const status = 'open';\nreturn status;"
+      ],
+      "exercise": {
+        "id": "recovery-values-and-const-review-b",
+        "lessonId": "recovery-values-and-const",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-review-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-values-and-const-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-review-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": "open"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "structure": {
+        "declarationKind": "const",
+        "bindingName": "status"
+      },
+      "examples": "입력 없음 → 반환 \"open\"",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": "open",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": "open"
+        }
+      }
+    },
+    {
+      "id": "assessment-baseline-1",
+      "kind": "assessment",
+      "prompt": "const level에 6을 선언하고 그 값을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "const level = 6;\nreturn level;",
+      "blocks": [
+        {
+          "blockId": "assessment-baseline-1-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "level을 선언하고 6로 초기화해요.",
+          "why": "level이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const와 level은 서로 다른 토큰이에요. 이름을 읽을 때는 따옴표를 붙이지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const level = 6을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "const level = 6의 역할: level을 선언하고 6로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-baseline-1-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "level의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return level을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "return level의 역할: level의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "새 이름에 값을 넣는 선언과 그 이름의 값을 읽는 반환을 구별해요.",
+        "const 이름 = 값; 다음에 return 이름; 형태로 연결해요.",
+        "const level = 6;\nreturn level;"
+      ],
+      "exercise": {
+        "id": "recovery-values-and-const-assessment-baseline-1",
+        "lessonId": "recovery-values-and-const",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-assessment-baseline-1-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-values-and-const-assessment-baseline-1",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-assessment-baseline-1-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 6
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "structure": {
+        "declarationKind": "const",
+        "bindingName": "level"
+      },
+      "examples": "입력 없음 → 반환 6",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 6,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 6
+        }
+      }
+    },
+    {
+      "id": "assessment-post-1",
+      "kind": "assessment",
+      "prompt": "const label에 문자열 done을 선언하고 label을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "const label = 'done';\nreturn label;",
+      "blocks": [
+        {
+          "blockId": "assessment-post-1-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "label을 선언하고 'done'로 초기화해요.",
+          "why": "label이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const와 label은 서로 다른 토큰이에요. 이름을 읽을 때는 따옴표를 붙이지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const label = 'done'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "done",
+            "explanation": "const label = 'done'의 역할: label을 선언하고 'done'로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": "done"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-post-1-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "label의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return label을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "done",
+            "explanation": "return label의 역할: label의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": "done"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "새 이름에 값을 넣는 선언과 그 이름의 값을 읽는 반환을 구별해요.",
+        "const 이름 = 값; 다음에 return 이름; 형태로 연결해요.",
+        "const label = 'done';\nreturn label;"
+      ],
+      "exercise": {
+        "id": "recovery-values-and-const-assessment-post-1",
+        "lessonId": "recovery-values-and-const",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-assessment-post-1-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-values-and-const-assessment-post-1",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-assessment-post-1-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": "done"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "structure": {
+        "declarationKind": "const",
+        "bindingName": "label"
+      },
+      "examples": "입력 없음 → 반환 \"done\"",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": "done",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": "done"
+        }
+      }
+    },
+    {
+      "id": "assessment-week-1",
+      "kind": "assessment",
+      "prompt": "const seats에 14를 선언하고 seats의 값을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "const seats = 14;\nreturn seats;",
+      "blocks": [
+        {
+          "blockId": "assessment-week-1-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "seats을 선언하고 14로 초기화해요.",
+          "why": "seats이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const와 seats은 서로 다른 토큰이에요. 이름을 읽을 때는 따옴표를 붙이지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const seats = 14을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 14,
+            "explanation": "const seats = 14의 역할: seats을 선언하고 14로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 14
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-week-1-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "seats의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return seats을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 14,
+            "explanation": "return seats의 역할: seats의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 14
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "새 이름에 값을 넣는 선언과 그 이름의 값을 읽는 반환을 구별해요.",
+        "const 이름 = 값; 다음에 return 이름; 형태로 연결해요.",
+        "const seats = 14;\nreturn seats;"
+      ],
+      "exercise": {
+        "id": "recovery-values-and-const-assessment-week-1",
+        "lessonId": "recovery-values-and-const",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-assessment-week-1-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-values-and-const-assessment-week-1",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-assessment-week-1-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": 14
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "structure": {
+        "declarationKind": "const",
+        "bindingName": "seats"
+      },
+      "examples": "입력 없음 → 반환 14",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": 14,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 14
+        }
+      }
+    },
+    {
+      "id": "review-c",
+      "kind": "review",
+      "prompt": "const color에 문자열 blue를 선언하고 color의 값을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "const color = \"blue\";\nreturn color;",
+      "blocks": [
+        {
+          "blockId": "review-c-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "color을 선언하고 \"blue\"로 초기화해요.",
+          "why": "color이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const와 color은 서로 다른 토큰이에요. 이름을 읽을 때는 따옴표를 붙이지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const color = \"blue\"을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "blue",
+            "explanation": "const color = \"blue\"의 역할: color을 선언하고 \"blue\"로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": "blue"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-c-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "binding.const"
+          ],
+          "meaning": "color의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return color을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "blue",
+            "explanation": "return color의 역할: color의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": "blue"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "새 이름에 값을 넣는 선언과 그 이름의 값을 읽는 반환을 구별해요.",
+        "const 이름 = 값; 다음에 return 이름; 형태로 연결해요.",
+        "const color = \"blue\";\nreturn color;"
+      ],
+      "exercise": {
+        "id": "recovery-values-and-const-review-c",
+        "lessonId": "recovery-values-and-const",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-review-c-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-values-and-const-review-c",
+        "contentRevision": "1",
+        "graderRevision": "recovery-values-and-const-review-c-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": "blue"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "structure": {
+        "declarationKind": "const",
+        "bindingName": "color"
+      },
+      "examples": "입력 없음 → 반환 \"blue\"",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": "blue",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": "blue"
+        }
+      }
+    }
+  ]
+}

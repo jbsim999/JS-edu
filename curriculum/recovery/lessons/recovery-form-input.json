@@ -1,0 +1,2749 @@
+{
+  "id": "recovery-form-input",
+  "revision": "2",
+  "title": "입력값을 받아 화면에 보여 주기",
+  "conceptIds": [
+    "web.form-value"
+  ],
+  "prerequisites": [
+    "recovery-button-events"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "conceptIds": [
+        "web.form-value"
+      ],
+      "prompt": "제출 뒤 입력 글 표시하기",
+      "instructions": "제출 뒤 입력 글 표시하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(form, input, output)",
+        "inputsDescription": "form: 제출 이벤트를 받을 폼, input: 사용자가 입력한 글, output: 결과 표시 요소",
+        "call": "(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"라면\";return solve(form,input,output);})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"라면\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "라면",
+            "prevented": true,
+            "value": "라면"
+          }
+        }
+      },
+      "examples": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";\n(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"라면\";return solve(form,input,output);})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "predict-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "제출 뒤 입력 글 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"라면\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "라면",
+                "prevented": true,
+                "value": "라면"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "브라우저의 기본 이벤트 동작을 막아요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "제출 뒤 입력 글 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"라면\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "라면",
+                "prevented": true,
+                "value": "라면"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "제출 뒤 입력 글 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"라면\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "라면",
+                "prevented": true,
+                "value": "라면"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "제출 뒤 입력 글 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"라면\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "라면",
+                "prevented": true,
+                "value": "라면"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "제출 뒤 입력 글 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"라면\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "라면",
+                "prevented": true,
+                "value": "라면"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-form-input-predict-a",
+        "lessonId": "recovery-form-input",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-predict-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "form",
+            "input",
+            "output"
+          ],
+          "async": false,
+          "runProbe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"라면\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(form, input, output) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-form-input-predict-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-predict-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "제출 뒤 입력 글 표시하기",
+            "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"라면\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "라면",
+              "prevented": true,
+              "value": "라면"
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "form.addEventListener(\"submit\", (event) => {\n  output.textContent = \"고정 문구\";\n});\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "제출 뒤 입력 글 표시하기",
+        "answer": "\"등록됨\"",
+        "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"라면\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "라면",
+            "prevented": true,
+            "value": "라면"
+          }
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "conceptIds": [
+        "web.form-value"
+      ],
+      "prompt": "앞뒤 공백 없애고 표시하기",
+      "instructions": "앞뒤 공백 없애고 표시하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value.trim();\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value.trim();\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(form, input, output)",
+        "inputsDescription": "form: 제출 이벤트를 받을 폼, input: 사용자가 입력한 글, output: 결과 표시 요소",
+        "call": "(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  카페  \";return solve(form,input,output);})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  카페  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "카페",
+            "prevented": true,
+            "value": "  카페  "
+          }
+        }
+      },
+      "examples": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value.trim();\n});\nreturn \"등록됨\";\n(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  카페  \";return solve(form,input,output);})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "predict-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "앞뒤 공백 없애고 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  카페  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "카페",
+                "prevented": true,
+                "value": "  카페  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "브라우저의 기본 이벤트 동작을 막아요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "앞뒤 공백 없애고 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  카페  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "카페",
+                "prevented": true,
+                "value": "  카페  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "앞뒤 공백 없애고 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  카페  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "카페",
+                "prevented": true,
+                "value": "  카페  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "앞뒤 공백 없애고 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  카페  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "카페",
+                "prevented": true,
+                "value": "  카페  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "앞뒤 공백 없애고 표시하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  카페  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "카페",
+                "prevented": true,
+                "value": "  카페  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value.trim();\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-form-input-predict-b",
+        "lessonId": "recovery-form-input",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-predict-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "form",
+            "input",
+            "output"
+          ],
+          "async": false,
+          "runProbe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  카페  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(form, input, output) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-form-input-predict-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-predict-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "앞뒤 공백 없애고 표시하기",
+            "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  카페  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "카페",
+              "prevented": true,
+              "value": "  카페  "
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "form.addEventListener(\"submit\", (event) => {\n  output.textContent = \"고정 문구\";\n});\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "앞뒤 공백 없애고 표시하기",
+        "answer": "\"등록됨\"",
+        "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  카페  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "카페",
+            "prevented": true,
+            "value": "  카페  "
+          }
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "conceptIds": [
+        "web.form-value"
+      ],
+      "prompt": "빈 입력이면 안내하기",
+      "instructions": "빈 입력이면 안내하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const value = input.value.trim();\n  output.textContent = value || \"내용을 입력해 주세요.\";\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const value = input.value.trim();\n  output.textContent = value || \"내용을 입력해 주세요.\";\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(form, input, output)",
+        "inputsDescription": "form: 제출 이벤트를 받을 폼, input: 사용자가 입력한 글, output: 결과 표시 요소",
+        "call": "(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"   \";return solve(form,input,output);})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"   \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "내용을 입력해 주세요.",
+            "prevented": true,
+            "value": "   "
+          }
+        }
+      },
+      "examples": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const value = input.value.trim();\n  output.textContent = value || \"내용을 입력해 주세요.\";\n});\nreturn \"등록됨\";\n(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"   \";return solve(form,input,output);})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "guided-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "빈 입력이면 안내하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"   \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "내용을 입력해 주세요.",
+                "prevented": true,
+                "value": "   "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "브라우저의 기본 이벤트 동작을 막아요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "빈 입력이면 안내하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"   \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "내용을 입력해 주세요.",
+                "prevented": true,
+                "value": "   "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "입력칸에 사용자가 적은 값을 읽어요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "빈 입력이면 안내하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"   \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "내용을 입력해 주세요.",
+                "prevented": true,
+                "value": "   "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "빈 입력이면 안내하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"   \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "내용을 입력해 주세요.",
+                "prevented": true,
+                "value": "   "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "빈 입력이면 안내하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"   \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "내용을 입력해 주세요.",
+                "prevented": true,
+                "value": "   "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "빈 입력이면 안내하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"   \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "내용을 입력해 주세요.",
+                "prevented": true,
+                "value": "   "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const value = input.value.trim();\n  output.textContent = value || \"내용을 입력해 주세요.\";\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-form-input-guided-a",
+        "lessonId": "recovery-form-input",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-guided-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "form",
+            "input",
+            "output"
+          ],
+          "async": false,
+          "runProbe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"   \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(form, input, output) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-form-input-guided-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-guided-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "빈 입력이면 안내하기",
+            "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"   \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "내용을 입력해 주세요.",
+              "prevented": true,
+              "value": "   "
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "form.addEventListener(\"submit\", (event) => {\n  output.textContent = \"고정 문구\";\n});\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "빈 입력이면 안내하기",
+        "answer": "\"등록됨\"",
+        "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"   \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "내용을 입력해 주세요.",
+            "prevented": true,
+            "value": "   "
+          }
+        }
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "conceptIds": [
+        "web.form-value"
+      ],
+      "prompt": "세 글자 미만이면 안내하기",
+      "instructions": "세 글자 미만이면 안내하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const value = input.value.trim();\n  output.textContent = value.length >= 3 ? value : \"세 글자 이상 입력해 주세요.\";\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const value = input.value.trim();\n  output.textContent = value.length >= 3 ? value : \"세 글자 이상 입력해 주세요.\";\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(form, input, output)",
+        "inputsDescription": "form: 제출 이벤트를 받을 폼, input: 사용자가 입력한 글, output: 결과 표시 요소",
+        "call": "(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"빵\";return solve(form,input,output);})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"빵\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "세 글자 이상 입력해 주세요.",
+            "prevented": true,
+            "value": "빵"
+          }
+        }
+      },
+      "examples": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const value = input.value.trim();\n  output.textContent = value.length >= 3 ? value : \"세 글자 이상 입력해 주세요.\";\n});\nreturn \"등록됨\";\n(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"빵\";return solve(form,input,output);})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "guided-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "세 글자 미만이면 안내하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"빵\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "세 글자 이상 입력해 주세요.",
+                "prevented": true,
+                "value": "빵"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "브라우저의 기본 이벤트 동작을 막아요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "세 글자 미만이면 안내하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"빵\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "세 글자 이상 입력해 주세요.",
+                "prevented": true,
+                "value": "빵"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "입력칸에 사용자가 적은 값을 읽어요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "세 글자 미만이면 안내하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"빵\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "세 글자 이상 입력해 주세요.",
+                "prevented": true,
+                "value": "빵"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "세 글자 미만이면 안내하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"빵\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "세 글자 이상 입력해 주세요.",
+                "prevented": true,
+                "value": "빵"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "세 글자 미만이면 안내하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"빵\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "세 글자 이상 입력해 주세요.",
+                "prevented": true,
+                "value": "빵"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "세 글자 미만이면 안내하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"빵\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "세 글자 이상 입력해 주세요.",
+                "prevented": true,
+                "value": "빵"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const value = input.value.trim();\n  output.textContent = value.length >= 3 ? value : \"세 글자 이상 입력해 주세요.\";\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-form-input-guided-b",
+        "lessonId": "recovery-form-input",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-guided-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "form",
+            "input",
+            "output"
+          ],
+          "async": false,
+          "runProbe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"빵\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(form, input, output) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-form-input-guided-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-guided-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "세 글자 미만이면 안내하기",
+            "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"빵\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "세 글자 이상 입력해 주세요.",
+              "prevented": true,
+              "value": "빵"
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "form.addEventListener(\"submit\", (event) => {\n  output.textContent = \"고정 문구\";\n});\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "세 글자 미만이면 안내하기",
+        "answer": "\"등록됨\"",
+        "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"빵\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "세 글자 이상 입력해 주세요.",
+            "prevented": true,
+            "value": "빵"
+          }
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "conceptIds": [
+        "web.form-value"
+      ],
+      "prompt": "폼 제출 뒤 새로고침되지 않게 막기",
+      "instructions": "기본 제출 동작 막기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";",
+      "initialSource": "form.addEventListener(\"submit\", (event) => {\n  output.textContent = input.value;\n});\nreturn \"등록됨\";",
+      "referenceSource": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(form, input, output)",
+        "inputsDescription": "form: 제출 이벤트를 받을 폼, input: 사용자가 입력한 글, output: 결과 표시 요소",
+        "call": "(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"책\";return solve(form,input,output);})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"책\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "책",
+            "prevented": true,
+            "value": "책"
+          }
+        }
+      },
+      "examples": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";\n(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"책\";return solve(form,input,output);})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "repair-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이벤트 뒤에 실행할 함수를 등록합니다.",
+          "why": "폼 제출 뒤 새로고침되지 않게 막기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "폼 제출 뒤 새로고침되지 않게 막기",
+            "answer": "\"등록됨\"",
+            "explanation": "폼 제출 뒤 새로고침되지 않게 막기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"책\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "책",
+                "prevented": true,
+                "value": "책"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "브라우저의 기본 제출 동작을 막습니다.",
+          "why": "폼 제출 뒤 새로고침되지 않게 막기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "폼 제출 뒤 새로고침되지 않게 막기",
+            "answer": "\"등록됨\"",
+            "explanation": "폼 제출 뒤 새로고침되지 않게 막기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"책\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "책",
+                "prevented": true,
+                "value": "책"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "폼 제출 뒤 새로고침되지 않게 막기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "폼 제출 뒤 새로고침되지 않게 막기",
+            "answer": "\"등록됨\"",
+            "explanation": "폼 제출 뒤 새로고침되지 않게 막기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"책\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "책",
+                "prevented": true,
+                "value": "책"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "앞에서 받은 값을 다음 동작에 사용합니다.",
+          "why": "폼 제출 뒤 새로고침되지 않게 막기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "폼 제출 뒤 새로고침되지 않게 막기",
+            "answer": "\"등록됨\"",
+            "explanation": "폼 제출 뒤 새로고침되지 않게 막기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"책\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "책",
+                "prevented": true,
+                "value": "책"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "폼 제출 뒤 새로고침되지 않게 막기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "폼 제출 뒤 새로고침되지 않게 막기",
+            "answer": "\"등록됨\"",
+            "explanation": "폼 제출 뒤 새로고침되지 않게 막기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"책\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "책",
+                "prevented": true,
+                "value": "책"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "form.addEventListener(\"submit\", (event) => {\n  output.textContent = input.value;\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-form-input-repair-a",
+        "lessonId": "recovery-form-input",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-repair-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "form",
+            "input",
+            "output"
+          ],
+          "async": false,
+          "runProbe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"책\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(form, input, output) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-form-input-repair-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-repair-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "기본 제출 동작 막기",
+            "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"책\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "책",
+              "prevented": true,
+              "value": "책"
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "form.addEventListener(\"submit\", (event) => {\n  output.textContent = input.value;\n});\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "폼 제출 뒤 새로고침되지 않게 막기",
+        "answer": "\"등록됨\"",
+        "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"책\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "책",
+            "prevented": true,
+            "value": "책"
+          }
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "conceptIds": [
+        "web.form-value"
+      ],
+      "prompt": "입력 요소에서 textContent 대신 value 읽기",
+      "instructions": "입력 요소의 textContent 대신 value 읽기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";",
+      "initialSource": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.textContent;\n});\nreturn \"등록됨\";",
+      "referenceSource": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(form, input, output)",
+        "inputsDescription": "form: 제출 이벤트를 받을 폼, input: 사용자가 입력한 글, output: 결과 표시 요소",
+        "call": "(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"연필\";return solve(form,input,output);})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"연필\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "연필",
+            "prevented": true,
+            "value": "연필"
+          }
+        }
+      },
+      "examples": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";\n(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"연필\";return solve(form,input,output);})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "repair-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이벤트 뒤에 실행할 함수를 등록합니다.",
+          "why": "입력 요소에서 textContent 대신 value 읽기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력 요소에서 textContent 대신 value 읽기",
+            "answer": "\"등록됨\"",
+            "explanation": "입력 요소에서 textContent 대신 value 읽기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"연필\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "연필",
+                "prevented": true,
+                "value": "연필"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "브라우저의 기본 제출 동작을 막습니다.",
+          "why": "입력 요소에서 textContent 대신 value 읽기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력 요소에서 textContent 대신 value 읽기",
+            "answer": "\"등록됨\"",
+            "explanation": "입력 요소에서 textContent 대신 value 읽기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"연필\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "연필",
+                "prevented": true,
+                "value": "연필"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "입력 요소에서 textContent 대신 value 읽기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력 요소에서 textContent 대신 value 읽기",
+            "answer": "\"등록됨\"",
+            "explanation": "입력 요소에서 textContent 대신 value 읽기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"연필\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "연필",
+                "prevented": true,
+                "value": "연필"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "앞에서 받은 값을 다음 동작에 사용합니다.",
+          "why": "입력 요소에서 textContent 대신 value 읽기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력 요소에서 textContent 대신 value 읽기",
+            "answer": "\"등록됨\"",
+            "explanation": "입력 요소에서 textContent 대신 value 읽기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"연필\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "연필",
+                "prevented": true,
+                "value": "연필"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "입력 요소에서 textContent 대신 value 읽기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "입력 요소에서 textContent 대신 value 읽기",
+            "answer": "\"등록됨\"",
+            "explanation": "입력 요소에서 textContent 대신 value 읽기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"연필\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "연필",
+                "prevented": true,
+                "value": "연필"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.textContent;\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-form-input-repair-b",
+        "lessonId": "recovery-form-input",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-repair-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "form",
+            "input",
+            "output"
+          ],
+          "async": false,
+          "runProbe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"연필\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(form, input, output) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-form-input-repair-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-repair-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력 요소의 textContent 대신 value 읽기",
+            "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"연필\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "연필",
+              "prevented": true,
+              "value": "연필"
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.textContent;\n});\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "입력 요소에서 textContent 대신 value 읽기",
+        "answer": "\"등록됨\"",
+        "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"연필\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "연필",
+            "prevented": true,
+            "value": "연필"
+          }
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "conceptIds": [
+        "web.form-value"
+      ],
+      "prompt": "등록 뒤 입력칸 비우기",
+      "instructions": "등록 뒤 입력칸 비우기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value.trim();\n  input.value = \"\";\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value.trim();\n  input.value = \"\";\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(form, input, output)",
+        "inputsDescription": "form: 제출 이벤트를 받을 폼, input: 사용자가 입력한 글, output: 결과 표시 요소",
+        "call": "(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  노트  \";return solve(form,input,output);})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  노트  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "노트",
+            "prevented": true,
+            "value": ""
+          }
+        }
+      },
+      "examples": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value.trim();\n  input.value = \"\";\n});\nreturn \"등록됨\";\n(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  노트  \";return solve(form,input,output);})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "transfer-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "등록 뒤 입력칸 비우기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  노트  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "노트",
+                "prevented": true,
+                "value": ""
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "브라우저의 기본 이벤트 동작을 막아요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "등록 뒤 입력칸 비우기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  노트  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "노트",
+                "prevented": true,
+                "value": ""
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "등록 뒤 입력칸 비우기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  노트  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "노트",
+                "prevented": true,
+                "value": ""
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "입력칸에 사용자가 적은 값을 읽어요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "등록 뒤 입력칸 비우기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  노트  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "노트",
+                "prevented": true,
+                "value": ""
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "등록 뒤 입력칸 비우기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  노트  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "노트",
+                "prevented": true,
+                "value": ""
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "등록 뒤 입력칸 비우기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  노트  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "노트",
+                "prevented": true,
+                "value": ""
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value.trim();\n  input.value = \"\";\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-form-input-transfer-a",
+        "lessonId": "recovery-form-input",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-transfer-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "form",
+            "input",
+            "output"
+          ],
+          "async": false,
+          "runProbe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  노트  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(form, input, output) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-form-input-transfer-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-transfer-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "등록 뒤 입력칸 비우기",
+            "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  노트  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "노트",
+              "prevented": true,
+              "value": ""
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "form.addEventListener(\"submit\", (event) => {\n  output.textContent = \"고정 문구\";\n});\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "등록 뒤 입력칸 비우기",
+        "answer": "\"등록됨\"",
+        "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  노트  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "노트",
+            "prevented": true,
+            "value": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "conceptIds": [
+        "web.form-value"
+      ],
+      "prompt": "기존 화면 글 뒤에 입력을 덧붙이기",
+      "instructions": "기존 결과 뒤에 새 입력 덧붙이기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = output.textContent + input.value.trim();\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = output.textContent + input.value.trim();\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(form, input, output)",
+        "inputsDescription": "form: 제출 이벤트를 받을 폼, input: 사용자가 입력한 글, output: 결과 표시 요소",
+        "call": "(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");output.textContent=\"기존: \";input.value=\"우유\";return solve(form,input,output);})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");output.textContent=\"기존: \";input.value=\"우유\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "기존: 우유",
+            "prevented": true,
+            "value": "우유"
+          }
+        }
+      },
+      "examples": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = output.textContent + input.value.trim();\n});\nreturn \"등록됨\";\n(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");output.textContent=\"기존: \";input.value=\"우유\";return solve(form,input,output);})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "transfer-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이벤트 뒤에 실행할 함수를 등록합니다.",
+          "why": "기존 화면 글 뒤에 입력을 덧붙이기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "기존 화면 글 뒤에 입력을 덧붙이기",
+            "answer": "\"등록됨\"",
+            "explanation": "기존 화면 글 뒤에 입력을 덧붙이기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");output.textContent=\"기존: \";input.value=\"우유\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "기존: 우유",
+                "prevented": true,
+                "value": "우유"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "브라우저의 기본 제출 동작을 막습니다.",
+          "why": "기존 화면 글 뒤에 입력을 덧붙이기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "기존 화면 글 뒤에 입력을 덧붙이기",
+            "answer": "\"등록됨\"",
+            "explanation": "기존 화면 글 뒤에 입력을 덧붙이기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");output.textContent=\"기존: \";input.value=\"우유\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "기존: 우유",
+                "prevented": true,
+                "value": "우유"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "요소에 보일 글을 읽거나 바꿉니다.",
+          "why": "기존 화면 글 뒤에 입력을 덧붙이기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "기존 화면 글 뒤에 입력을 덧붙이기",
+            "answer": "\"등록됨\"",
+            "explanation": "기존 화면 글 뒤에 입력을 덧붙이기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");output.textContent=\"기존: \";input.value=\"우유\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "기존: 우유",
+                "prevented": true,
+                "value": "우유"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "앞에서 받은 값을 다음 동작에 사용합니다.",
+          "why": "기존 화면 글 뒤에 입력을 덧붙이기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "기존 화면 글 뒤에 입력을 덧붙이기",
+            "answer": "\"등록됨\"",
+            "explanation": "기존 화면 글 뒤에 입력을 덧붙이기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");output.textContent=\"기존: \";input.value=\"우유\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "기존: 우유",
+                "prevented": true,
+                "value": "우유"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "기존 화면 글 뒤에 입력을 덧붙이기",
+          "misconception": "이 줄은 함수 실행 중 한 번 동작하며, 이벤트 안의 코드는 이벤트가 생긴 뒤 실행됩니다.",
+          "prediction": {
+            "input": [],
+            "question": "기존 화면 글 뒤에 입력을 덧붙이기",
+            "answer": "\"등록됨\"",
+            "explanation": "기존 화면 글 뒤에 입력을 덧붙이기",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");output.textContent=\"기존: \";input.value=\"우유\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "기존: 우유",
+                "prevented": true,
+                "value": "우유"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "기존 output.textContent를 읽어 새 입력과 연결해요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = output.textContent + input.value.trim();\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-form-input-transfer-b",
+        "lessonId": "recovery-form-input",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-transfer-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "form",
+            "input",
+            "output"
+          ],
+          "async": false,
+          "runProbe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");output.textContent=\"기존: \";input.value=\"우유\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(form, input, output) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-form-input-transfer-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-transfer-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "기존 결과 뒤에 새 입력 덧붙이기",
+            "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");output.textContent=\"기존: \";input.value=\"우유\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "기존: 우유",
+              "prevented": true,
+              "value": "우유"
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "form.addEventListener(\"submit\", (event) => {\n  output.textContent = \"고정 문구\";\n});\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "기존 화면 글 뒤에 입력을 덧붙이기",
+        "answer": "\"등록됨\"",
+        "explanation": "기존 output.textContent를 읽어 새 입력과 연결해요.",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");output.textContent=\"기존: \";input.value=\"우유\";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "기존: 우유",
+            "prevented": true,
+            "value": "우유"
+          }
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "conceptIds": [
+        "web.form-value"
+      ],
+      "prompt": "공백만 있는 값은 비어 있다고 처리하기",
+      "instructions": "공백만 있는 값은 비어 있다고 처리하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const value = input.value.trim();\n  if (value === \"\") { output.textContent = \"다시 입력해 주세요.\"; return; }\n  output.textContent = value;\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const value = input.value.trim();\n  if (value === \"\") { output.textContent = \"다시 입력해 주세요.\"; return; }\n  output.textContent = value;\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(form, input, output)",
+        "inputsDescription": "form: 제출 이벤트를 받을 폼, input: 사용자가 입력한 글, output: 결과 표시 요소",
+        "call": "(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  \";return solve(form,input,output);})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "다시 입력해 주세요.",
+            "prevented": true,
+            "value": "  "
+          }
+        }
+      },
+      "examples": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const value = input.value.trim();\n  if (value === \"\") { output.textContent = \"다시 입력해 주세요.\"; return; }\n  output.textContent = value;\n});\nreturn \"등록됨\";\n(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  \";return solve(form,input,output);})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "review-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "공백만 있는 값은 비어 있다고 처리하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "다시 입력해 주세요.",
+                "prevented": true,
+                "value": "  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "브라우저의 기본 이벤트 동작을 막아요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "공백만 있는 값은 비어 있다고 처리하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "다시 입력해 주세요.",
+                "prevented": true,
+                "value": "  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "입력칸에 사용자가 적은 값을 읽어요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "공백만 있는 값은 비어 있다고 처리하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "다시 입력해 주세요.",
+                "prevented": true,
+                "value": "  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "공백만 있는 값은 비어 있다고 처리하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "다시 입력해 주세요.",
+                "prevented": true,
+                "value": "  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "공백만 있는 값은 비어 있다고 처리하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "다시 입력해 주세요.",
+                "prevented": true,
+                "value": "  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "공백만 있는 값은 비어 있다고 처리하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "다시 입력해 주세요.",
+                "prevented": true,
+                "value": "  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-7",
+          "sourceRange": {
+            "startLine": 7,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "공백만 있는 값은 비어 있다고 처리하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "다시 입력해 주세요.",
+                "prevented": true,
+                "value": "  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const value = input.value.trim();\n  if (value === \"\") { output.textContent = \"다시 입력해 주세요.\"; return; }\n  output.textContent = value;\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-form-input-review-a",
+        "lessonId": "recovery-form-input",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-review-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "form",
+            "input",
+            "output"
+          ],
+          "async": false,
+          "runProbe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(form, input, output) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-form-input-review-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-review-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "공백만 있는 값은 비어 있다고 처리하기",
+            "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "다시 입력해 주세요.",
+              "prevented": true,
+              "value": "  "
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "form.addEventListener(\"submit\", (event) => {\n  output.textContent = \"고정 문구\";\n});\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "공백만 있는 값은 비어 있다고 처리하기",
+        "answer": "\"등록됨\"",
+        "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "다시 입력해 주세요.",
+            "prevented": true,
+            "value": "  "
+          }
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "conceptIds": [
+        "web.form-value"
+      ],
+      "prompt": "사용자가 입력한 값을 그대로 보존하기",
+      "instructions": "사용자가 입력한 값을 그대로 보존하기 예시 호출과 예상 결과를 확인하세요.",
+      "source": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";",
+      "initialSource": "",
+      "referenceSource": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";",
+      "invocation": {
+        "signature": "solve(form, input, output)",
+        "inputsDescription": "form: 제출 이벤트를 받을 폼, input: 사용자가 입력한 글, output: 결과 표시 요소",
+        "call": "(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  그대로  \";return solve(form,input,output);})()",
+        "expected": "등록됨",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  그대로  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "  그대로  ",
+            "prevented": true,
+            "value": "  그대로  "
+          }
+        }
+      },
+      "examples": "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";\n(()=>{const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  그대로  \";return solve(form,input,output);})() → \"등록됨\"",
+      "blocks": [
+        {
+          "blockId": "review-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이벤트가 생긴 뒤 실행할 함수를 등록해요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "사용자가 입력한 값을 그대로 보존하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  그대로  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "  그대로  ",
+                "prevented": true,
+                "value": "  그대로  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "브라우저의 기본 이벤트 동작을 막아요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "사용자가 입력한 값을 그대로 보존하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  그대로  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "  그대로  ",
+                "prevented": true,
+                "value": "  그대로  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "요소 안에 보일 글을 읽거나 바꿔요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "사용자가 입력한 값을 그대로 보존하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  그대로  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "  그대로  ",
+                "prevented": true,
+                "value": "  그대로  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "이 중괄호 안에서 실행한 부분을 마쳐요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "사용자가 입력한 값을 그대로 보존하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  그대로  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "  그대로  ",
+                "prevented": true,
+                "value": "  그대로  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "web.form-value"
+          ],
+          "meaning": "계산한 결과를 호출한 곳으로 돌려줘요.",
+          "why": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+          "misconception": "입력칸의 value는 함수 인자가 아니라 input 요소 안에 들어 있는 현재 값이에요.",
+          "prediction": {
+            "input": [],
+            "question": "사용자가 입력한 값을 그대로 보존하기",
+            "answer": "\"등록됨\"",
+            "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+            "observation": {
+              "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  그대로  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+              "expected": {
+                "registered": "등록됨",
+                "text": "  그대로  ",
+                "prevented": true,
+                "value": "  그대로  "
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "입력값과 반환 위치를 한 번 더 확인해요.",
+        "form.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  output.textContent = input.value;\n});\nreturn \"등록됨\";"
+      ],
+      "exercise": {
+        "id": "recovery-form-input-review-b",
+        "lessonId": "recovery-form-input",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-review-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "form",
+            "input",
+            "output"
+          ],
+          "async": false,
+          "runProbe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  그대로  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Document.prototype.createElement"
+        ],
+        "editable": {
+          "prefix": "export function solve(form, input, output) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-form-input-review-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-form-input-review-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "사용자가 입력한 값을 그대로 보존하기",
+            "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  그대로  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+            "expected": {
+              "registered": "등록됨",
+              "text": "  그대로  ",
+              "prevented": true,
+              "value": "  그대로  "
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "form.addEventListener(\"submit\", (event) => {\n  output.textContent = \"고정 문구\";\n});\nreturn \"등록됨\";"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "사용자가 입력한 값을 그대로 보존하기",
+        "answer": "\"등록됨\"",
+        "explanation": "submit 이벤트에서 기본 동작을 막고 input.value를 읽어요.",
+        "observation": {
+          "probe": "const form=document.createElement(\"form\");const input=document.createElement(\"input\");const output=document.createElement(\"p\");input.value=\"  그대로  \";const registered=submission.solve(form,input,output);const allowed=form.dispatchEvent(new Event(\"submit\",{cancelable:true}));observe({registered,text:output.textContent,prevented:!allowed,value:input.value});",
+          "expected": {
+            "registered": "등록됨",
+            "text": "  그대로  ",
+            "prevented": true,
+            "value": "  그대로  "
+          }
+        }
+      }
+    }
+  ]
+}

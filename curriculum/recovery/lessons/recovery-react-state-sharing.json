@@ -1,0 +1,1984 @@
+{
+  "id": "recovery-react-state-sharing",
+  "track": "react",
+  "revision": "1",
+  "title": "state 공유·useReducer·Context·커스텀 Hook",
+  "conceptIds": [
+    "react.state-sharing"
+  ],
+  "prerequisites": [
+    "recovery-cart-summary"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "prompt": "형제 컴포넌트가 같은 선택값 쓰기",
+      "instructions": "공통 부모로 state를 올리면 여러 자식이 같은 값을 사용해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function App() {\n  const [filter, setFilter] = useState(\"\");\n  return <><Search value={filter} onChange={setFilter} /><Results filter={filter} /></>;\n}",
+      "initialSource": "",
+      "referenceSource": "function App() {\n  const [filter, setFilter] = useState(\"\");\n  return <><Search value={filter} onChange={setFilter} /><Results filter={filter} /></>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "Search 입력 변경",
+        "expected": "함께 갱신"
+      },
+      "examples": "function App() {\n  const [filter, setFilter] = useState(\"\");\n  return <><Search value={filter} onChange={setFilter} /><Results filter={filter} /></>;\n}",
+      "blocks": [
+        {
+          "blockId": "predict-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "공통 부모로 state를 올리면 여러 자식이 같은 값을 사용해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "형제 컴포넌트가 같은 선택값 쓰기",
+            "answer": "함께 갱신",
+            "explanation": "공통 부모로 state를 올리면 여러 자식이 같은 값을 사용해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "화면이 기억할 상태와 바꾸는 함수를 선언합니다.",
+          "why": "공통 부모로 state를 올리면 여러 자식이 같은 값을 사용해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "형제 컴포넌트가 같은 선택값 쓰기",
+            "answer": "함께 갱신",
+            "explanation": "공통 부모로 state를 올리면 여러 자식이 같은 값을 사용해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "공통 부모로 state를 올리면 여러 자식이 같은 값을 사용해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "형제 컴포넌트가 같은 선택값 쓰기",
+            "answer": "함께 갱신",
+            "explanation": "공통 부모로 state를 올리면 여러 자식이 같은 값을 사용해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "공통 부모로 state를 올리면 여러 자식이 같은 값을 사용해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "형제 컴포넌트가 같은 선택값 쓰기",
+            "answer": "함께 갱신",
+            "explanation": "공통 부모로 state를 올리면 여러 자식이 같은 값을 사용해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "공통 부모로 state를 올리면 여러 자식이 같은 값을 사용해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function App() {\n  const [filter, setFilter] = useState(\"\");\n  return <><Search value={filter} onChange={setFilter} /><Results filter={filter} /></>;\n}"
+      ],
+      "exampleSource": "function App() {\n  const [filter, setFilter] = useState(\"\");\n  return <><Search value={filter} onChange={setFilter} /><Results filter={filter} /></>;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/thinking-in-react",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-state-sharing-predict-a",
+        "lessonId": "recovery-react-state-sharing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-predict-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function App() {\n  const [filter, setFilter] = useState(\"\");\n  return <><Search value={filter} onChange={setFilter} /><Results filter={filter} /></>;\n}",
+          "exampleUrl": "https://react.dev/learn/thinking-in-react"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-state-sharing-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-predict-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "형제 컴포넌트가 같은 선택값 쓰기",
+        "answer": "함께 갱신",
+        "explanation": "공통 부모로 state를 올리면 여러 자식이 같은 값을 사용해요."
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "prompt": "reducer action으로 수량 변경하기",
+      "instructions": "useReducer는 다음 상태를 만드는 규칙을 reducer 함수로 모아요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function reducer(state, action) {\n  if (action.type === \"add\") return state + action.amount;\n  return state;\n}",
+      "initialSource": "",
+      "referenceSource": "function reducer(state, action) {\n  if (action.type === \"add\") return state + action.amount;\n  return state;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "state 2, add amount 3",
+        "expected": "5"
+      },
+      "examples": "function reducer(state, action) {\n  if (action.type === \"add\") return state + action.amount;\n  return state;\n}",
+      "blocks": [
+        {
+          "blockId": "predict-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "useReducer는 다음 상태를 만드는 규칙을 reducer 함수로 모아요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "reducer action으로 수량 변경하기",
+            "answer": "5",
+            "explanation": "useReducer는 다음 상태를 만드는 규칙을 reducer 함수로 모아요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "useReducer는 다음 상태를 만드는 규칙을 reducer 함수로 모아요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "reducer action으로 수량 변경하기",
+            "answer": "5",
+            "explanation": "useReducer는 다음 상태를 만드는 규칙을 reducer 함수로 모아요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "useReducer는 다음 상태를 만드는 규칙을 reducer 함수로 모아요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "reducer action으로 수량 변경하기",
+            "answer": "5",
+            "explanation": "useReducer는 다음 상태를 만드는 규칙을 reducer 함수로 모아요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "useReducer는 다음 상태를 만드는 규칙을 reducer 함수로 모아요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "reducer action으로 수량 변경하기",
+            "answer": "5",
+            "explanation": "useReducer는 다음 상태를 만드는 규칙을 reducer 함수로 모아요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "useReducer는 다음 상태를 만드는 규칙을 reducer 함수로 모아요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function reducer(state, action) {\n  if (action.type === \"add\") return state + action.amount;\n  return state;\n}"
+      ],
+      "exampleSource": "function reducer(state, action) {\n  if (action.type === \"add\") return state + action.amount;\n  return state;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/thinking-in-react",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-state-sharing-predict-b",
+        "lessonId": "recovery-react-state-sharing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-predict-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function reducer(state, action) {\n  if (action.type === \"add\") return state + action.amount;\n  return state;\n}",
+          "exampleUrl": "https://react.dev/learn/thinking-in-react"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-state-sharing-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-predict-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "reducer action으로 수량 변경하기",
+        "answer": "5",
+        "explanation": "useReducer는 다음 상태를 만드는 규칙을 reducer 함수로 모아요."
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "prompt": "상태 reducer와 dispatch 연결하기",
+      "instructions": "dispatch는 현재 상태를 직접 바꾸지 않고 action을 전달해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function Counter() {\n  const [count, dispatch] = useReducer(reducer, 0);\n  return <button onClick={() => dispatch({ type: \"add\", amount: 1 })}>{count}</button>;\n}",
+      "initialSource": "",
+      "referenceSource": "function Counter() {\n  const [count, dispatch] = useReducer(reducer, 0);\n  return <button onClick={() => dispatch({ type: \"add\", amount: 1 })}>{count}</button>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "클릭",
+        "expected": "state 갱신"
+      },
+      "examples": "function Counter() {\n  const [count, dispatch] = useReducer(reducer, 0);\n  return <button onClick={() => dispatch({ type: \"add\", amount: 1 })}>{count}</button>;\n}",
+      "blocks": [
+        {
+          "blockId": "guided-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "dispatch는 현재 상태를 직접 바꾸지 않고 action을 전달해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "상태 reducer와 dispatch 연결하기",
+            "answer": "state 갱신",
+            "explanation": "dispatch는 현재 상태를 직접 바꾸지 않고 action을 전달해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "현재 state와 action을 reducer 규칙으로 다음 state로 만듭니다.",
+          "why": "dispatch는 현재 상태를 직접 바꾸지 않고 action을 전달해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "상태 reducer와 dispatch 연결하기",
+            "answer": "state 갱신",
+            "explanation": "dispatch는 현재 상태를 직접 바꾸지 않고 action을 전달해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "dispatch는 현재 상태를 직접 바꾸지 않고 action을 전달해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "상태 reducer와 dispatch 연결하기",
+            "answer": "state 갱신",
+            "explanation": "dispatch는 현재 상태를 직접 바꾸지 않고 action을 전달해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "dispatch는 현재 상태를 직접 바꾸지 않고 action을 전달해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "상태 reducer와 dispatch 연결하기",
+            "answer": "state 갱신",
+            "explanation": "dispatch는 현재 상태를 직접 바꾸지 않고 action을 전달해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "dispatch는 현재 상태를 직접 바꾸지 않고 action을 전달해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function Counter() {\n  const [count, dispatch] = useReducer(reducer, 0);\n  return <button onClick={() => dispatch({ type: \"add\", amount: 1 })}>{count}</button>;\n}"
+      ],
+      "exampleSource": "function Counter() {\n  const [count, dispatch] = useReducer(reducer, 0);\n  return <button onClick={() => dispatch({ type: \"add\", amount: 1 })}>{count}</button>;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/thinking-in-react",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-state-sharing-guided-a",
+        "lessonId": "recovery-react-state-sharing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-guided-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function Counter() {\n  const [count, dispatch] = useReducer(reducer, 0);\n  return <button onClick={() => dispatch({ type: \"add\", amount: 1 })}>{count}</button>;\n}",
+          "exampleUrl": "https://react.dev/learn/thinking-in-react"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-state-sharing-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-guided-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "상태 reducer와 dispatch 연결하기",
+        "answer": "state 갱신",
+        "explanation": "dispatch는 현재 상태를 직접 바꾸지 않고 action을 전달해요."
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "prompt": "Context에서 공유 값 읽기",
+      "instructions": "Context는 멀리 떨어진 자식에 값을 전달할 때 props 줄줄이 전달을 줄여요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "const ThemeContext = createContext(\"light\");\nfunction Button() {\n  const theme = useContext(ThemeContext);\n  return <button className={theme}>저장</button>;\n}",
+      "initialSource": "",
+      "referenceSource": "const ThemeContext = createContext(\"light\");\nfunction Button() {\n  const theme = useContext(ThemeContext);\n  return <button className={theme}>저장</button>;\n}\nfunction App() {\n  return (\n    <ThemeContext.Provider value=\"dark\">\n      <Button />\n    </ThemeContext.Provider>\n  );\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "App",
+        "expected": "dark 테마 버튼"
+      },
+      "examples": "const ThemeContext = createContext(\"light\");\nfunction Button() {\n  const theme = useContext(ThemeContext);\n  return <button className={theme}>저장</button>;\n}\nfunction App() {\n  return (\n    <ThemeContext.Provider value=\"dark\">\n      <Button />\n    </ThemeContext.Provider>\n  );\n}",
+      "blocks": [
+        {
+          "blockId": "guided-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "Context는 멀리 떨어진 자식에 값을 전달할 때 props 줄줄이 전달을 줄여요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "Context에서 공유 값 읽기",
+            "answer": "theme 전달",
+            "explanation": "Context는 멀리 떨어진 자식에 값을 전달할 때 props 줄줄이 전달을 줄여요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "Context는 멀리 떨어진 자식에 값을 전달할 때 props 줄줄이 전달을 줄여요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "Context에서 공유 값 읽기",
+            "answer": "theme 전달",
+            "explanation": "Context는 멀리 떨어진 자식에 값을 전달할 때 props 줄줄이 전달을 줄여요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "가까운 Context 제공 값을 읽습니다.",
+          "why": "Context는 멀리 떨어진 자식에 값을 전달할 때 props 줄줄이 전달을 줄여요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "Context에서 공유 값 읽기",
+            "answer": "theme 전달",
+            "explanation": "Context는 멀리 떨어진 자식에 값을 전달할 때 props 줄줄이 전달을 줄여요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "Context는 멀리 떨어진 자식에 값을 전달할 때 props 줄줄이 전달을 줄여요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "Context에서 공유 값 읽기",
+            "answer": "theme 전달",
+            "explanation": "Context는 멀리 떨어진 자식에 값을 전달할 때 props 줄줄이 전달을 줄여요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-b-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "Context는 멀리 떨어진 자식에 값을 전달할 때 props 줄줄이 전달을 줄여요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "Context에서 공유 값 읽기",
+            "answer": "theme 전달",
+            "explanation": "Context는 멀리 떨어진 자식에 값을 전달할 때 props 줄줄이 전달을 줄여요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-b-provider",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 12
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "가까운 Provider가 공유할 값을 자식 컴포넌트에 전달합니다.",
+          "why": "Button은 props를 거쳐 전달하지 않아도 ThemeContext.Provider 안에서 theme 값을 읽어요.",
+          "misconception": "createContext의 기본값만 읽는 예와 Provider가 감싼 곳의 값을 읽는 예는 다릅니다.",
+          "prediction": {
+            "input": [],
+            "question": "App에서 Provider가 전달하는 값",
+            "answer": "dark",
+            "explanation": "App이 Button을 value=\"dark\"인 Provider 안에 두므로 Button의 useContext가 dark를 받습니다.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "Context는 멀리 떨어진 자식에 값을 전달할 때 props 줄줄이 전달을 줄여요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "const ThemeContext = createContext(\"light\");\nfunction Button() {\n  const theme = useContext(ThemeContext);\n  return <button className={theme}>저장</button>;\n}\nfunction App() {\n  return (\n    <ThemeContext.Provider value=\"dark\">\n      <Button />\n    </ThemeContext.Provider>\n  );\n}"
+      ],
+      "exampleSource": "const ThemeContext = createContext(\"light\");\nfunction Button() {\n  const theme = useContext(ThemeContext);\n  return <button className={theme}>저장</button>;\n}\nfunction App() {\n  return (\n    <ThemeContext.Provider value=\"dark\">\n      <Button />\n    </ThemeContext.Provider>\n  );\n}",
+      "exampleSourceUrl": "https://react.dev/learn/thinking-in-react",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-state-sharing-guided-b",
+        "lessonId": "recovery-react-state-sharing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-guided-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "const ThemeContext = createContext(\"light\");\nfunction Button() {\n  const theme = useContext(ThemeContext);\n  return <button className={theme}>저장</button>;\n}\nfunction App() {\n  return (\n    <ThemeContext.Provider value=\"dark\">\n      <Button />\n    </ThemeContext.Provider>\n  );\n}",
+          "exampleUrl": "https://react.dev/learn/thinking-in-react"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-state-sharing-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-guided-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "Context에서 공유 값 읽기",
+        "answer": "dark 테마 버튼",
+        "explanation": "Context는 멀리 떨어진 자식에 값을 전달할 때 props 줄줄이 전달을 줄여요."
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "prompt": "두 컴포넌트의 상태를 공통 부모로 올리기",
+      "instructions": "서로 맞춰야 하는 상태는 공통 부모가 소유할 수 있어요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function FilterableList({ items }) {\n  const [query, setQuery] = useState(\"\");\n  const visible = items.filter(item => item.includes(query));\n  return <><Search value={query} onChange={setQuery} /><List items={visible} /></>;\n}",
+      "initialSource": "function Search() {\n  const [query, setQuery] = useState(\"\");\n  return <input value={query} onChange={event => setQuery(event.target.value)} />;\n}\nfunction Results({ items }) { return <List items={items} />; }",
+      "referenceSource": "function FilterableList({ items }) {\n  const [query, setQuery] = useState(\"\");\n  const visible = items.filter(item => item.includes(query));\n  return <><Search value={query} onChange={setQuery} /><List items={visible} /></>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "검색창과 목록이 같은 query를 사용",
+        "expected": "단일 state 소유자"
+      },
+      "examples": "function FilterableList({ items }) {\n  const [query, setQuery] = useState(\"\");\n  const visible = items.filter(item => item.includes(query));\n  return <><Search value={query} onChange={setQuery} /><List items={visible} /></>;\n}",
+      "blocks": [
+        {
+          "blockId": "repair-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "서로 맞춰야 하는 상태는 공통 부모가 소유할 수 있어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "두 컴포넌트의 상태를 공통 부모로 올리기",
+            "answer": "단일 state 소유자",
+            "explanation": "서로 맞춰야 하는 상태는 공통 부모가 소유할 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "화면이 기억할 상태와 바꾸는 함수를 선언합니다.",
+          "why": "서로 맞춰야 하는 상태는 공통 부모가 소유할 수 있어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "두 컴포넌트의 상태를 공통 부모로 올리기",
+            "answer": "단일 state 소유자",
+            "explanation": "서로 맞춰야 하는 상태는 공통 부모가 소유할 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "서로 맞춰야 하는 상태는 공통 부모가 소유할 수 있어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "두 컴포넌트의 상태를 공통 부모로 올리기",
+            "answer": "단일 state 소유자",
+            "explanation": "서로 맞춰야 하는 상태는 공통 부모가 소유할 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "서로 맞춰야 하는 상태는 공통 부모가 소유할 수 있어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "두 컴포넌트의 상태를 공통 부모로 올리기",
+            "answer": "단일 state 소유자",
+            "explanation": "서로 맞춰야 하는 상태는 공통 부모가 소유할 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-a-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "서로 맞춰야 하는 상태는 공통 부모가 소유할 수 있어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "두 컴포넌트의 상태를 공통 부모로 올리기",
+            "answer": "단일 state 소유자",
+            "explanation": "서로 맞춰야 하는 상태는 공통 부모가 소유할 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "서로 맞춰야 하는 상태는 공통 부모가 소유할 수 있어요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function FilterableList({ items }) {\n  const [query, setQuery] = useState(\"\");\n  const visible = items.filter(item => item.includes(query));\n  return <><Search value={query} onChange={setQuery} /><List items={visible} /></>;\n}"
+      ],
+      "exampleSource": "function FilterableList({ items }) {\n  const [query, setQuery] = useState(\"\");\n  const visible = items.filter(item => item.includes(query));\n  return <><Search value={query} onChange={setQuery} /><List items={visible} /></>;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/thinking-in-react",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-state-sharing-repair-a",
+        "lessonId": "recovery-react-state-sharing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-repair-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function FilterableList({ items }) {\n  const [query, setQuery] = useState(\"\");\n  const visible = items.filter(item => item.includes(query));\n  return <><Search value={query} onChange={setQuery} /><List items={visible} /></>;\n}",
+          "exampleUrl": "https://react.dev/learn/thinking-in-react"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-state-sharing-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-repair-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "function Search() {\n  const [query, setQuery] = useState(\"\");\n  return <input value={query} onChange={event => setQuery(event.target.value)} />;\n}\nfunction Results({ items }) { return <List items={items} />; }"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "두 컴포넌트의 상태를 공통 부모로 올리기",
+        "answer": "단일 state 소유자",
+        "explanation": "서로 맞춰야 하는 상태는 공통 부모가 소유할 수 있어요."
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "prompt": "커스텀 Hook 이름과 호출 규칙 지키기",
+      "instructions": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function useOnlineStatus() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    function update() { setOnline(navigator.onLine); }\n    window.addEventListener(\"online\", update);\n    window.addEventListener(\"offline\", update);\n    return () => { window.removeEventListener(\"online\", update); window.removeEventListener(\"offline\", update); };\n  }, []);\n  return online;\n}",
+      "initialSource": "function onlineStatus() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    function update() { setOnline(navigator.onLine); }\n    window.addEventListener(\"online\", update);\n    window.addEventListener(\"offline\", update);\n    return () => { window.removeEventListener(\"online\", update); window.removeEventListener(\"offline\", update); };\n  }, []);\n  return online;\n}",
+      "referenceSource": "function useOnlineStatus() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    function update() { setOnline(navigator.onLine); }\n    window.addEventListener(\"online\", update);\n    window.addEventListener(\"offline\", update);\n    return () => { window.removeEventListener(\"online\", update); window.removeEventListener(\"offline\", update); };\n  }, []);\n  return online;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "컴포넌트에서 useOnlineStatus() 호출",
+        "expected": "온라인 상태"
+      },
+      "examples": "function useOnlineStatus() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    function update() { setOnline(navigator.onLine); }\n    window.addEventListener(\"online\", update);\n    window.addEventListener(\"offline\", update);\n    return () => { window.removeEventListener(\"online\", update); window.removeEventListener(\"offline\", update); };\n  }, []);\n  return online;\n}",
+      "blocks": [
+        {
+          "blockId": "repair-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "커스텀 Hook 이름과 호출 규칙 지키기",
+            "answer": "온라인 상태",
+            "explanation": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "화면이 기억할 상태와 바꾸는 함수를 선언합니다.",
+          "why": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "커스텀 Hook 이름과 호출 규칙 지키기",
+            "answer": "온라인 상태",
+            "explanation": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "React 바깥의 시스템과 동기화할 작업을 등록합니다.",
+          "why": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "커스텀 Hook 이름과 호출 규칙 지키기",
+            "answer": "온라인 상태",
+            "explanation": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "커스텀 Hook 이름과 호출 규칙 지키기",
+            "answer": "온라인 상태",
+            "explanation": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "커스텀 Hook 이름과 호출 규칙 지키기",
+            "answer": "온라인 상태",
+            "explanation": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "커스텀 Hook 이름과 호출 규칙 지키기",
+            "answer": "온라인 상태",
+            "explanation": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-7",
+          "sourceRange": {
+            "startLine": 7,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "외부 연결이나 구독을 정리하는 함수를 반환합니다.",
+          "why": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "커스텀 Hook 이름과 호출 규칙 지키기",
+            "answer": "온라인 상태",
+            "explanation": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-8",
+          "sourceRange": {
+            "startLine": 8,
+            "endLine": 8
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "커스텀 Hook 이름과 호출 규칙 지키기",
+            "answer": "온라인 상태",
+            "explanation": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-9",
+          "sourceRange": {
+            "startLine": 9,
+            "endLine": 9
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "커스텀 Hook 이름과 호출 규칙 지키기",
+            "answer": "온라인 상태",
+            "explanation": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-10",
+          "sourceRange": {
+            "startLine": 10,
+            "endLine": 10
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "커스텀 Hook 이름과 호출 규칙 지키기",
+            "answer": "온라인 상태",
+            "explanation": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function useOnlineStatus() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    function update() { setOnline(navigator.onLine); }\n    window.addEventListener(\"online\", update);\n    window.addEventListener(\"offline\", update);\n    return () => { window.removeEventListener(\"online\", update); window.removeEventListener(\"offline\", update); };\n  }, []);\n  return online;\n}"
+      ],
+      "exampleSource": "function useOnlineStatus() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    function update() { setOnline(navigator.onLine); }\n    window.addEventListener(\"online\", update);\n    window.addEventListener(\"offline\", update);\n    return () => { window.removeEventListener(\"online\", update); window.removeEventListener(\"offline\", update); };\n  }, []);\n  return online;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/thinking-in-react",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-state-sharing-repair-b",
+        "lessonId": "recovery-react-state-sharing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-repair-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function useOnlineStatus() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    function update() { setOnline(navigator.onLine); }\n    window.addEventListener(\"online\", update);\n    window.addEventListener(\"offline\", update);\n    return () => { window.removeEventListener(\"online\", update); window.removeEventListener(\"offline\", update); };\n  }, []);\n  return online;\n}",
+          "exampleUrl": "https://react.dev/learn/thinking-in-react"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-state-sharing-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-repair-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "function onlineStatus() {\n  const [online, setOnline] = useState(navigator.onLine);\n  useEffect(() => {\n    function update() { setOnline(navigator.onLine); }\n    window.addEventListener(\"online\", update);\n    window.addEventListener(\"offline\", update);\n    return () => { window.removeEventListener(\"online\", update); window.removeEventListener(\"offline\", update); };\n  }, []);\n  return online;\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "커스텀 Hook 이름과 호출 규칙 지키기",
+        "answer": "온라인 상태",
+        "explanation": "커스텀 Hook은 상태 로직을 공유하며 이름은 use로 시작해요."
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "prompt": "복잡한 폼 상태를 reducer로 갱신하기",
+      "instructions": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function reducer(state, action) {\n  switch (action.type) {\n    case \"name\": return { ...state, name: action.value };\n    case \"reset\": return { name: \"\", email: \"\" };\n    default: return state;\n  }\n}",
+      "initialSource": "",
+      "referenceSource": "function reducer(state, action) {\n  switch (action.type) {\n    case \"name\": return { ...state, name: action.value };\n    case \"reset\": return { name: \"\", email: \"\" };\n    default: return state;\n  }\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "name action 뒤에도 email 보존",
+        "expected": "부분 갱신"
+      },
+      "examples": "function reducer(state, action) {\n  switch (action.type) {\n    case \"name\": return { ...state, name: action.value };\n    case \"reset\": return { name: \"\", email: \"\" };\n    default: return state;\n  }\n}",
+      "blocks": [
+        {
+          "blockId": "transfer-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복잡한 폼 상태를 reducer로 갱신하기",
+            "answer": "부분 갱신",
+            "explanation": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복잡한 폼 상태를 reducer로 갱신하기",
+            "answer": "부분 갱신",
+            "explanation": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복잡한 폼 상태를 reducer로 갱신하기",
+            "answer": "부분 갱신",
+            "explanation": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복잡한 폼 상태를 reducer로 갱신하기",
+            "answer": "부분 갱신",
+            "explanation": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복잡한 폼 상태를 reducer로 갱신하기",
+            "answer": "부분 갱신",
+            "explanation": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복잡한 폼 상태를 reducer로 갱신하기",
+            "answer": "부분 갱신",
+            "explanation": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-7",
+          "sourceRange": {
+            "startLine": 7,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복잡한 폼 상태를 reducer로 갱신하기",
+            "answer": "부분 갱신",
+            "explanation": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function reducer(state, action) {\n  switch (action.type) {\n    case \"name\": return { ...state, name: action.value };\n    case \"reset\": return { name: \"\", email: \"\" };\n    default: return state;\n  }\n}"
+      ],
+      "exampleSource": "function reducer(state, action) {\n  switch (action.type) {\n    case \"name\": return { ...state, name: action.value };\n    case \"reset\": return { name: \"\", email: \"\" };\n    default: return state;\n  }\n}",
+      "exampleSourceUrl": "https://react.dev/learn/thinking-in-react",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-state-sharing-transfer-a",
+        "lessonId": "recovery-react-state-sharing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-transfer-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function reducer(state, action) {\n  switch (action.type) {\n    case \"name\": return { ...state, name: action.value };\n    case \"reset\": return { name: \"\", email: \"\" };\n    default: return state;\n  }\n}",
+          "exampleUrl": "https://react.dev/learn/thinking-in-react"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-state-sharing-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-transfer-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복잡한 폼 상태를 reducer로 갱신하기",
+        "answer": "부분 갱신",
+        "explanation": "상태 전이가 여러 종류면 action 이름과 reducer로 변화 규칙을 읽기 쉽게 만들어요."
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "prompt": "테마 Context 제공하기",
+      "instructions": "React 19에서는 Context를 Provider로 JSX에 놓을 수 있어요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function App() {\n  const [theme, setTheme] = useState(\"light\");\n  return <ThemeContext value={theme}><Page /></ThemeContext>;\n}",
+      "initialSource": "",
+      "referenceSource": "function App() {\n  const [theme, setTheme] = useState(\"light\");\n  return <ThemeContext value={theme}><Page /></ThemeContext>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "Page 안의 하위 컴포넌트가 theme 사용",
+        "expected": "하위에서 읽기"
+      },
+      "examples": "function App() {\n  const [theme, setTheme] = useState(\"light\");\n  return <ThemeContext value={theme}><Page /></ThemeContext>;\n}",
+      "blocks": [
+        {
+          "blockId": "transfer-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "React 19에서는 Context를 Provider로 JSX에 놓을 수 있어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "테마 Context 제공하기",
+            "answer": "하위에서 읽기",
+            "explanation": "React 19에서는 Context를 Provider로 JSX에 놓을 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "화면이 기억할 상태와 바꾸는 함수를 선언합니다.",
+          "why": "React 19에서는 Context를 Provider로 JSX에 놓을 수 있어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "테마 Context 제공하기",
+            "answer": "하위에서 읽기",
+            "explanation": "React 19에서는 Context를 Provider로 JSX에 놓을 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "React 19에서는 Context를 Provider로 JSX에 놓을 수 있어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "테마 Context 제공하기",
+            "answer": "하위에서 읽기",
+            "explanation": "React 19에서는 Context를 Provider로 JSX에 놓을 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "React 19에서는 Context를 Provider로 JSX에 놓을 수 있어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "테마 Context 제공하기",
+            "answer": "하위에서 읽기",
+            "explanation": "React 19에서는 Context를 Provider로 JSX에 놓을 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "React 19에서는 Context를 Provider로 JSX에 놓을 수 있어요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function App() {\n  const [theme, setTheme] = useState(\"light\");\n  return <ThemeContext value={theme}><Page /></ThemeContext>;\n}"
+      ],
+      "exampleSource": "function App() {\n  const [theme, setTheme] = useState(\"light\");\n  return <ThemeContext value={theme}><Page /></ThemeContext>;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/thinking-in-react",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-state-sharing-transfer-b",
+        "lessonId": "recovery-react-state-sharing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-transfer-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function App() {\n  const [theme, setTheme] = useState(\"light\");\n  return <ThemeContext value={theme}><Page /></ThemeContext>;\n}",
+          "exampleUrl": "https://react.dev/learn/thinking-in-react"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-state-sharing-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-transfer-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "테마 Context 제공하기",
+        "answer": "하위에서 읽기",
+        "explanation": "React 19에서는 Context를 Provider로 JSX에 놓을 수 있어요."
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "prompt": "복습: 로컬 상태와 공유 상태 경계 정하기",
+      "instructions": "state는 해당 값을 읽고 바꾸는 컴포넌트들의 공통 부모에 두는 것이 출발점이에요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function Page() {\n  const [selectedId, setSelectedId] = useState(null);\n  return <><List selectedId={selectedId} onSelect={setSelectedId} /><Details id={selectedId} /></>;\n}",
+      "initialSource": "",
+      "referenceSource": "function Page() {\n  const [selectedId, setSelectedId] = useState(null);\n  return <><List selectedId={selectedId} onSelect={setSelectedId} /><Details id={selectedId} /></>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "목록과 상세 화면의 선택 항목 일치",
+        "expected": "공유 선택 상태"
+      },
+      "examples": "function Page() {\n  const [selectedId, setSelectedId] = useState(null);\n  return <><List selectedId={selectedId} onSelect={setSelectedId} /><Details id={selectedId} /></>;\n}",
+      "blocks": [
+        {
+          "blockId": "review-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "state는 해당 값을 읽고 바꾸는 컴포넌트들의 공통 부모에 두는 것이 출발점이에요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 로컬 상태와 공유 상태 경계 정하기",
+            "answer": "공유 선택 상태",
+            "explanation": "state는 해당 값을 읽고 바꾸는 컴포넌트들의 공통 부모에 두는 것이 출발점이에요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "화면이 기억할 상태와 바꾸는 함수를 선언합니다.",
+          "why": "state는 해당 값을 읽고 바꾸는 컴포넌트들의 공통 부모에 두는 것이 출발점이에요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 로컬 상태와 공유 상태 경계 정하기",
+            "answer": "공유 선택 상태",
+            "explanation": "state는 해당 값을 읽고 바꾸는 컴포넌트들의 공통 부모에 두는 것이 출발점이에요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "state는 해당 값을 읽고 바꾸는 컴포넌트들의 공통 부모에 두는 것이 출발점이에요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 로컬 상태와 공유 상태 경계 정하기",
+            "answer": "공유 선택 상태",
+            "explanation": "state는 해당 값을 읽고 바꾸는 컴포넌트들의 공통 부모에 두는 것이 출발점이에요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "state는 해당 값을 읽고 바꾸는 컴포넌트들의 공통 부모에 두는 것이 출발점이에요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 로컬 상태와 공유 상태 경계 정하기",
+            "answer": "공유 선택 상태",
+            "explanation": "state는 해당 값을 읽고 바꾸는 컴포넌트들의 공통 부모에 두는 것이 출발점이에요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "state는 해당 값을 읽고 바꾸는 컴포넌트들의 공통 부모에 두는 것이 출발점이에요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function Page() {\n  const [selectedId, setSelectedId] = useState(null);\n  return <><List selectedId={selectedId} onSelect={setSelectedId} /><Details id={selectedId} /></>;\n}"
+      ],
+      "exampleSource": "function Page() {\n  const [selectedId, setSelectedId] = useState(null);\n  return <><List selectedId={selectedId} onSelect={setSelectedId} /><Details id={selectedId} /></>;\n}",
+      "exampleSourceUrl": "https://react.dev/learn/thinking-in-react",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-state-sharing-review-a",
+        "lessonId": "recovery-react-state-sharing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-review-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function Page() {\n  const [selectedId, setSelectedId] = useState(null);\n  return <><List selectedId={selectedId} onSelect={setSelectedId} /><Details id={selectedId} /></>;\n}",
+          "exampleUrl": "https://react.dev/learn/thinking-in-react"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-state-sharing-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-review-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 로컬 상태와 공유 상태 경계 정하기",
+        "answer": "공유 선택 상태",
+        "explanation": "state는 해당 값을 읽고 바꾸는 컴포넌트들의 공통 부모에 두는 것이 출발점이에요."
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "prompt": "복습: 반복 로직을 커스텀 Hook으로 묶기",
+      "instructions": "커스텀 Hook은 컴포넌트 UI가 아닌 React 상태 로직을 공유해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function useToggle(initial = false) {\n  const [value, setValue] = useState(initial);\n  const toggle = () => setValue(current => !current);\n  return [value, toggle];\n}",
+      "initialSource": "",
+      "referenceSource": "function useToggle(initial = false) {\n  const [value, setValue] = useState(initial);\n  const toggle = () => setValue(current => !current);\n  return [value, toggle];\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "두 컴포넌트에서 열기/닫기 동작 재사용",
+        "expected": "상태 로직 재사용"
+      },
+      "examples": "function useToggle(initial = false) {\n  const [value, setValue] = useState(initial);\n  const toggle = () => setValue(current => !current);\n  return [value, toggle];\n}",
+      "blocks": [
+        {
+          "blockId": "review-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "커스텀 Hook은 컴포넌트 UI가 아닌 React 상태 로직을 공유해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 반복 로직을 커스텀 Hook으로 묶기",
+            "answer": "상태 로직 재사용",
+            "explanation": "커스텀 Hook은 컴포넌트 UI가 아닌 React 상태 로직을 공유해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "화면이 기억할 상태와 바꾸는 함수를 선언합니다.",
+          "why": "커스텀 Hook은 컴포넌트 UI가 아닌 React 상태 로직을 공유해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 반복 로직을 커스텀 Hook으로 묶기",
+            "answer": "상태 로직 재사용",
+            "explanation": "커스텀 Hook은 컴포넌트 UI가 아닌 React 상태 로직을 공유해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "커스텀 Hook은 컴포넌트 UI가 아닌 React 상태 로직을 공유해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 반복 로직을 커스텀 Hook으로 묶기",
+            "answer": "상태 로직 재사용",
+            "explanation": "커스텀 Hook은 컴포넌트 UI가 아닌 React 상태 로직을 공유해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "커스텀 Hook은 컴포넌트 UI가 아닌 React 상태 로직을 공유해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 반복 로직을 커스텀 Hook으로 묶기",
+            "answer": "상태 로직 재사용",
+            "explanation": "커스텀 Hook은 컴포넌트 UI가 아닌 React 상태 로직을 공유해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.state-sharing"
+          ],
+          "meaning": "컴포넌트 사이 상태의 소유자와 재사용 경계에 필요한 값을 연결합니다.",
+          "why": "커스텀 Hook은 컴포넌트 UI가 아닌 React 상태 로직을 공유해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 반복 로직을 커스텀 Hook으로 묶기",
+            "answer": "상태 로직 재사용",
+            "explanation": "커스텀 Hook은 컴포넌트 UI가 아닌 React 상태 로직을 공유해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "커스텀 Hook은 컴포넌트 UI가 아닌 React 상태 로직을 공유해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function useToggle(initial = false) {\n  const [value, setValue] = useState(initial);\n  const toggle = () => setValue(current => !current);\n  return [value, toggle];\n}"
+      ],
+      "exampleSource": "function useToggle(initial = false) {\n  const [value, setValue] = useState(initial);\n  const toggle = () => setValue(current => !current);\n  return [value, toggle];\n}",
+      "exampleSourceUrl": "https://react.dev/learn/thinking-in-react",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-state-sharing-review-b",
+        "lessonId": "recovery-react-state-sharing",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-review-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function useToggle(initial = false) {\n  const [value, setValue] = useState(initial);\n  const toggle = () => setValue(current => !current);\n  return [value, toggle];\n}",
+          "exampleUrl": "https://react.dev/learn/thinking-in-react"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-state-sharing-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-state-sharing-review-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 반복 로직을 커스텀 Hook으로 묶기",
+        "answer": "상태 로직 재사용",
+        "explanation": "커스텀 Hook은 컴포넌트 UI가 아닌 React 상태 로직을 공유해요."
+      }
+    }
+  ],
+  "officialSource": {
+    "title": "React 공식 문서",
+    "url": "https://react.dev/learn/thinking-in-react",
+    "license": "CC BY 4.0"
+  }
+}

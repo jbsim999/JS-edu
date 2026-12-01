@@ -136,6 +136,74 @@ const legacyGlossary = Object.freeze([
     "공유해야 할 동작과 각 인스턴스의 가변 데이터를 구분해야 합니다. 상속이 항상 합성보다 적합하지는 않습니다.", ["classes", "prototypes"], "sec-super-keyword", ["extends", "super", "클래스 상속", "상위 클래스"]),
 ]);
 
+const beginnerSource = Object.freeze({
+  title: "MDN · JavaScript 첫걸음",
+  url: "https://developer.mozilla.org/ko/docs/Learn_web_development/Core/Scripting/What_is_JavaScript",
+});
+
+function beginnerTerm(id, name, english, summary, definition, example, misconception, lessons, aliases = []) {
+  return Object.freeze({
+    id, name, english, summary, definition, example, misconception, lessons,
+    contentRevision: "beginner-1", scope: "beginner-concept", aliases: [name, english, ...aliases], source: beginnerSource,
+  });
+}
+
+// 본문 첫 등장 도움말용 기초 낱말이다. 정밀한 명세 용어보다 먼저 읽을 수
+// 있도록 아주 짧게 설명하고, 상세 화면에서는 기존 용어집과 같은 구조를 쓴다.
+const beginnerGlossary = Object.freeze([
+  beginnerTerm("beginner-code", "코드", "Code", "컴퓨터에게 시킬 일을 글로 적은 것입니다.",
+    "JavaScript 코드는 컴퓨터가 따라 할 일을 정해진 문법으로 적은 글입니다. 코드를 적기만 한 것과 실제로 실행한 것은 다릅니다.",
+    'console.log("안녕");\n// 화면의 실행 버튼을 눌러야 동작한다.',
+    "코드는 설명서와 비슷합니다. 적혀 있다고 저절로 실행되지는 않습니다.", ["language-host-boundaries"], ["소스 코드"]),
+  beginnerTerm("beginner-execution", "실행", "Execution", "적어 둔 코드를 컴퓨터가 실제로 따라 하는 것입니다.",
+    "실행하면 JavaScript 엔진이 코드를 읽고 계산하거나 화면을 바꾸는 일을 합니다. 실행 전의 코드와 실행해서 나온 결과는 구분해서 봅니다.",
+    'const answer = 1 + 2;\nconsole.log(answer); // 실행 결과: 3',
+    "코드를 읽어 본 것만으로 실제 실행 결과를 모두 확인한 것은 아닙니다.", ["language-host-boundaries", "behavior-tests-and-debugging"], ["실행하다", "실행하는"]),
+  beginnerTerm("beginner-environment", "실행 환경", "Runtime environment", "코드가 움직이는 장소와 그곳에서 쓸 수 있는 기능의 묶음입니다.",
+    "같은 JavaScript라도 브라우저에서 실행할 때와 Node.js에서 실행할 때 쓸 수 있는 기능이 다릅니다. 그래서 코드가 어디에서 실행되는지 먼저 확인합니다.",
+    '// 브라우저에는 document가 있다.\n// Node.js에는 node:fs가 있다.',
+    "JavaScript 문법이 같아도 모든 환경에서 같은 기능을 제공하는 것은 아닙니다.", ["language-host-boundaries", "host-scheduling-and-event-loops"], ["환경", "런타임", "runtime"]),
+  beginnerTerm("beginner-browser", "브라우저", "Web browser", "웹사이트를 열고 화면에 보여주는 프로그램입니다.",
+    "Chrome, Safari, Firefox 같은 프로그램을 브라우저라고 합니다. 브라우저는 HTML로 화면을 만들고 JavaScript가 화면과 상호작용할 기능을 제공합니다.",
+    'document.querySelector("h1");\n// 현재 웹 화면의 h1을 찾는다.',
+    "브라우저와 JavaScript는 같은 것이 아닙니다. 브라우저가 JavaScript를 실행할 장소를 제공합니다.", ["language-host-boundaries", "browser-dom-and-rendering"], ["웹 브라우저", "Chrome", "Safari"]),
+  beginnerTerm("beginner-variable", "변수", "Variable", "값을 다시 쓰기 쉽도록 이름을 붙여 둔 것입니다.",
+    "`let`이나 `const` 뒤에 이름을 적고 값을 연결합니다. 그 이름을 사용하면 같은 값을 다시 적지 않고 읽을 수 있습니다.",
+    'const name = "민수";\nconsole.log(name); // 민수',
+    "변수는 값을 담은 눈에 보이는 상자라기보다 이름과 값을 연결한 것으로 이해하면 좋습니다.", ["values-and-types", "bindings-and-closures"], ["variable"]),
+  beginnerTerm("beginner-function", "함수", "Function", "여러 일을 하나로 묶어 필요할 때 부르는 코드입니다.",
+    "함수에 이름을 붙여 두면 같은 일을 여러 번 사용할 수 있습니다. 괄호를 붙여 호출하면 함수 안의 코드가 실행됩니다.",
+    'function greet(name) {\n  return `안녕, ${name}`;\n}\ngreet("민수");',
+    "함수를 만들기만 한 것과 `greet()`처럼 호출한 것은 다릅니다.", ["function-parameters-and-contracts", "higher-order-functions"], ["function", "메서드"]),
+  beginnerTerm("beginner-object", "객체", "Object", "서로 관련된 값을 이름표와 함께 묶은 값입니다.",
+    "객체는 중괄호 안에 `이름: 값` 모양으로 정보를 모읍니다. 점 뒤에 이름을 적으면 필요한 값을 읽을 수 있습니다.",
+    'const user = { name: "민수", age: 10 };\nuser.name; // "민수"',
+    "객체를 다른 변수에 넣을 때 내용 전체가 항상 새로 복사되는 것은 아닙니다.", ["values-and-types", "references-mutation-and-copy"], ["object"]),
+  beginnerTerm("beginner-array", "배열", "Array", "여러 값을 순서대로 모아 둔 목록입니다.",
+    "배열은 대괄호로 만들고 첫 번째 값부터 0, 1, 2 순서의 번호로 찾습니다.",
+    'const fruits = ["사과", "배"];\nfruits[0]; // "사과"',
+    "첫 번째 값의 번호는 1이 아니라 0입니다.", ["array-pipelines-and-sorting", "values-and-types"], ["array", "목록"]),
+  beginnerTerm("beginner-input", "입력", "Input", "코드가 일을 시작할 때 받는 값입니다.",
+    "함수를 호출할 때 괄호 안에 넣는 값이나 사용자가 입력 칸에 적은 글처럼, 처리할 대상으로 들어오는 값을 입력이라고 합니다.",
+    'function double(number) { return number * 2; }\ndouble(3); // 입력은 3',
+    "입력은 키보드로 적는 글만 뜻하지 않습니다. 다른 함수나 파일에서 받은 값도 입력이 될 수 있습니다.", ["function-parameters-and-contracts", "browser-forms-and-input"], ["input"]),
+  beginnerTerm("beginner-output", "출력", "Output", "코드가 일을 마친 뒤 밖으로 보여 주거나 돌려주는 결과입니다.",
+    "함수의 반환값, 콘솔에 표시한 글, 화면에 그린 내용처럼 코드가 만든 결과를 출력이라고 부릅니다.",
+    'function double(number) { return number * 2; }\ndouble(3); // 출력은 6',
+    "`console.log`에 보인 값과 함수가 `return`으로 돌려준 값은 서로 다를 수 있습니다.", ["function-parameters-and-contracts", "behavior-tests-and-debugging"], ["output", "결과"]),
+  beginnerTerm("beginner-api", "API", "Application Programming Interface", "이미 준비된 기능을 약속된 방법으로 사용하는 창구입니다.",
+    "API가 정한 이름과 입력 방법을 따르면 브라우저, Node.js, 다른 프로그램의 기능을 사용할 수 있습니다.",
+    'fetch("/products");\n// fetch API에 주소를 입력으로 전달한다.',
+    "API는 인터넷 서버만 뜻하지 않습니다. `document`나 `node:fs`처럼 실행 환경이 주는 기능도 API입니다.", ["language-host-boundaries", "browser-fetch-and-http"], ["에이피아이"]),
+]);
+
+export const beginnerTermTriggers = Object.freeze([
+  ["beginner-execution", ["실행"]], ["beginner-environment", ["실행 환경", "환경", "런타임"]],
+  ["beginner-browser", ["브라우저"]], ["beginner-variable", ["변수"]], ["beginner-function", ["함수"]],
+  ["beginner-object", ["객체"]], ["beginner-array", ["배열"]], ["beginner-input", ["입력"]],
+  ["beginner-output", ["출력"]], ["beginner-api", ["API"]], ["beginner-code", ["코드"]],
+].map(([id, triggers]) => Object.freeze({ id, triggers: Object.freeze(triggers) })));
+
 const currentLessonLinks = {
   "primitive": [
     "values-and-types",
@@ -265,7 +333,7 @@ const currentLessonLinks = {
   ]
 };
 
-export const glossary = Object.freeze([...legacyGlossary.map(item => Object.freeze({ ...item, lessons: Object.freeze(currentLessonLinks[item.id] ?? item.lessons) })), ...expandedGlossary]);
+export const glossary = Object.freeze([...beginnerGlossary, ...legacyGlossary.map(item => Object.freeze({ ...item, lessons: Object.freeze(currentLessonLinks[item.id] ?? item.lessons) })), ...expandedGlossary]);
 
 export function normalizeSearch(value) {
   return value.normalize("NFKC").toLocaleLowerCase("en-US").trim().replace(/\s+/gu, " ");

@@ -1,0 +1,1745 @@
+{
+  "id": "recovery-local-storage",
+  "revision": "2",
+  "title": "새로고침 뒤에도 저장하기",
+  "conceptIds": [
+    "app.local-storage"
+  ],
+  "prerequisites": [
+    "recovery-list-actions"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "conceptIds": [
+        "app.local-storage"
+      ],
+      "prompt": "객체를 문자열로 바꿔 저장하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 객체를 문자열로 바꿔 저장하기 코드를 완성하세요.",
+      "source": "localStorage.setItem(key, JSON.stringify(value));\nreturn localStorage.getItem(key);",
+      "initialSource": "",
+      "referenceSource": "localStorage.setItem(key, JSON.stringify(value));\nreturn localStorage.getItem(key);",
+      "invocation": {
+        "signature": "solve(key, value)",
+        "inputsDescription": "key: 실습용 저장 이름, items/value: 저장할 데이터",
+        "call": "solve(\"lesson-item\", {text:\"읽기\"})",
+        "expected": "{\"text\":\"읽기\"}",
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"item\";const result=submission.solve(key,{text:\"읽기\"});observe({result,saved:localStorage.getItem(key)});",
+          "expected": {
+            "result": "{\"text\":\"읽기\"}",
+            "saved": "{\"text\":\"읽기\"}"
+          }
+        }
+      },
+      "examples": "function solve(key, value) {\nlocalStorage.setItem(key, JSON.stringify(value));\nreturn localStorage.getItem(key);\n}\nsolve(\"lesson-item\", {text:\"읽기\"}) → \"{\\\"text\\\":\\\"읽기\\\"}\"",
+      "blocks": [
+        {
+          "blockId": "predict-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "객체를 저장할 수 있는 문자열로 바꿉니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "객체를 문자열로 바꿔 저장하기",
+            "answer": "\"{\\\"text\\\":\\\"읽기\\\"}\"",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"item\";const result=submission.solve(key,{text:\"읽기\"});observe({result,saved:localStorage.getItem(key)});",
+              "expected": {
+                "result": "{\"text\":\"읽기\"}",
+                "saved": "{\"text\":\"읽기\"}"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "브라우저에 값을 저장하거나 읽습니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "객체를 문자열로 바꿔 저장하기",
+            "answer": "\"{\\\"text\\\":\\\"읽기\\\"}\"",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"item\";const result=submission.solve(key,{text:\"읽기\"});observe({result,saved:localStorage.getItem(key)});",
+              "expected": {
+                "result": "{\"text\":\"읽기\"}",
+                "saved": "{\"text\":\"읽기\"}"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "localStorage.setItem(key, JSON.stringify(value));\nreturn localStorage.getItem(key);"
+      ],
+      "exercise": {
+        "id": "recovery-local-storage-predict-a",
+        "lessonId": "recovery-local-storage",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-predict-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "key",
+            "value"
+          ],
+          "async": false,
+          "runProbe": "const key=context.storagePrefix+\"item\";const result=submission.solve(key,{text:\"읽기\"});observe({result,saved:localStorage.getItem(key)});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Storage.prototype.getItem",
+          "Storage.prototype.setItem"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-local-storage-predict-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-predict-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "객체를 문자열로 바꿔 저장하기",
+            "probe": "const key=context.storagePrefix+\"item\";const result=submission.solve(key,{text:\"읽기\"});observe({result,saved:localStorage.getItem(key)});",
+            "expected": {
+              "result": "{\"text\":\"읽기\"}",
+              "saved": "{\"text\":\"읽기\"}"
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "객체를 문자열로 바꿔 저장하기",
+        "answer": "\"{\\\"text\\\":\\\"읽기\\\"}\"",
+        "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"item\";const result=submission.solve(key,{text:\"읽기\"});observe({result,saved:localStorage.getItem(key)});",
+          "expected": {
+            "result": "{\"text\":\"읽기\"}",
+            "saved": "{\"text\":\"읽기\"}"
+          }
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "conceptIds": [
+        "app.local-storage"
+      ],
+      "prompt": "저장 문자열을 객체로 읽기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 저장 문자열을 객체로 읽기 코드를 완성하세요.",
+      "source": "const saved = localStorage.getItem(key);\nif (saved === null) return null;\nreturn JSON.parse(saved);",
+      "initialSource": "",
+      "referenceSource": "const saved = localStorage.getItem(key);\nif (saved === null) return null;\nreturn JSON.parse(saved);",
+      "invocation": {
+        "signature": "solve(key)",
+        "inputsDescription": "key: 실습용 저장 이름, items/value: 저장할 데이터",
+        "call": "solve(\"lesson-item\")",
+        "expected": {
+          "text": "산책"
+        },
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"item\";localStorage.setItem(key,JSON.stringify({text:\"산책\"}));observe(submission.solve(key));",
+          "expected": {
+            "text": "산책"
+          }
+        }
+      },
+      "examples": "function solve(key) {\nconst saved = localStorage.getItem(key);\nif (saved === null) return null;\nreturn JSON.parse(saved);\n}\nsolve(\"lesson-item\") → {\"text\":\"산책\"}",
+      "blocks": [
+        {
+          "blockId": "predict-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "브라우저에 값을 저장하거나 읽습니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "저장 문자열을 객체로 읽기",
+            "answer": "{\"text\":\"산책\"}",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"item\";localStorage.setItem(key,JSON.stringify({text:\"산책\"}));observe(submission.solve(key));",
+              "expected": {
+                "text": "산책"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "저장 문자열을 객체로 읽기",
+            "answer": "{\"text\":\"산책\"}",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"item\";localStorage.setItem(key,JSON.stringify({text:\"산책\"}));observe(submission.solve(key));",
+              "expected": {
+                "text": "산책"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "문자열을 다시 JavaScript 값으로 읽습니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "저장 문자열을 객체로 읽기",
+            "answer": "{\"text\":\"산책\"}",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"item\";localStorage.setItem(key,JSON.stringify({text:\"산책\"}));observe(submission.solve(key));",
+              "expected": {
+                "text": "산책"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const saved = localStorage.getItem(key);\nif (saved === null) return null;\nreturn JSON.parse(saved);"
+      ],
+      "exercise": {
+        "id": "recovery-local-storage-predict-b",
+        "lessonId": "recovery-local-storage",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-predict-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "key"
+          ],
+          "async": false,
+          "runProbe": "const key=context.storagePrefix+\"item\";localStorage.setItem(key,JSON.stringify({text:\"산책\"}));observe(submission.solve(key));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Storage.prototype.getItem",
+          "Storage.prototype.setItem"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-local-storage-predict-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-predict-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "저장 문자열을 객체로 읽기",
+            "probe": "const key=context.storagePrefix+\"item\";localStorage.setItem(key,JSON.stringify({text:\"산책\"}));observe(submission.solve(key));",
+            "expected": {
+              "text": "산책"
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "저장 문자열을 객체로 읽기",
+        "answer": "{\"text\":\"산책\"}",
+        "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"item\";localStorage.setItem(key,JSON.stringify({text:\"산책\"}));observe(submission.solve(key));",
+          "expected": {
+            "text": "산책"
+          }
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "conceptIds": [
+        "app.local-storage"
+      ],
+      "prompt": "저장값이 없을 때 빈 목록 주기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 저장값이 없을 때 빈 목록 주기 코드를 완성하세요.",
+      "source": "const saved = localStorage.getItem(key);\nif (saved === null) return [];\nreturn JSON.parse(saved);",
+      "initialSource": "",
+      "referenceSource": "const saved = localStorage.getItem(key);\nif (saved === null) return [];\nreturn JSON.parse(saved);",
+      "invocation": {
+        "signature": "solve(key)",
+        "inputsDescription": "key: 실습용 저장 이름, items/value: 저장할 데이터",
+        "call": "solve(\"missing\")",
+        "expected": [],
+        "observation": {
+          "probe": "observe(submission.solve(context.storagePrefix+\"missing\"));",
+          "expected": []
+        }
+      },
+      "examples": "function solve(key) {\nconst saved = localStorage.getItem(key);\nif (saved === null) return [];\nreturn JSON.parse(saved);\n}\nsolve(\"missing\") → []",
+      "blocks": [
+        {
+          "blockId": "guided-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "브라우저에 값을 저장하거나 읽습니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "저장값이 없을 때 빈 목록 주기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "observe(submission.solve(context.storagePrefix+\"missing\"));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "저장값이 없을 때 빈 목록 주기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "observe(submission.solve(context.storagePrefix+\"missing\"));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "문자열을 다시 JavaScript 값으로 읽습니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "저장값이 없을 때 빈 목록 주기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "observe(submission.solve(context.storagePrefix+\"missing\"));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const saved = localStorage.getItem(key);\nif (saved === null) return [];\nreturn JSON.parse(saved);"
+      ],
+      "exercise": {
+        "id": "recovery-local-storage-guided-a",
+        "lessonId": "recovery-local-storage",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-guided-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "key"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(context.storagePrefix+\"missing\"));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Storage.prototype.getItem",
+          "Storage.prototype.setItem"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-local-storage-guided-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-guided-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "저장값이 없을 때 빈 목록 주기",
+            "probe": "observe(submission.solve(context.storagePrefix+\"missing\"));",
+            "expected": []
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "저장값이 없을 때 빈 목록 주기",
+        "answer": "[]",
+        "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "observation": {
+          "probe": "observe(submission.solve(context.storagePrefix+\"missing\"));",
+          "expected": []
+        }
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "conceptIds": [
+        "app.local-storage"
+      ],
+      "prompt": "목록을 JSON 문자열로 저장하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 목록을 JSON 문자열로 저장하기 코드를 완성하세요.",
+      "source": "localStorage.setItem(key, JSON.stringify(items));\nreturn JSON.parse(localStorage.getItem(key));",
+      "initialSource": "",
+      "referenceSource": "localStorage.setItem(key, JSON.stringify(items));\nreturn JSON.parse(localStorage.getItem(key));",
+      "invocation": {
+        "signature": "solve(key, items)",
+        "inputsDescription": "key: 실습용 저장 이름, items/value: 저장할 데이터",
+        "call": "solve(\"lesson-tasks\", [{text:\"복습\"}])",
+        "expected": [
+          {
+            "text": "복습"
+          }
+        ],
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{text:\"복습\"}]));",
+          "expected": [
+            {
+              "text": "복습"
+            }
+          ]
+        }
+      },
+      "examples": "function solve(key, items) {\nlocalStorage.setItem(key, JSON.stringify(items));\nreturn JSON.parse(localStorage.getItem(key));\n}\nsolve(\"lesson-tasks\", [{text:\"복습\"}]) → [{\"text\":\"복습\"}]",
+      "blocks": [
+        {
+          "blockId": "guided-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "객체를 저장할 수 있는 문자열로 바꿉니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "목록을 JSON 문자열로 저장하기",
+            "answer": "[{\"text\":\"복습\"}]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{text:\"복습\"}]));",
+              "expected": [
+                {
+                  "text": "복습"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "문자열을 다시 JavaScript 값으로 읽습니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "목록을 JSON 문자열로 저장하기",
+            "answer": "[{\"text\":\"복습\"}]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{text:\"복습\"}]));",
+              "expected": [
+                {
+                  "text": "복습"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "localStorage.setItem(key, JSON.stringify(items));\nreturn JSON.parse(localStorage.getItem(key));"
+      ],
+      "exercise": {
+        "id": "recovery-local-storage-guided-b",
+        "lessonId": "recovery-local-storage",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-guided-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "key",
+            "items"
+          ],
+          "async": false,
+          "runProbe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{text:\"복습\"}]));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Storage.prototype.getItem",
+          "Storage.prototype.setItem"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-local-storage-guided-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-guided-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "목록을 JSON 문자열로 저장하기",
+            "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{text:\"복습\"}]));",
+            "expected": [
+              {
+                "text": "복습"
+              }
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "목록을 JSON 문자열로 저장하기",
+        "answer": "[{\"text\":\"복습\"}]",
+        "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{text:\"복습\"}]));",
+          "expected": [
+            {
+              "text": "복습"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "conceptIds": [
+        "app.local-storage"
+      ],
+      "prompt": "잘못된 JSON은 빈 목록으로 복구하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 잘못된 JSON은 빈 목록으로 복구하기 코드를 완성하세요.",
+      "source": "try {\n  return JSON.parse(localStorage.getItem(key));\n} catch {\n  return [];\n}",
+      "initialSource": "return JSON.parse(localStorage.getItem(key));",
+      "referenceSource": "try {\n  return JSON.parse(localStorage.getItem(key));\n} catch {\n  return [];\n}",
+      "invocation": {
+        "signature": "solve(key)",
+        "inputsDescription": "key: 실습용 저장 이름, items/value: 저장할 데이터",
+        "call": "solve(\"lesson-tasks\")",
+        "expected": [],
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"{\");observe(submission.solve(key));",
+          "expected": []
+        }
+      },
+      "examples": "function solve(key) {\ntry {\n  return JSON.parse(localStorage.getItem(key));\n} catch {\n  return [];\n}\n}\nsolve(\"lesson-tasks\") → []",
+      "blocks": [
+        {
+          "blockId": "repair-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "실패할 수 있는 코드 범위를 감쌉니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "잘못된 JSON은 빈 목록으로 복구하기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"{\");observe(submission.solve(key));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "문자열을 다시 JavaScript 값으로 읽습니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "잘못된 JSON은 빈 목록으로 복구하기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"{\");observe(submission.solve(key));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "앞에서 발생한 실패를 받아 처리합니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "잘못된 JSON은 빈 목록으로 복구하기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"{\");observe(submission.solve(key));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "잘못된 JSON은 빈 목록으로 복구하기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"{\");observe(submission.solve(key));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "브라우저 저장에 필요한 동작을 합니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "잘못된 JSON은 빈 목록으로 복구하기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"{\");observe(submission.solve(key));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "try {\n  return JSON.parse(localStorage.getItem(key));\n} catch {\n  return [];\n}"
+      ],
+      "exercise": {
+        "id": "recovery-local-storage-repair-a",
+        "lessonId": "recovery-local-storage",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-repair-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "key"
+          ],
+          "async": false,
+          "runProbe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"{\");observe(submission.solve(key));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Storage.prototype.getItem",
+          "Storage.prototype.setItem"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-local-storage-repair-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-repair-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "잘못된 JSON은 빈 목록으로 복구하기",
+            "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"{\");observe(submission.solve(key));",
+            "expected": []
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return JSON.parse(localStorage.getItem(key));"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "잘못된 JSON은 빈 목록으로 복구하기",
+        "answer": "[]",
+        "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"{\");observe(submission.solve(key));",
+          "expected": []
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "conceptIds": [
+        "app.local-storage"
+      ],
+      "prompt": "저장 뒤 자료를 다시 불러와 개수 세기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 저장 뒤 자료를 다시 불러와 개수 세기 코드를 완성하세요.",
+      "source": "localStorage.setItem(key, JSON.stringify(items));\nconst saved = JSON.parse(localStorage.getItem(key));\nreturn saved.length;",
+      "initialSource": "return null;",
+      "referenceSource": "localStorage.setItem(key, JSON.stringify(items));\nconst saved = JSON.parse(localStorage.getItem(key));\nreturn saved.length;",
+      "invocation": {
+        "signature": "solve(key, items)",
+        "inputsDescription": "key: 실습용 저장 이름, items/value: 저장할 데이터",
+        "call": "solve(\"lesson-tasks\", [{id:1},{id:2}])",
+        "expected": 2,
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{id:1},{id:2}]));",
+          "expected": 2
+        }
+      },
+      "examples": "function solve(key, items) {\nlocalStorage.setItem(key, JSON.stringify(items));\nconst saved = JSON.parse(localStorage.getItem(key));\nreturn saved.length;\n}\nsolve(\"lesson-tasks\", [{id:1},{id:2}]) → 2",
+      "blocks": [
+        {
+          "blockId": "repair-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "객체를 저장할 수 있는 문자열로 바꿉니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "저장 뒤 자료를 다시 불러와 개수 세기",
+            "answer": "2",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{id:1},{id:2}]));",
+              "expected": 2
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "문자열을 다시 JavaScript 값으로 읽습니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "저장 뒤 자료를 다시 불러와 개수 세기",
+            "answer": "2",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{id:1},{id:2}]));",
+              "expected": 2
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "저장 뒤 자료를 다시 불러와 개수 세기",
+            "answer": "2",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{id:1},{id:2}]));",
+              "expected": 2
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "localStorage.setItem(key, JSON.stringify(items));\nconst saved = JSON.parse(localStorage.getItem(key));\nreturn saved.length;"
+      ],
+      "exercise": {
+        "id": "recovery-local-storage-repair-b",
+        "lessonId": "recovery-local-storage",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-repair-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "key",
+            "items"
+          ],
+          "async": false,
+          "runProbe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{id:1},{id:2}]));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Storage.prototype.getItem",
+          "Storage.prototype.setItem"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-local-storage-repair-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-repair-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "저장 뒤 자료를 다시 불러와 개수 세기",
+            "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{id:1},{id:2}]));",
+            "expected": 2
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "저장 뒤 자료를 다시 불러와 개수 세기",
+        "answer": "2",
+        "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{id:1},{id:2}]));",
+          "expected": 2
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "conceptIds": [
+        "app.local-storage"
+      ],
+      "prompt": "새 목록으로 기존 저장값 덮어쓰기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 새 목록으로 기존 저장값 덮어쓰기 코드를 완성하세요.",
+      "source": "localStorage.setItem(key, JSON.stringify(items));\nreturn JSON.parse(localStorage.getItem(key));",
+      "initialSource": "",
+      "referenceSource": "localStorage.setItem(key, JSON.stringify(items));\nreturn JSON.parse(localStorage.getItem(key));",
+      "invocation": {
+        "signature": "solve(key, items)",
+        "inputsDescription": "key: 실습용 저장 이름, items/value: 저장할 데이터",
+        "call": "solve(\"lesson-tasks\", [{text:\"새 값\"}])",
+        "expected": [
+          {
+            "text": "새 값"
+          }
+        ],
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,JSON.stringify([{text:\"옛 값\"}]));observe(submission.solve(key,[{text:\"새 값\"}]));",
+          "expected": [
+            {
+              "text": "새 값"
+            }
+          ]
+        }
+      },
+      "examples": "function solve(key, items) {\nlocalStorage.setItem(key, JSON.stringify(items));\nreturn JSON.parse(localStorage.getItem(key));\n}\nsolve(\"lesson-tasks\", [{text:\"새 값\"}]) → [{\"text\":\"새 값\"}]",
+      "blocks": [
+        {
+          "blockId": "transfer-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "객체를 저장할 수 있는 문자열로 바꿉니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "새 목록으로 기존 저장값 덮어쓰기",
+            "answer": "[{\"text\":\"새 값\"}]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,JSON.stringify([{text:\"옛 값\"}]));observe(submission.solve(key,[{text:\"새 값\"}]));",
+              "expected": [
+                {
+                  "text": "새 값"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "문자열을 다시 JavaScript 값으로 읽습니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "새 목록으로 기존 저장값 덮어쓰기",
+            "answer": "[{\"text\":\"새 값\"}]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,JSON.stringify([{text:\"옛 값\"}]));observe(submission.solve(key,[{text:\"새 값\"}]));",
+              "expected": [
+                {
+                  "text": "새 값"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "localStorage.setItem(key, JSON.stringify(items));\nreturn JSON.parse(localStorage.getItem(key));"
+      ],
+      "exercise": {
+        "id": "recovery-local-storage-transfer-a",
+        "lessonId": "recovery-local-storage",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-transfer-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "key",
+            "items"
+          ],
+          "async": false,
+          "runProbe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,JSON.stringify([{text:\"옛 값\"}]));observe(submission.solve(key,[{text:\"새 값\"}]));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Storage.prototype.getItem",
+          "Storage.prototype.setItem"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-local-storage-transfer-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-transfer-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "새 목록으로 기존 저장값 덮어쓰기",
+            "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,JSON.stringify([{text:\"옛 값\"}]));observe(submission.solve(key,[{text:\"새 값\"}]));",
+            "expected": [
+              {
+                "text": "새 값"
+              }
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "새 목록으로 기존 저장값 덮어쓰기",
+        "answer": "[{\"text\":\"새 값\"}]",
+        "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,JSON.stringify([{text:\"옛 값\"}]));observe(submission.solve(key,[{text:\"새 값\"}]));",
+          "expected": [
+            {
+              "text": "새 값"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "conceptIds": [
+        "app.local-storage"
+      ],
+      "prompt": "저장한 항목을 지우고 비었는지 확인하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 저장한 항목을 지우고 비었는지 확인하기 코드를 완성하세요.",
+      "source": "localStorage.removeItem(key);\nreturn localStorage.getItem(key) === null;",
+      "initialSource": "",
+      "referenceSource": "localStorage.removeItem(key);\nreturn localStorage.getItem(key) === null;",
+      "invocation": {
+        "signature": "solve(key)",
+        "inputsDescription": "key: 실습용 저장 이름, items/value: 저장할 데이터",
+        "call": "solve(\"lesson-tasks\")",
+        "expected": true,
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"[]\");observe(submission.solve(key));",
+          "expected": true
+        }
+      },
+      "examples": "function solve(key) {\nlocalStorage.removeItem(key);\nreturn localStorage.getItem(key) === null;\n}\nsolve(\"lesson-tasks\") → true",
+      "blocks": [
+        {
+          "blockId": "transfer-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "브라우저에 값을 저장하거나 읽습니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "저장한 항목을 지우고 비었는지 확인하기",
+            "answer": "true",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"[]\");observe(submission.solve(key));",
+              "expected": true
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "브라우저에 값을 저장하거나 읽습니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "저장한 항목을 지우고 비었는지 확인하기",
+            "answer": "true",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"[]\");observe(submission.solve(key));",
+              "expected": true
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "localStorage.removeItem(key);\nreturn localStorage.getItem(key) === null;"
+      ],
+      "exercise": {
+        "id": "recovery-local-storage-transfer-b",
+        "lessonId": "recovery-local-storage",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-transfer-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "key"
+          ],
+          "async": false,
+          "runProbe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"[]\");observe(submission.solve(key));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Storage.prototype.getItem",
+          "Storage.prototype.setItem"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-local-storage-transfer-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-transfer-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "저장한 항목을 지우고 비었는지 확인하기",
+            "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"[]\");observe(submission.solve(key));",
+            "expected": true
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "저장한 항목을 지우고 비었는지 확인하기",
+        "answer": "true",
+        "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"[]\");observe(submission.solve(key));",
+          "expected": true
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "conceptIds": [
+        "app.local-storage"
+      ],
+      "prompt": "복습: 저장 문자열 오류를 안전하게 처리하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 복습: 저장 문자열 오류를 안전하게 처리하기 코드를 완성하세요.",
+      "source": "try {\n  const data = JSON.parse(localStorage.getItem(key));\n  return Array.isArray(data) ? data : [];\n} catch {\n  return [];\n}",
+      "initialSource": "",
+      "referenceSource": "try {\n  const data = JSON.parse(localStorage.getItem(key));\n  return Array.isArray(data) ? data : [];\n} catch {\n  return [];\n}",
+      "invocation": {
+        "signature": "solve(key)",
+        "inputsDescription": "key: 실습용 저장 이름, items/value: 저장할 데이터",
+        "call": "solve(\"lesson-tasks\")",
+        "expected": [],
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"null\");observe(submission.solve(key));",
+          "expected": []
+        }
+      },
+      "examples": "function solve(key) {\ntry {\n  const data = JSON.parse(localStorage.getItem(key));\n  return Array.isArray(data) ? data : [];\n} catch {\n  return [];\n}\n}\nsolve(\"lesson-tasks\") → []",
+      "blocks": [
+        {
+          "blockId": "review-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "실패할 수 있는 코드 범위를 감쌉니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 저장 문자열 오류를 안전하게 처리하기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"null\");observe(submission.solve(key));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "문자열을 다시 JavaScript 값으로 읽습니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 저장 문자열 오류를 안전하게 처리하기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"null\");observe(submission.solve(key));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 저장 문자열 오류를 안전하게 처리하기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"null\");observe(submission.solve(key));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "앞에서 발생한 실패를 받아 처리합니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 저장 문자열 오류를 안전하게 처리하기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"null\");observe(submission.solve(key));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 저장 문자열 오류를 안전하게 처리하기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"null\");observe(submission.solve(key));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "브라우저 저장에 필요한 동작을 합니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 저장 문자열 오류를 안전하게 처리하기",
+            "answer": "[]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"null\");observe(submission.solve(key));",
+              "expected": []
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "try {\n  const data = JSON.parse(localStorage.getItem(key));\n  return Array.isArray(data) ? data : [];\n} catch {\n  return [];\n}"
+      ],
+      "exercise": {
+        "id": "recovery-local-storage-review-a",
+        "lessonId": "recovery-local-storage",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-review-a-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "key"
+          ],
+          "async": false,
+          "runProbe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"null\");observe(submission.solve(key));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Storage.prototype.getItem",
+          "Storage.prototype.setItem"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-local-storage-review-a",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-review-a-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "복습: 저장 문자열 오류를 안전하게 처리하기",
+            "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"null\");observe(submission.solve(key));",
+            "expected": []
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 저장 문자열 오류를 안전하게 처리하기",
+        "answer": "[]",
+        "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";localStorage.setItem(key,\"null\");observe(submission.solve(key));",
+          "expected": []
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "conceptIds": [
+        "app.local-storage"
+      ],
+      "prompt": "복습: 저장과 읽기를 함수로 묶기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 복습: 저장과 읽기를 함수로 묶기 코드를 완성하세요.",
+      "source": "localStorage.setItem(key, JSON.stringify(items));\nreturn JSON.parse(localStorage.getItem(key));",
+      "initialSource": "",
+      "referenceSource": "localStorage.setItem(key, JSON.stringify(items));\nreturn JSON.parse(localStorage.getItem(key));",
+      "invocation": {
+        "signature": "solve(key, items)",
+        "inputsDescription": "key: 실습용 저장 이름, items/value: 저장할 데이터",
+        "call": "solve(\"lesson-tasks\", [{text:\"완성\"}])",
+        "expected": [
+          {
+            "text": "완성"
+          }
+        ],
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{text:\"완성\"}]));",
+          "expected": [
+            {
+              "text": "완성"
+            }
+          ]
+        }
+      },
+      "examples": "function solve(key, items) {\nlocalStorage.setItem(key, JSON.stringify(items));\nreturn JSON.parse(localStorage.getItem(key));\n}\nsolve(\"lesson-tasks\", [{text:\"완성\"}]) → [{\"text\":\"완성\"}]",
+      "blocks": [
+        {
+          "blockId": "review-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "객체를 저장할 수 있는 문자열로 바꿉니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 저장과 읽기를 함수로 묶기",
+            "answer": "[{\"text\":\"완성\"}]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{text:\"완성\"}]));",
+              "expected": [
+                {
+                  "text": "완성"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.local-storage"
+          ],
+          "meaning": "문자열을 다시 JavaScript 값으로 읽습니다.",
+          "why": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 저장과 읽기를 함수로 묶기",
+            "answer": "[{\"text\":\"완성\"}]",
+            "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+            "observation": {
+              "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{text:\"완성\"}]));",
+              "expected": [
+                {
+                  "text": "완성"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "localStorage.setItem(key, JSON.stringify(items));\nreturn JSON.parse(localStorage.getItem(key));"
+      ],
+      "exercise": {
+        "id": "recovery-local-storage-review-b",
+        "lessonId": "recovery-local-storage",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-review-b-checks-integration-2",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "key",
+            "items"
+          ],
+          "async": false,
+          "runProbe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{text:\"완성\"}]));"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "Storage.prototype.getItem",
+          "Storage.prototype.setItem"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-local-storage-review-b",
+        "contentRevision": "2",
+        "graderRevision": "recovery-local-storage-review-b-checks-integration-2",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "복습: 저장과 읽기를 함수로 묶기",
+            "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{text:\"완성\"}]));",
+            "expected": [
+              {
+                "text": "완성"
+              }
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 저장과 읽기를 함수로 묶기",
+        "answer": "[{\"text\":\"완성\"}]",
+        "explanation": "브라우저 저장소는 문자열을 저장하므로 JSON.stringify와 JSON.parse로 객체를 주고받아요.",
+        "observation": {
+          "probe": "const key=context.storagePrefix+\"tasks\";observe(submission.solve(key,[{text:\"완성\"}]));",
+          "expected": [
+            {
+              "text": "완성"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

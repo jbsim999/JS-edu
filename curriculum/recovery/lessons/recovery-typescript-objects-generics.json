@@ -1,0 +1,1288 @@
+{
+  "id": "recovery-typescript-objects-generics",
+  "track": "typescript",
+  "revision": "1",
+  "title": "객체 타입과 제네릭",
+  "conceptIds": [
+    "typescript.objects-generics"
+  ],
+  "prerequisites": [
+    "recovery-cart-summary"
+  ],
+  "officialSource": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+  "stages": [
+    {
+      "id": "stage-1",
+      "kind": "predict",
+      "variantId": "predict-a",
+      "title": "결과 먼저 생각하기"
+    },
+    {
+      "id": "stage-2",
+      "kind": "predict",
+      "variantId": "predict-b",
+      "title": "다른 예로 확인하기"
+    },
+    {
+      "id": "stage-3",
+      "kind": "guided",
+      "variantId": "guided-a",
+      "title": "예제 따라 쓰기"
+    },
+    {
+      "id": "stage-4",
+      "kind": "guided",
+      "variantId": "guided-b",
+      "title": "코드 연결하기"
+    },
+    {
+      "id": "stage-5",
+      "kind": "repair",
+      "variantId": "repair-a",
+      "title": "잘못된 타입 고치기"
+    },
+    {
+      "id": "stage-6",
+      "kind": "repair",
+      "variantId": "repair-b",
+      "title": "다시 고쳐 보기"
+    },
+    {
+      "id": "stage-7",
+      "kind": "independent",
+      "variantId": "independent-a",
+      "title": "새 문제 적용하기"
+    },
+    {
+      "id": "stage-8",
+      "kind": "independent",
+      "variantId": "independent-b",
+      "title": "혼자 다시 써 보기"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "prompt": "interface로 상품의 모양 정의하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "interface Product { id: number; name: string; price: number; }\nconst item: Product = { id: 1, name: \"컵\", price: 12000 };",
+      "initialSource": "",
+      "referenceSource": "interface Product { id: number; name: string; price: number; }\nconst item: Product = { id: 1, name: \"컵\", price: 12000 };",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "interface로 상품의 모양 정의하기",
+        "expected": "Product"
+      },
+      "examples": "interface Product { id: number; name: string; price: number; }\nconst item: Product = { id: 1, name: \"컵\", price: 12000 };",
+      "blocks": [
+        {
+          "blockId": "predict-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "interface로 상품의 모양 정의하기",
+            "answer": "Product",
+            "explanation": "Product처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "interface로 상품의 모양 정의하기",
+            "answer": "Product",
+            "explanation": "Product처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 객체 타입과 제네릭이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "interface Product { id: number; name: string; price: number; }\nconst item: Product = { id: 1, name: \"컵\", price: 12000 };"
+      ],
+      "exampleSource": "interface Product { id: number; name: string; price: number; }\nconst item: Product = { id: 1, name: \"컵\", price: 12000 };",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-objects-generics-predict-a",
+        "lessonId": "recovery-typescript-objects-generics",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-predict-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "interface Product { id: number; name: string; price: number; }\nconst item: Product = { id: 1, name: \"컵\", price: 12000 };",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-objects-generics-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-predict-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "interface로 상품의 모양 정의하기",
+        "answer": "Product",
+        "explanation": "객체 타입과 제네릭 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "prompt": "선택 속성으로 덜 채워진 객체 받기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type Profile = { name: string; bio?: string };\nconst profile: Profile = { name: \"Jin\" };",
+      "initialSource": "",
+      "referenceSource": "type Profile = { name: string; bio?: string };\nconst profile: Profile = { name: \"Jin\" };",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "선택 속성으로 덜 채워진 객체 받기",
+        "expected": "Profile"
+      },
+      "examples": "type Profile = { name: string; bio?: string };\nconst profile: Profile = { name: \"Jin\" };",
+      "blocks": [
+        {
+          "blockId": "predict-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택 속성으로 덜 채워진 객체 받기",
+            "answer": "Profile",
+            "explanation": "Profile처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택 속성으로 덜 채워진 객체 받기",
+            "answer": "Profile",
+            "explanation": "Profile처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 객체 타입과 제네릭이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type Profile = { name: string; bio?: string };\nconst profile: Profile = { name: \"Jin\" };"
+      ],
+      "exampleSource": "type Profile = { name: string; bio?: string };\nconst profile: Profile = { name: \"Jin\" };",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-objects-generics-predict-b",
+        "lessonId": "recovery-typescript-objects-generics",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-predict-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type Profile = { name: string; bio?: string };\nconst profile: Profile = { name: \"Jin\" };",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-objects-generics-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-predict-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "선택 속성으로 덜 채워진 객체 받기",
+        "answer": "Profile",
+        "explanation": "객체 타입과 제네릭 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "prompt": "바뀌면 안 되는 속성 표시하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type Settings = { readonly theme: string; fontSize: number };\nconst settings: Settings = { theme: \"dark\", fontSize: 16 };",
+      "initialSource": "",
+      "referenceSource": "type Settings = { readonly theme: string; fontSize: number };\nconst settings: Settings = { theme: \"dark\", fontSize: 16 };",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "바뀌면 안 되는 속성 표시하기",
+        "expected": "Settings"
+      },
+      "examples": "type Settings = { readonly theme: string; fontSize: number };\nconst settings: Settings = { theme: \"dark\", fontSize: 16 };",
+      "blocks": [
+        {
+          "blockId": "guided-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "바뀌면 안 되는 속성 표시하기",
+            "answer": "Settings",
+            "explanation": "Settings처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "바뀌면 안 되는 속성 표시하기",
+            "answer": "Settings",
+            "explanation": "Settings처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 객체 타입과 제네릭이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type Settings = { readonly theme: string; fontSize: number };\nconst settings: Settings = { theme: \"dark\", fontSize: 16 };"
+      ],
+      "exampleSource": "type Settings = { readonly theme: string; fontSize: number };\nconst settings: Settings = { theme: \"dark\", fontSize: 16 };",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-objects-generics-guided-a",
+        "lessonId": "recovery-typescript-objects-generics",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-guided-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type Settings = { readonly theme: string; fontSize: number };\nconst settings: Settings = { theme: \"dark\", fontSize: 16 };",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-objects-generics-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-guided-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "바뀌면 안 되는 속성 표시하기",
+        "answer": "Settings",
+        "explanation": "객체 타입과 제네릭 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "prompt": "객체 목록의 원소 타입 적기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type Task = { id: number; title: string };\nconst tasks: Task[] = [{ id: 1, title: \"읽기\" }];",
+      "initialSource": "",
+      "referenceSource": "type Task = { id: number; title: string };\nconst tasks: Task[] = [{ id: 1, title: \"읽기\" }];",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "객체 목록의 원소 타입 적기",
+        "expected": "Task[]"
+      },
+      "examples": "type Task = { id: number; title: string };\nconst tasks: Task[] = [{ id: 1, title: \"읽기\" }];",
+      "blocks": [
+        {
+          "blockId": "guided-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "객체 목록의 원소 타입 적기",
+            "answer": "Task[]",
+            "explanation": "Task[]처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "객체 목록의 원소 타입 적기",
+            "answer": "Task[]",
+            "explanation": "Task[]처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 객체 타입과 제네릭이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type Task = { id: number; title: string };\nconst tasks: Task[] = [{ id: 1, title: \"읽기\" }];"
+      ],
+      "exampleSource": "type Task = { id: number; title: string };\nconst tasks: Task[] = [{ id: 1, title: \"읽기\" }];",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-objects-generics-guided-b",
+        "lessonId": "recovery-typescript-objects-generics",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-guided-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type Task = { id: number; title: string };\nconst tasks: Task[] = [{ id: 1, title: \"읽기\" }];",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-objects-generics-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-guided-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "객체 목록의 원소 타입 적기",
+        "answer": "Task[]",
+        "explanation": "객체 타입과 제네릭 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "prompt": "어떤 타입이 와도 같은 타입으로 돌려주는 함수",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function identity<T>(value: T): T {\n  return value;\n}",
+      "initialSource": "function identity<T>(value: T): T {\n  return value;\n}",
+      "referenceSource": "function identity<T>(value: T): T {\n  return value;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "어떤 타입이 와도 같은 타입으로 돌려주는 함수",
+        "expected": "T"
+      },
+      "examples": "function identity<T>(value: T): T {\n  return value;\n}",
+      "blocks": [
+        {
+          "blockId": "repair-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "어떤 타입이 와도 같은 타입으로 돌려주는 함수",
+            "answer": "T",
+            "explanation": "T처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "어떤 타입이 와도 같은 타입으로 돌려주는 함수",
+            "answer": "T",
+            "explanation": "T처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "어떤 타입이 와도 같은 타입으로 돌려주는 함수",
+            "answer": "T",
+            "explanation": "T처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 객체 타입과 제네릭이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function identity<T>(value: T): T {\n  return value;\n}"
+      ],
+      "exampleSource": "function identity<T>(value: T): T {\n  return value;\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-objects-generics-repair-a",
+        "lessonId": "recovery-typescript-objects-generics",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-repair-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function identity<T>(value: T): T {\n  return value;\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        },
+        "editable": {
+          "initialBody": "function identity<T>(value: T): T {\n  return value;\n}"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-objects-generics-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-repair-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "function identity<T>(value: T): T {\n  return value;\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "어떤 타입이 와도 같은 타입으로 돌려주는 함수",
+        "answer": "T",
+        "explanation": "객체 타입과 제네릭 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "prompt": "객체의 name 속성을 가진 값만 받기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function getNames<T extends { name: string }>(items: T[]): string[] {\n  return items.map(item => item.name);\n}",
+      "initialSource": "function getNames<T extends { name: any }>(items: T[]): string[] {\n  return items.map(item => item.name);\n}",
+      "referenceSource": "function getNames<T extends { name: string }>(items: T[]): string[] {\n  return items.map(item => item.name);\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "객체의 name 속성을 가진 값만 받기",
+        "expected": "T extends { name: string }"
+      },
+      "examples": "function getNames<T extends { name: string }>(items: T[]): string[] {\n  return items.map(item => item.name);\n}",
+      "blocks": [
+        {
+          "blockId": "repair-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "객체의 name 속성을 가진 값만 받기",
+            "answer": "T extends { name: string }",
+            "explanation": "T extends { name: string }처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "객체의 name 속성을 가진 값만 받기",
+            "answer": "T extends { name: string }",
+            "explanation": "T extends { name: string }처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "객체의 name 속성을 가진 값만 받기",
+            "answer": "T extends { name: string }",
+            "explanation": "T extends { name: string }처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 객체 타입과 제네릭이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function getNames<T extends { name: string }>(items: T[]): string[] {\n  return items.map(item => item.name);\n}"
+      ],
+      "exampleSource": "function getNames<T extends { name: string }>(items: T[]): string[] {\n  return items.map(item => item.name);\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-objects-generics-repair-b",
+        "lessonId": "recovery-typescript-objects-generics",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-repair-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function getNames<T extends { name: string }>(items: T[]): string[] {\n  return items.map(item => item.name);\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        },
+        "editable": {
+          "initialBody": "function getNames<T extends { name: any }>(items: T[]): string[] {\n  return items.map(item => item.name);\n}"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-objects-generics-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-repair-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "function getNames<T extends { name: any }>(items: T[]): string[] {\n  return items.map(item => item.name);\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "객체의 name 속성을 가진 값만 받기",
+        "answer": "T extends { name: string }",
+        "explanation": "객체 타입과 제네릭 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "independent-a",
+      "kind": "independent",
+      "prompt": "첫 번째 원소를 타입 그대로 돌려주기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function first<T>(items: T[]): T | undefined {\n  return items[0];\n}",
+      "initialSource": "",
+      "referenceSource": "function first<T>(items: T[]): T | undefined {\n  return items[0];\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "첫 번째 원소를 타입 그대로 돌려주기",
+        "expected": "T | undefined"
+      },
+      "examples": "function first<T>(items: T[]): T | undefined {\n  return items[0];\n}",
+      "blocks": [
+        {
+          "blockId": "independent-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "첫 번째 원소를 타입 그대로 돌려주기",
+            "answer": "T | undefined",
+            "explanation": "T | undefined처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "첫 번째 원소를 타입 그대로 돌려주기",
+            "answer": "T | undefined",
+            "explanation": "T | undefined처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "첫 번째 원소를 타입 그대로 돌려주기",
+            "answer": "T | undefined",
+            "explanation": "T | undefined처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 객체 타입과 제네릭이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function first<T>(items: T[]): T | undefined {\n  return items[0];\n}"
+      ],
+      "exampleSource": "function first<T>(items: T[]): T | undefined {\n  return items[0];\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-objects-generics-independent-a",
+        "lessonId": "recovery-typescript-objects-generics",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-independent-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function first<T>(items: T[]): T | undefined {\n  return items[0];\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-objects-generics-independent-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-independent-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "첫 번째 원소를 타입 그대로 돌려주기",
+        "answer": "T | undefined",
+        "explanation": "객체 타입과 제네릭 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "independent-b",
+      "kind": "independent",
+      "prompt": "이름 붙은 타입으로 주문 결과 만들기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type Order = { id: string; total: number };\nfunction createOrder(id: string, total: number): Order {\n  return { id, total };\n}",
+      "initialSource": "",
+      "referenceSource": "type Order = { id: string; total: number };\nfunction createOrder(id: string, total: number): Order {\n  return { id, total };\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "이름 붙은 타입으로 주문 결과 만들기",
+        "expected": "Order"
+      },
+      "examples": "type Order = { id: string; total: number };\nfunction createOrder(id: string, total: number): Order {\n  return { id, total };\n}",
+      "blocks": [
+        {
+          "blockId": "independent-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "이름 붙은 타입으로 주문 결과 만들기",
+            "answer": "Order",
+            "explanation": "Order처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "이름 붙은 타입으로 주문 결과 만들기",
+            "answer": "Order",
+            "explanation": "Order처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "이름 붙은 타입으로 주문 결과 만들기",
+            "answer": "Order",
+            "explanation": "Order처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "이름 붙은 타입으로 주문 결과 만들기",
+            "answer": "Order",
+            "explanation": "Order처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 객체 타입과 제네릭이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type Order = { id: string; total: number };\nfunction createOrder(id: string, total: number): Order {\n  return { id, total };\n}"
+      ],
+      "exampleSource": "type Order = { id: string; total: number };\nfunction createOrder(id: string, total: number): Order {\n  return { id, total };\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-objects-generics-independent-b",
+        "lessonId": "recovery-typescript-objects-generics",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-independent-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type Order = { id: string; total: number };\nfunction createOrder(id: string, total: number): Order {\n  return { id, total };\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-objects-generics-independent-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-independent-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "이름 붙은 타입으로 주문 결과 만들기",
+        "answer": "Order",
+        "explanation": "객체 타입과 제네릭 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "prompt": "문자열 키와 숫자 값을 가진 객체 타입",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type Scores = Record<string, number>;\nconst scores: Scores = { math: 90, english: 85 };",
+      "initialSource": "",
+      "referenceSource": "type Scores = Record<string, number>;\nconst scores: Scores = { math: 90, english: 85 };",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "문자열 키와 숫자 값을 가진 객체 타입",
+        "expected": "Record<string, number>"
+      },
+      "examples": "type Scores = Record<string, number>;\nconst scores: Scores = { math: 90, english: 85 };",
+      "blocks": [
+        {
+          "blockId": "review-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "문자열 키와 숫자 값을 가진 객체 타입",
+            "answer": "Record<string, number>",
+            "explanation": "Record<string, number>처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "문자열 키와 숫자 값을 가진 객체 타입",
+            "answer": "Record<string, number>",
+            "explanation": "Record<string, number>처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 객체 타입과 제네릭이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type Scores = Record<string, number>;\nconst scores: Scores = { math: 90, english: 85 };"
+      ],
+      "exampleSource": "type Scores = Record<string, number>;\nconst scores: Scores = { math: 90, english: 85 };",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-objects-generics-review-a",
+        "lessonId": "recovery-typescript-objects-generics",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-review-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type Scores = Record<string, number>;\nconst scores: Scores = { math: 90, english: 85 };",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-objects-generics-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-review-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "문자열 키와 숫자 값을 가진 객체 타입",
+        "answer": "Record<string, number>",
+        "explanation": "객체 타입과 제네릭 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "prompt": "기존 객체 타입을 확장하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "interface Admin extends Product { permissions: string[]; }\nconst admin: Admin = { id: 2, name: \"Mina\", price: 0, permissions: [\"edit\"] };",
+      "initialSource": "",
+      "referenceSource": "interface Admin extends Product { permissions: string[]; }\nconst admin: Admin = { id: 2, name: \"Mina\", price: 0, permissions: [\"edit\"] };",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "기존 객체 타입을 확장하기",
+        "expected": "Admin"
+      },
+      "examples": "interface Admin extends Product { permissions: string[]; }\nconst admin: Admin = { id: 2, name: \"Mina\", price: 0, permissions: [\"edit\"] };",
+      "blocks": [
+        {
+          "blockId": "review-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "기존 객체 타입을 확장하기",
+            "answer": "Admin",
+            "explanation": "Admin처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.objects-generics"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "객체 타입과 제네릭에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "기존 객체 타입을 확장하기",
+            "answer": "Admin",
+            "explanation": "Admin처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 객체 타입과 제네릭이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "interface Admin extends Product { permissions: string[]; }\nconst admin: Admin = { id: 2, name: \"Mina\", price: 0, permissions: [\"edit\"] };"
+      ],
+      "exampleSource": "interface Admin extends Product { permissions: string[]; }\nconst admin: Admin = { id: 2, name: \"Mina\", price: 0, permissions: [\"edit\"] };",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-objects-generics-review-b",
+        "lessonId": "recovery-typescript-objects-generics",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-review-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "interface Admin extends Product { permissions: string[]; }\nconst admin: Admin = { id: 2, name: \"Mina\", price: 0, permissions: [\"edit\"] };",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-objects-generics-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-objects-generics-review-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "기존 객체 타입을 확장하기",
+        "answer": "Admin",
+        "explanation": "객체 타입과 제네릭 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    }
+  ]
+}
