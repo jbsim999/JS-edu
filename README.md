@@ -1,11 +1,12 @@
 <!-- branch-work-report:start -->
 
-## codex/integrate-lite · Lite 학습 기능을 정식 앱에 통합
+## main · Lite 학습 기능 통합과 0.2.0 배포
 
-- **기준·상태**: 2026-12-01, main `b06ce3bb5dce5ac2aaecd79c9f7fcaa194934b01`에서 분기. 미병합 선행 작업 없음. Lite 원본 `6e7a3c0`은 보존 브랜치에서 가져왔다. 0.2.0 소스 통합과 로컬·독립 브라우저 검사를 마쳤으며 세 CPU 최종 패키징을 준비한다.
-- **변경**: 기존 52강·55실습을 보존하고 설명·따라쓰기·용어 도움·타자·위치 복원을 추가했다. 회복 32강(실행 가능한 JavaScript22강, 예제 입력 전용 React5강·TypeScript5강)을 연결했다. 공개 안내55개와 Acorn을 패키지에 포함하고 기존 0.1.3 UI·vendor 무결성·CI 전송 계약을 유지했다.
-- **검증**: 고정 Node 전체 검사 PASS(378테스트 중373 PASS/5skip), 독립 Chrome157의 회복 JS247변형·397조건·대표오답263개·대안85개 PASS. 독립 UI7그룹과 통합 검토 PASS. [통합 판단·검증 범위](docs/lite-integration.md)를 따른다.
-- **남은 작업**: 동일 커밋의 Windows x64·Mac Intel·Apple Silicon 최종 ZIP·실제 앱 검수와 게시. 아래0.1.3 다운로드는 이전 검증 배포본이며 새 기능을 포함했다고 표시하지 않는다. 미서명/미공증, 실제 기기·OS IME·스크린리더 및 학습 효과는 미검증이다.
+- **기준·상태**: 2026-12-01, 기존 main `b06ce3b`에서 작업한 `codex/integrate-lite`를 [PR #1](https://github.com/jbsim999/JS-edu/pull/1)로 병합했다. 패키징 소스는 `cc455b89a6abcd34ec6cf18ec2426ed6ce905824`이며 미병합 의존성은 없다. 이 후속 커밋은 배포 안내와 증거 문서만 갱신한다.
+- **변경**: 기존 52강·55실습을 유지하고 회복 32강·347활동, 구체적인 설명·따라쓰기·용어 도움·타자·위치 복원을 통합했다. JS247변형은 실행 검사이며 React·TypeScript100활동은 예제 입력 비교다. 기존 피스타치오 화면과 전체 런타임 보존 계약을 유지한다.
+- **검증**: 로컬 373 PASS/5skip, 독립 Chrome UI7그룹, JS247변형·397조건·대표오답263개·대안85개 PASS. 같은 소스의 일반4·고정Node2·데스크톱3 CI와 세CPU의 최종ZIP 대조·실제 앱 실행·복원·이동·회복 제출이 모두 통과했다. [정확한 파일·CI·검사 근거](docs/desktop-0.2.0-evidence.json), [통합 판단](docs/lite-integration.md)을 따른다.
+- **전달**: [0.2.0 프리뷰](https://github.com/jbsim999/JS-edu/releases/tag/v0.2.0)에 세 앱·대응 제품 소스·출처·검증JSON·체크섬을 게시했다. 원본 Lite 이력과 이전 배포본은 보존했다. 교육 작성 스킬과 한국어 글쓰기 보완은 별도의 개인 스킬 저장소에 반영했다.
+- **남은 범위**: 미서명/미공증 프리뷰다. 인터넷 다운로드 후 Gatekeeper, 실제 모바일·OS IME·스크린리더, 실제 학습 효과는 미검증이다. React·TypeScript 컴파일/렌더링 검사도 제공하지 않는다.
 
 <!-- branch-work-report:end -->
 
@@ -19,7 +20,7 @@
 
 다른 언어 경험자의 JavaScript 전환 학습부터 현직 개발자의 브라우저·Node.js 심화까지.
 
-[![ECMAScript](https://img.shields.io/badge/ECMAScript-2026-496440?style=flat-square)](docs/roadmap.md) [![Lessons](https://img.shields.io/badge/Lessons-52-806223?style=flat-square)](docs/roadmap.md) [![Exercises](https://img.shields.io/badge/Exercises-55-806223?style=flat-square)](curriculum/exercises.json) [![Status](https://img.shields.io/badge/Status-0.1.3%20preview-496440?style=flat-square)](docs/project-state.md) [![CI](https://github.com/jbsim999/JS-edu/actions/workflows/scaffold-check.yml/badge.svg?branch=main)](https://github.com/jbsim999/JS-edu/actions/workflows/scaffold-check.yml?query=branch%3Amain)
+[![ECMAScript](https://img.shields.io/badge/ECMAScript-2026-496440?style=flat-square)](docs/roadmap.md) [![Lessons](https://img.shields.io/badge/Lessons-52-806223?style=flat-square)](docs/roadmap.md) [![Exercises](https://img.shields.io/badge/Exercises-55-806223?style=flat-square)](curriculum/exercises.json) [![Status](https://img.shields.io/badge/Status-0.2.0%20preview-496440?style=flat-square)](docs/project-state.md) [![CI](https://github.com/jbsim999/JS-edu/actions/workflows/scaffold-check.yml/badge.svg?branch=main)](https://github.com/jbsim999/JS-edu/actions/workflows/scaffold-check.yml?query=branch%3Amain)
 
 [교육 로드맵](docs/roadmap.md) · [개발 소스](https://github.com/jbsim999/JS-edu/tree/main) · [기여 안내](CONTRIBUTING.md) · [버그·제안](https://github.com/jbsim999/JS-edu/issues)
 
@@ -31,9 +32,9 @@ JavaScript-edu는 **한국어 웹 교재와 로컬 코드 실행·자동 채점�
 
 수업은 **이론 → 예시 → 문제풀이 → 실무 심화 → 직접 코딩**으로 이어집니다. ECMAScript 언어 규칙과 브라우저·Node.js API를 나누어 설명하고, 공식 자료의 출처와 실제 실행 환경을 함께 제공합니다.
 
-개발 소스의 **손코딩 다시 시작** 경로에서는 짧게 예측하고, 예시를 읽고 입력한 뒤, 새 요구를 직접 풀고 다른 날 복습합니다. JavaScript 22강과 React·TypeScript 각5강을 선택할 수 있습니다. React·TypeScript는 예제 입력 비교까지 제공하며 해당 언어의 실행·컴파일 검사와 구분합니다. [회복 학습 로드맵](docs/javascript-learning-roadmap.md) · [통합 범위](docs/lite-integration.md)
+**손코딩 다시 시작** 경로에서는 짧게 예측하고, 예시를 읽고 입력한 뒤, 새 요구를 직접 풀고 다른 날 복습합니다. JavaScript 22강과 React·TypeScript 각5강을 선택할 수 있습니다. React·TypeScript는 예제 입력 비교까지 제공하며 해당 언어의 실행·컴파일 검사와 구분합니다. [회복 학습 로드맵](docs/javascript-learning-roadmap.md) · [통합 범위](docs/lite-integration.md)
 
-> **개발 상태** — 52강·55실습과 코드 문법 색상, 용어 사전, 진도 저장을 제공합니다. 0.1.3 프리뷰에는 오답 강조, 학습 목표·공식 자료 카드, 넓은 화면 목차와 SVG 펼침 아이콘의 중앙 정렬을 반영했습니다. Windows x64·Mac Intel·Apple Silicon의 최종 ZIP 대조·실제 앱 실행 검사를 통과했습니다. [0.1.3 프리뷰](https://github.com/jbsim999/JS-edu/releases/tag/v0.1.3) · [패키지 검증 기록](docs/desktop-0.1.3-evidence.json)
+> **개발 상태** — 기존 52강·55실습과 회복 32강·347활동을 제공합니다. 0.2.0 프리뷰는 Windows x64·Mac Intel·Apple Silicon의 최종 ZIP 대조와 실제 앱 검사를 통과했습니다. React·TypeScript 활동은 예제 입력 비교입니다. [0.2.0 프리뷰](https://github.com/jbsim999/JS-edu/releases/tag/v0.2.0) · [패키지 검증 기록](docs/desktop-0.2.0-evidence.json)
 
 
 ## 설치하고 시작하기
@@ -42,9 +43,9 @@ JavaScript-edu는 **한국어 웹 교재와 로컬 코드 실행·자동 채점�
 
 **아래에서 자신의 컴퓨터에 맞는 앱 하나만 다운로드하세요.**
 
-**[Windows x64 앱 다운로드](https://github.com/jbsim999/JS-edu/releases/download/v0.1.3/JavaScript-edu-0.1.3-win-x64.zip)** · **[Mac Apple Silicon 앱 다운로드](https://github.com/jbsim999/JS-edu/releases/download/v0.1.3/JavaScript-edu-0.1.3-mac-arm64.zip)** · **[Mac Intel 앱 다운로드](https://github.com/jbsim999/JS-edu/releases/download/v0.1.3/JavaScript-edu-0.1.3-mac-x64.zip)**
+**[Windows x64 앱 다운로드](https://github.com/jbsim999/JS-edu/releases/download/v0.2.0/JavaScript-edu-0.2.0-win-x64.zip)** · **[Mac Apple Silicon 앱 다운로드](https://github.com/jbsim999/JS-edu/releases/download/v0.2.0/JavaScript-edu-0.2.0-mac-arm64.zip)** · **[Mac Intel 앱 다운로드](https://github.com/jbsim999/JS-edu/releases/download/v0.2.0/JavaScript-edu-0.2.0-mac-x64.zip)**
 
-[릴리스·체크섬·검증 기록](https://github.com/jbsim999/JS-edu/releases/tag/v0.1.3)
+[릴리스·체크섬·검증 기록](https://github.com/jbsim999/JS-edu/releases/tag/v0.2.0)
 
 전달받은 ZIP은 **폴더 전체를 압축 해제**해 사용하세요. Electron과 Node.js 전체 런타임이 포함되므로 따로 설치하거나 시스템 경로를 설정할 필요가 없습니다.
 
@@ -82,15 +83,16 @@ npm run dev
 
 ## 학습실 미리보기
 
-![JavaScript-edu 학습실: 코드와 여덟 타입 이름을 구분한 본문, 강의 목차와 검색형 용어 사전](docs/assets/learning-workspace-0.1.3.png)
+![JavaScript-edu 0.2.0 회복 수업: 코드를 직접 작성하고 실제 실행 검사 결과를 확인한 화면](docs/assets/learning-workspace-0.2.0.png)
 
-*0.1.3 Windows 네이티브 앱의 실제 실행 화면입니다. 밝은 테마·다크 모드를 제공하며, 세 CPU에서 SVG 아이콘의 100%·200% 중앙 정렬을 확인했습니다.*
+*0.2.0 Windows 네이티브 앱에서 독립 변형 문제를 실제 제출한 화면입니다. 밝은 테마·다크 모드를 제공하며 기존 과정과 새 회복 과정을 함께 사용할 수 있습니다.*
 
 ## 주요 기능
 
 | 기능 | 학습 경험 |
 | --- | --- |
 | 원리부터 실무까지 | 값·참조·스코프·클로저부터 비동기 처리와 호스트별 프로젝트까지 학습 |
+| 손코딩 다시 시작 | JS22강·React5강·TypeScript5강의 예측·안내 연습·독립 변형·복습과 도움 기록 |
 | 다섯 단계 수업 | 개념을 읽고, 코드와 문제로 확인한 뒤 직접 구현 |
 | 실제 코드 실행 | 브라우저 Worker·모듈·DOM과 로컬 Node.js에 맞는 실행 환경 사용 |
 | 행동 기반 자동 채점 | 고정 입력·관찰 조건으로 정답과 미완성·대표 오답을 구분 |
@@ -140,9 +142,10 @@ npm run dev
 | --- | --- |
 | `npm run dev` | 로컬 학습 화면 시작 |
 | `npm run check` | 교재 연결·구문·회귀·공통 실습과 예제 검사 |
+| `npm run check:recovery` | 회복32강347활동의 연결과 Node VM 실행 가능 변형 검사; DOM·모듈은 브라우저로 분리 |
 | `npm run check:node` | 고정 Node에서 11과제의 정답·starter·대표 오답·예제와 정리 검사 |
 | `npm run package:desktop` | 현재 OS/CPU에서 전체 런타임 포함 ZIP 생성·최종 해제본 대조 |
-| `node scripts/check-desktop-smoke.mjs <해제폴더> --manifest <manifest경로>` | 해당 네이티브 호스트에서 최종 앱 실행·제출·저장·종료 검사 |
+| `node scripts/check-desktop-smoke.mjs <해제폴더> --manifest <manifest경로> --output-dir <새검수폴더>` | 해당 네이티브 호스트에서 최종 앱 실행·제출·저장·종료 검사 |
 
 제작자 전용 브라우저 전수 검사는 별도 서버로 실행합니다.
 
@@ -150,9 +153,9 @@ npm run dev
 node web/serve.mjs --port 4182 --qualification
 ```
 
-`http://127.0.0.1:4182/execution/qualification.html`을 엽니다. 정답·대표 오답 경로는 이 제작자 모드에서만 제공하며 기본 학습 서버에는 노출하지 않습니다. 검사용 명령은 신뢰하는 저장소 소스에서 실행하세요.
+`http://127.0.0.1:4182/execution/qualification.html`을 엽니다. 제작자용 정답·대표 오답 경로는 이 제작자 모드에서만 제공합니다. 학습 화면의 풀이 도움에는 별도로 공개 안내55개를 제공합니다. 검사용 명령은 신뢰하는 저장소 소스에서 실행하세요.
 
-2026-10-20의 0.1.3 소스 검사는 **구조 52강·구문 318개·회귀 322 PASS/5 SKIP/실패 0**입니다. 웹에서는 SVG 28개 상태의 중심 오차 0px과 기존 디자인 동작 10그룹을 확인했습니다. 각 네이티브 CI에서 브라우저 44실습·361조건과 Node.js 11실습·110조건, 초안 복원·실패 판정·취소·정상 종료·이동 실행을 확인했습니다. Windows Node22 CI의 테스트 후 임시 폴더 잠금 오류는 같은 소스의 실패 작업 재실행으로 통과했습니다. [버전별 검증 기록](docs/verification.md)
+2026-12-01의 0.2.0 소스 검사는 **구문 391개·회귀 373 PASS/5 SKIP/실패 0**입니다. 독립 Chrome UI7그룹을 확인했고, 같은 소스의 세 네이티브 CI에서 기존 브라우저44실습361조건·Node11실습110조건과 회복JS247변형397조건을 통과했습니다. 회복 대표오답263개·대안85개, 공개 안내55개, 실제 독립 제출·초안 복원·취소·정상 종료·이동 실행도 확인했습니다. React·TypeScript100활동은 예제 입력 비교입니다. [버전별 검증 기록](docs/verification.md) · [파일과 CI 근거](docs/desktop-0.2.0-evidence.json)
 
 ## 문서와 로드맵
 
@@ -160,6 +163,7 @@ node web/serve.mjs --port 4182 --qualification
 | --- | --- |
 | 제품 목표와 학습 대상 | [기획안](docs/plan.md) |
 | 수업 순서와 요청 항목 | [52강 로드맵](docs/roadmap.md) · [71항목 대조](docs/requested-topics-audit.md) |
+| 손코딩 다시 시작 | [회복 과정 로드맵](docs/javascript-learning-roadmap.md) · [Lite 통합 범위](docs/lite-integration.md) |
 | 화면과 코드 색상 | [UI/UX 기획](docs/ui-ux-plan.md) · [코드 테마](docs/code-theme.md) |
 | 실행·자동 채점 경계 | [실행 설계](docs/runtime-design.md) · [Node 계약](docs/node-runtime-contract.md) |
 | Windows·Mac 패키지 | [패키징 안내](docs/packaging.md) · [Mac 구현·검증 계약](docs/macos-packaging-implementation.md) |

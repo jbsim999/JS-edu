@@ -1,0 +1,2526 @@
+{
+  "status": "PASS",
+  "version": "0.2.0",
+  "sourceCommit": "cc455b89a6abcd34ec6cf18ec2426ed6ce905824",
+  "createdAt": "2026-12-01T06:00:45.475Z",
+  "workflows": [
+    {
+      "id": 46585592060,
+      "name": "desktop-package-check",
+      "url": "https://github.com/jbsim999/JS-edu/actions/runs/46585592060",
+      "status": "PASS",
+      "jobs": [
+        {
+          "name": "desktop package (macOS arm64)",
+          "conclusion": "success"
+        },
+        {
+          "name": "desktop package (Windows x64)",
+          "conclusion": "success"
+        },
+        {
+          "name": "desktop package (macOS x64)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46585592155,
+      "name": "node-native-check",
+      "url": "https://github.com/jbsim999/JS-edu/actions/runs/46585592155",
+      "status": "PASS",
+      "jobs": [
+        {
+          "name": "native curriculum (ubuntu-latest, Node 24.22.0)",
+          "conclusion": "success"
+        },
+        {
+          "name": "native curriculum (windows-latest, Node 24.22.0)",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 46585592338,
+      "name": "scaffold-check",
+      "url": "https://github.com/jbsim999/JS-edu/actions/runs/46585592338",
+      "status": "PASS",
+      "jobs": [
+        {
+          "name": "structure-and-adapters (windows-latest, Node 24)",
+          "conclusion": "success"
+        },
+        {
+          "name": "structure-and-adapters (ubuntu-latest, Node 22)",
+          "conclusion": "success"
+        },
+        {
+          "name": "structure-and-adapters (windows-latest, Node 22)",
+          "conclusion": "success"
+        },
+        {
+          "name": "structure-and-adapters (ubuntu-latest, Node 24)",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "release": "https://github.com/jbsim999/JS-edu/releases/tag/v0.2.0",
+  "packages": [
+    {
+      "target": "win-x64",
+      "name": "JavaScript-edu-0.2.0-win-x64.zip",
+      "sha256": "664f8d386f90771c78787ff351a9c9c55c5eaa3b4b7fa9ee36819696e3d8cf3c",
+      "bytes": 315710740,
+      "sourceCommit": "cc455b89a6abcd34ec6cf18ec2426ed6ce905824",
+      "native": {
+        "status": "PASS",
+        "host": "win32/x64",
+        "hostVersions": {
+          "node": "24.22.0",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.8",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "149",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "4.6.11",
+          "simdutf": "7.7.0",
+          "sqlite": "3.53.4",
+          "tz": "2026d",
+          "undici": "7.29.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.2.124.43-electron.0",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "44.9.0",
+          "chrome": "152.0.7977.167"
+        },
+        "browser": {
+          "passed": true,
+          "selectedExerciseCount": 44,
+          "exerciseCount": 44,
+          "referenceConditions": 361,
+          "exampleCount": 11,
+          "runtime": [
+            {
+              "name": "timeout",
+              "passed": true
+            },
+            {
+              "name": "cancel",
+              "passed": true
+            },
+            {
+              "name": "output-limit",
+              "passed": true
+            },
+            {
+              "name": "recovery-after-termination",
+              "passed": true
+            },
+            {
+              "name": "worker-csp-header",
+              "passed": true
+            },
+            {
+              "name": "worker-csp-enforcement",
+              "passed": true
+            },
+            {
+              "name": "module-fresh-case-state",
+              "passed": true
+            },
+            {
+              "name": "module-export-then",
+              "passed": true
+            },
+            {
+              "name": "module-prototype-then",
+              "passed": true
+            },
+            {
+              "name": "module-tla-timeout",
+              "passed": true
+            },
+            {
+              "name": "module-cancel",
+              "passed": true
+            },
+            {
+              "name": "module-recovery",
+              "passed": true
+            },
+            {
+              "name": "module-namespace-csp",
+              "passed": true
+            },
+            {
+              "name": "module-namespace-csp-headers",
+              "passed": true
+            },
+            {
+              "name": "dom-cross-origin-and-fixture-isolation",
+              "passed": true
+            },
+            {
+              "name": "dom-limits-disclosed",
+              "passed": true
+            }
+          ],
+          "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) JavaScript-edu/44.9.0 Chrome/152.0.7977.167 Electron/44.9.0 Safari/537.36",
+          "limits": [
+            "실제 브라우저 검증이며 실제 기기 검증과 구별합니다.",
+            "메모리의 절대 상한·공인 성적은 보장하지 않습니다. DOM 동기 무한 반복의 강제 중지는 보장하지 않습니다."
+          ],
+          "allExercisesPassed": true,
+          "rawReportSha256": "7975e22e0d8bfd0a5e4fb5254a6e6e7707a6c0544d7c598278b94a54677eaebe"
+        },
+        "node": {
+          "passed": true,
+          "exerciseCount": 11,
+          "referenceConditions": 110,
+          "allExercisesPassed": true,
+          "rawReportSha256": "9dfe8b309a6a21d548cccbba44e991e9cc97f8e38fda5d0e84331857cf27993a"
+        },
+        "recovery": {
+          "passed": true,
+          "lessons": 32,
+          "variants": 347,
+          "referenceTypingVariants": 100,
+          "executedVariants": 247,
+          "referenceChecks": 397,
+          "incorrectSources": 263,
+          "structuralRejections": 30,
+          "alternativeSources": 85,
+          "failures": [],
+          "durationMs": 5576
+        },
+        "normalShutdown": true,
+        "packageUnchanged": true,
+        "relocatedEntry": true,
+        "launchServices": null,
+        "sourceCardChecks": [
+          {
+            "name": "source-toggle-dark-100: plus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": false,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-dark-100: minus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": true,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-dark-200: plus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": false,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-dark-200: minus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": true,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-light-200: plus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": false,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-light-200: minus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": true,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          }
+        ],
+        "screenshots": [
+          {
+            "file": "source-toggle-dark-100-plus.png",
+            "zoomFactor": 1,
+            "innerWidth": 1008,
+            "innerHeight": 655,
+            "dpr": 1,
+            "scrollWidth": 993,
+            "theme": "dark"
+          },
+          {
+            "file": "source-toggle-dark-100-minus.png",
+            "zoomFactor": 1,
+            "innerWidth": 1008,
+            "innerHeight": 655,
+            "dpr": 1,
+            "scrollWidth": 993,
+            "theme": "dark"
+          },
+          {
+            "file": "desktop-dark-100.png",
+            "zoomFactor": 1,
+            "innerWidth": 1008,
+            "innerHeight": 655,
+            "dpr": 1,
+            "scrollWidth": 993,
+            "theme": "dark"
+          },
+          {
+            "file": "desktop-dark-200.png",
+            "zoomFactor": 2,
+            "innerWidth": 504,
+            "innerHeight": 327,
+            "dpr": 2,
+            "scrollWidth": 496,
+            "theme": "dark"
+          },
+          {
+            "file": "source-toggle-dark-200-plus.png",
+            "zoomFactor": 2,
+            "innerWidth": 504,
+            "innerHeight": 327,
+            "dpr": 2,
+            "scrollWidth": 496,
+            "theme": "dark"
+          },
+          {
+            "file": "source-toggle-dark-200-minus.png",
+            "zoomFactor": 2,
+            "innerWidth": 504,
+            "innerHeight": 327,
+            "dpr": 2,
+            "scrollWidth": 496,
+            "theme": "dark"
+          },
+          {
+            "file": "source-toggle-light-200-plus.png",
+            "zoomFactor": 2,
+            "innerWidth": 504,
+            "innerHeight": 327,
+            "dpr": 2,
+            "scrollWidth": 496,
+            "theme": "light"
+          },
+          {
+            "file": "source-toggle-light-200-minus.png",
+            "zoomFactor": 2,
+            "innerWidth": 504,
+            "innerHeight": 327,
+            "dpr": 2,
+            "scrollWidth": 496,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-light-200.png",
+            "zoomFactor": 2,
+            "innerWidth": 504,
+            "innerHeight": 327,
+            "dpr": 2,
+            "scrollWidth": 496,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-light-200-glossary.png",
+            "zoomFactor": 2,
+            "innerWidth": 504,
+            "innerHeight": 327,
+            "dpr": 2,
+            "scrollWidth": 496,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-code-example-light.png",
+            "zoomFactor": 1,
+            "innerWidth": 1008,
+            "innerHeight": 655,
+            "dpr": 1,
+            "scrollWidth": 993,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-recovery-independent.png",
+            "zoomFactor": 1,
+            "innerWidth": 1008,
+            "innerHeight": 655,
+            "dpr": 1,
+            "scrollWidth": 993,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-node-200-submission.png",
+            "zoomFactor": 2,
+            "innerWidth": 504,
+            "innerHeight": 327,
+            "dpr": 2,
+            "scrollWidth": 496,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-node-100-submission.png",
+            "zoomFactor": 1,
+            "innerWidth": 1008,
+            "innerHeight": 655,
+            "dpr": 1,
+            "scrollWidth": 993,
+            "theme": "light"
+          }
+        ],
+        "limits": [
+          "Forced-parent checks cover the owned Node service PID, both ports and learner temp directories; renderer/GPU/other descendant PID absence is not measured.",
+          "Native process execution is tested; no OS security sandbox or universal process-tree guarantee",
+          "A dedicated QA profile is retained; existing user profiles are not touched"
+        ]
+      },
+      "ciArtifact": {
+        "id": 15457380703,
+        "digest": "sha256:f9aac235b3e30636c84f3e17b975e005cefc84085d65d6e00c86dcfa510e620b"
+      }
+    },
+    {
+      "target": "mac-x64",
+      "name": "JavaScript-edu-0.2.0-mac-x64.zip",
+      "sha256": "869dccac08ea58a1c9aa991806a26351b1f6d9df417898ad7f85f4114d3a917c",
+      "bytes": 195332062,
+      "sourceCommit": "cc455b89a6abcd34ec6cf18ec2426ed6ce905824",
+      "native": {
+        "status": "PASS",
+        "host": "darwin/x64",
+        "hostVersions": {
+          "node": "24.22.0",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.8",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "149",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "4.6.11",
+          "simdutf": "7.7.0",
+          "sqlite": "3.53.4",
+          "tz": "2026d",
+          "undici": "7.29.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.2.124.43-electron.0",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "44.9.0",
+          "chrome": "152.0.7977.167"
+        },
+        "browser": {
+          "passed": true,
+          "selectedExerciseCount": 44,
+          "exerciseCount": 44,
+          "referenceConditions": 361,
+          "exampleCount": 11,
+          "runtime": [
+            {
+              "name": "timeout",
+              "passed": true
+            },
+            {
+              "name": "cancel",
+              "passed": true
+            },
+            {
+              "name": "output-limit",
+              "passed": true
+            },
+            {
+              "name": "recovery-after-termination",
+              "passed": true
+            },
+            {
+              "name": "worker-csp-header",
+              "passed": true
+            },
+            {
+              "name": "worker-csp-enforcement",
+              "passed": true
+            },
+            {
+              "name": "module-fresh-case-state",
+              "passed": true
+            },
+            {
+              "name": "module-export-then",
+              "passed": true
+            },
+            {
+              "name": "module-prototype-then",
+              "passed": true
+            },
+            {
+              "name": "module-tla-timeout",
+              "passed": true
+            },
+            {
+              "name": "module-cancel",
+              "passed": true
+            },
+            {
+              "name": "module-recovery",
+              "passed": true
+            },
+            {
+              "name": "module-namespace-csp",
+              "passed": true
+            },
+            {
+              "name": "module-namespace-csp-headers",
+              "passed": true
+            },
+            {
+              "name": "dom-cross-origin-and-fixture-isolation",
+              "passed": true
+            },
+            {
+              "name": "dom-limits-disclosed",
+              "passed": true
+            }
+          ],
+          "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) JavaScript-edu/44.9.0 Chrome/152.0.7977.167 Electron/44.9.0 Safari/537.36",
+          "limits": [
+            "실제 브라우저 검증이며 실제 기기 검증과 구별합니다.",
+            "메모리의 절대 상한·공인 성적은 보장하지 않습니다. DOM 동기 무한 반복의 강제 중지는 보장하지 않습니다."
+          ],
+          "allExercisesPassed": true,
+          "rawReportSha256": "99a16f9fba98c31943ce105abdd62c6edcea91ea4f2d273ee371c427c99e4ccf"
+        },
+        "node": {
+          "passed": true,
+          "exerciseCount": 11,
+          "referenceConditions": 110,
+          "allExercisesPassed": true,
+          "rawReportSha256": "1cb5ee7210d6f1a7f65c1112b64068039641b8e693c7a1b55d9383c4b047632e"
+        },
+        "recovery": {
+          "passed": true,
+          "lessons": 32,
+          "variants": 347,
+          "referenceTypingVariants": 100,
+          "executedVariants": 247,
+          "referenceChecks": 397,
+          "incorrectSources": 263,
+          "structuralRejections": 30,
+          "alternativeSources": 85,
+          "failures": [],
+          "durationMs": 25238
+        },
+        "normalShutdown": true,
+        "packageUnchanged": true,
+        "relocatedEntry": true,
+        "launchServices": true,
+        "sourceCardChecks": [
+          {
+            "name": "source-toggle-dark-100: plus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": false,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-dark-100: minus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": true,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-dark-200: plus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": false,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-dark-200: minus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": true,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-light-200: plus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": false,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-light-200: minus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": true,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          }
+        ],
+        "screenshots": [
+          {
+            "file": "source-toggle-dark-100-plus.png",
+            "zoomFactor": 1,
+            "innerWidth": 1440,
+            "innerHeight": 932,
+            "dpr": 1,
+            "scrollWidth": 1425,
+            "theme": "dark"
+          },
+          {
+            "file": "source-toggle-dark-100-minus.png",
+            "zoomFactor": 1,
+            "innerWidth": 1440,
+            "innerHeight": 932,
+            "dpr": 1,
+            "scrollWidth": 1425,
+            "theme": "dark"
+          },
+          {
+            "file": "desktop-dark-100.png",
+            "zoomFactor": 1,
+            "innerWidth": 1440,
+            "innerHeight": 932,
+            "dpr": 1,
+            "scrollWidth": 1425,
+            "theme": "dark"
+          },
+          {
+            "file": "desktop-dark-200.png",
+            "zoomFactor": 2,
+            "innerWidth": 720,
+            "innerHeight": 466,
+            "dpr": 2,
+            "scrollWidth": 712,
+            "theme": "dark"
+          },
+          {
+            "file": "source-toggle-dark-200-plus.png",
+            "zoomFactor": 2,
+            "innerWidth": 720,
+            "innerHeight": 466,
+            "dpr": 2,
+            "scrollWidth": 712,
+            "theme": "dark"
+          },
+          {
+            "file": "source-toggle-dark-200-minus.png",
+            "zoomFactor": 2,
+            "innerWidth": 720,
+            "innerHeight": 466,
+            "dpr": 2,
+            "scrollWidth": 712,
+            "theme": "dark"
+          },
+          {
+            "file": "source-toggle-light-200-plus.png",
+            "zoomFactor": 2,
+            "innerWidth": 720,
+            "innerHeight": 466,
+            "dpr": 2,
+            "scrollWidth": 712,
+            "theme": "light"
+          },
+          {
+            "file": "source-toggle-light-200-minus.png",
+            "zoomFactor": 2,
+            "innerWidth": 720,
+            "innerHeight": 466,
+            "dpr": 2,
+            "scrollWidth": 712,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-light-200.png",
+            "zoomFactor": 2,
+            "innerWidth": 720,
+            "innerHeight": 466,
+            "dpr": 2,
+            "scrollWidth": 712,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-light-200-glossary.png",
+            "zoomFactor": 2,
+            "innerWidth": 720,
+            "innerHeight": 466,
+            "dpr": 2,
+            "scrollWidth": 712,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-code-example-light.png",
+            "zoomFactor": 1,
+            "innerWidth": 1440,
+            "innerHeight": 932,
+            "dpr": 1,
+            "scrollWidth": 1425,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-recovery-independent.png",
+            "zoomFactor": 1,
+            "innerWidth": 1440,
+            "innerHeight": 932,
+            "dpr": 1,
+            "scrollWidth": 1425,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-node-200-submission.png",
+            "zoomFactor": 2,
+            "innerWidth": 720,
+            "innerHeight": 466,
+            "dpr": 2,
+            "scrollWidth": 712,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-node-100-submission.png",
+            "zoomFactor": 1,
+            "innerWidth": 1440,
+            "innerHeight": 932,
+            "dpr": 1,
+            "scrollWidth": 1425,
+            "theme": "light"
+          }
+        ],
+        "limits": [
+          "Forced-parent checks cover the owned Node service PID, both ports and learner temp directories; renderer/GPU/other descendant PID absence is not measured.",
+          "Native process execution is tested; no OS security sandbox or universal process-tree guarantee",
+          "A dedicated QA profile is retained; existing user profiles are not touched",
+          "Unsigned wrapper; no Developer ID signing, notarization or downloaded-archive Gatekeeper approval."
+        ],
+        "vendorSignatures": {
+          "electron": {
+            "status": "PASS_ORIGINAL_BYTES_AND_CODE_SIGNATURE_SCOPE",
+            "scope": "Original upstream bytes and individual Mach-O signatures; complete bundle signature is NOT verified",
+            "architecture": "x64",
+            "version": "44.9.0",
+            "vendorRoot": "/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-x64-a0967336-49b5-4689-8439-662b2f79e2bd/final-zip-extracted/JavaScript-edu-0.2.0-mac-x64/JavaScript-edu.app/Contents/Resources/vendor/electron",
+            "bundleSignatureVerified": false,
+            "images": [
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+                "sha256": "a569be525db4a370590f6c0c67175c99a56698bdb2023deb707e7709aa72e1f5",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/0/Electron Framework"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/0/Electron Framework: code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/0/Electron Framework"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/0/Electron Framework: code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/app_shim_loader",
+                "sha256": "117e35dc476dd04c4f72e48328ecdcd896d2bcc5ee87e7fa23374ce4d408b359",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/1/app_shim_loader"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/1/app_shim_loader: code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/1/app_shim_loader"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/1/app_shim_loader: code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+                "sha256": "a080735b9c927e852cd667f45eae75f5d900e684d8d03fe17a60c81cdce4059a",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/2/chrome_crashpad_handler"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/2/chrome_crashpad_handler: code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/2/chrome_crashpad_handler"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/2/chrome_crashpad_handler: code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+                "sha256": "bfde967c831a9cd085af4cff014df988c0dc1da2201fdecddb03cd46dc4076f8",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/3/libffmpeg.dylib"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/3/libffmpeg.dylib: code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/3/libffmpeg.dylib"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/3/libffmpeg.dylib: code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libvk_swiftshader.dylib",
+                "sha256": "1d519071783399212e94d52be45a68abd11c02bec9b641a87969c1d37b6fad3a",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/4/libvk_swiftshader.dylib"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/4/libvk_swiftshader.dylib: code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/4/libvk_swiftshader.dylib"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/4/libvk_swiftshader.dylib: code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Helper (GPU).app/Contents/MacOS/Electron Helper (GPU)",
+                "sha256": "affc29c87739befdba757073868496ff3bbca90237bc5233baf0e871480e775c",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/5/Electron Helper (GPU)"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/5/Electron Helper (GPU): code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/5/Electron Helper (GPU)"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/5/Electron Helper (GPU): code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Helper (Plugin).app/Contents/MacOS/Electron Helper (Plugin)",
+                "sha256": "3b696d0b5b8f7282e4bec11ac0a01b0e077b8686d024edb9483d06db874f0b14",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/6/Electron Helper (Plugin)"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/6/Electron Helper (Plugin): code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/6/Electron Helper (Plugin)"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/6/Electron Helper (Plugin): code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer)",
+                "sha256": "82001827ceba5d02c4602f196949f9e87837d58b1c62ef8fbb581b61c4a61485",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/7/Electron Helper (Renderer)"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/7/Electron Helper (Renderer): code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/7/Electron Helper (Renderer)"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/7/Electron Helper (Renderer): code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper",
+                "sha256": "7117906fb39d892d3f7147edb979eafe2d7231cb8b36dbfcaefb92f26d9bb8f8",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/8/Electron Helper"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/8/Electron Helper: code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/8/Electron Helper"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/8/Electron Helper: code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Mantle.framework/Versions/A/Mantle",
+                "sha256": "00f98b393f57174a924a2c1fff08b5ceceefbce7744c47b538d420d7314b1d0e",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/9/Mantle"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/9/Mantle: code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/9/Mantle"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/9/Mantle: code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/ReactiveObjC.framework/Versions/A/ReactiveObjC",
+                "sha256": "c67ff0d893c880b47c6b4f37e5417cb33abfe1b18bf07e4f7ee6a9114190f0fa",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/10/ReactiveObjC"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/10/ReactiveObjC: code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/10/ReactiveObjC"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/10/ReactiveObjC: code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Squirrel.framework/Versions/A/Resources/ShipIt",
+                "sha256": "551ee746074641cc235ffb64aa94d8905309a1f41c6d8641244f96eb150328c5",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/11/ShipIt"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/11/ShipIt: code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/11/ShipIt"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/11/ShipIt: code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel",
+                "sha256": "ea0bf2334d2912bf50b9b022b49ae6a91c8b238f31223fdfc5b6213c07d1e14b",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/12/Squirrel"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/12/Squirrel: code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/12/Squirrel"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/12/Squirrel: code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              },
+              {
+                "path": "Electron.app/Contents/MacOS/Electron",
+                "sha256": "4ef02be9b0c0c6921ef336ce642c1d89fab22c5b7f063c8eb56f6481e59d687b",
+                "architecture": "x64",
+                "signed": false,
+                "kind": "original-unsigned",
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/13/Electron"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/13/Electron: code object is not signed at all\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/13/Electron"
+                  ],
+                  "exitCode": 1,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-6CKhXK/13/Electron: code object is not signed at all\nIn architecture: x86_64\n"
+                },
+                "status": "UNSIGNED"
+              }
+            ],
+            "bundle": {
+              "display": {
+                "command": "/usr/bin/codesign",
+                "args": [
+                  "--display",
+                  "--verbose=4",
+                  "/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-x64-a0967336-49b5-4689-8439-662b2f79e2bd/final-zip-extracted/JavaScript-edu-0.2.0-mac-x64/JavaScript-edu.app/Contents/Resources/vendor/electron/Electron.app"
+                ],
+                "exitCode": 1,
+                "signal": null,
+                "stdout": "",
+                "stderr": "/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-x64-a0967336-49b5-4689-8439-662b2f79e2bd/final-zip-extracted/JavaScript-edu-0.2.0-mac-x64/JavaScript-edu.app/Contents/Resources/vendor/electron/Electron.app: code object is not signed at all\n"
+              },
+              "verification": {
+                "command": "/usr/bin/codesign",
+                "args": [
+                  "--verify",
+                  "--deep",
+                  "--strict",
+                  "--all-architectures",
+                  "--verbose=2",
+                  "/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-x64-a0967336-49b5-4689-8439-662b2f79e2bd/final-zip-extracted/JavaScript-edu-0.2.0-mac-x64/JavaScript-edu.app/Contents/Resources/vendor/electron/Electron.app"
+                ],
+                "exitCode": 1,
+                "signal": null,
+                "stdout": "",
+                "stderr": "/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-x64-a0967336-49b5-4689-8439-662b2f79e2bd/final-zip-extracted/JavaScript-edu-0.2.0-mac-x64/JavaScript-edu.app/Contents/Resources/vendor/electron/Electron.app: code object is not signed at all\nIn architecture: x86_64\n"
+              },
+              "status": "UNSIGNED"
+            }
+          },
+          "node": {
+            "signed": true,
+            "kind": "upstream-signature-see-details",
+            "verification": "codesign-strict-pass",
+            "details": "Executable=/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-x64-a0967336-49b5-4689-8439-662b2f79e2bd/final-zip-extracted/JavaScript-edu-0.2.0-mac-x64/JavaScript-edu.app/Contents/Resources/vendor/node/node-v24.22.0-darwin-x64/bin/node\nIdentifier=node\nFormat=Mach-O thin (x86_64)\nCodeDirectory v=20500 size=974416 flags=0x10000(runtime) hashes=30440+7 location=embedded\nVersionPlatform=1\nVersionMin=853248\nVersionSDK=983040\nHash type=sha256 size=32\nCandidateCDHash sha256=fb34279b950f3cc167e92e611429aa4273a67784\nCandidateCDHashFull sha256=fb34279b950f3cc167e92e611429aa4273a67784ebdcd616f81069fed73ce437\nHash choices=sha256\nCMSDigest=fb34279b950f3cc167e92e611429aa4273a67784ebdcd616f81069fed73ce437\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=94560256\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=fb34279b950f3cc167e92e611429aa4273a67784\nSignature size=8986\nAuthority=Developer ID Application: Node.js Foundation (HX7739G8FX)\nAuthority=Developer ID Certification Authority\nAuthority=Apple Root CA\nTimestamp=Oct 14, 2026 at 7:53:31 AM\nInfo.plist=not bound\nTeamIdentifier=HX7739G8FX\nRuntime Version=15.0.0\nSealed Resources=none\nInternal requirements count=1 size=164\n",
+            "verificationOutput": "/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-x64-a0967336-49b5-4689-8439-662b2f79e2bd/final-zip-extracted/JavaScript-edu-0.2.0-mac-x64/JavaScript-edu.app/Contents/Resources/vendor/node/node-v24.22.0-darwin-x64/bin/node: valid on disk\n/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-x64-a0967336-49b5-4689-8439-662b2f79e2bd/final-zip-extracted/JavaScript-edu-0.2.0-mac-x64/JavaScript-edu.app/Contents/Resources/vendor/node/node-v24.22.0-darwin-x64/bin/node: satisfies its Designated Requirement\n"
+          }
+        }
+      },
+      "ciArtifact": {
+        "id": 15457164423,
+        "digest": "sha256:23517a7af55eeb1637d424c9bb08c9f23a2333d60c1677f6e16bf1bcd22204a2"
+      }
+    },
+    {
+      "target": "mac-arm64",
+      "name": "JavaScript-edu-0.2.0-mac-arm64.zip",
+      "sha256": "473273bf4f21d73fe16dbd0d73f2bcb83e9a14566a226c65f1e10e1ad1bee881",
+      "bytes": 190184553,
+      "sourceCommit": "cc455b89a6abcd34ec6cf18ec2426ed6ce905824",
+      "native": {
+        "status": "PASS",
+        "host": "darwin/arm64",
+        "hostVersions": {
+          "node": "24.22.0",
+          "acorn": "8.18.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.8",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.3",
+          "merve": "1.2.2",
+          "modules": "149",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.70.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "4.6.11",
+          "simdutf": "7.7.0",
+          "sqlite": "3.53.4",
+          "tz": "2026d",
+          "undici": "7.29.1",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.2.124.43-electron.0",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "44.9.0",
+          "chrome": "152.0.7977.167"
+        },
+        "browser": {
+          "passed": true,
+          "selectedExerciseCount": 44,
+          "exerciseCount": 44,
+          "referenceConditions": 361,
+          "exampleCount": 11,
+          "runtime": [
+            {
+              "name": "timeout",
+              "passed": true
+            },
+            {
+              "name": "cancel",
+              "passed": true
+            },
+            {
+              "name": "output-limit",
+              "passed": true
+            },
+            {
+              "name": "recovery-after-termination",
+              "passed": true
+            },
+            {
+              "name": "worker-csp-header",
+              "passed": true
+            },
+            {
+              "name": "worker-csp-enforcement",
+              "passed": true
+            },
+            {
+              "name": "module-fresh-case-state",
+              "passed": true
+            },
+            {
+              "name": "module-export-then",
+              "passed": true
+            },
+            {
+              "name": "module-prototype-then",
+              "passed": true
+            },
+            {
+              "name": "module-tla-timeout",
+              "passed": true
+            },
+            {
+              "name": "module-cancel",
+              "passed": true
+            },
+            {
+              "name": "module-recovery",
+              "passed": true
+            },
+            {
+              "name": "module-namespace-csp",
+              "passed": true
+            },
+            {
+              "name": "module-namespace-csp-headers",
+              "passed": true
+            },
+            {
+              "name": "dom-cross-origin-and-fixture-isolation",
+              "passed": true
+            },
+            {
+              "name": "dom-limits-disclosed",
+              "passed": true
+            }
+          ],
+          "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) JavaScript-edu/44.9.0 Chrome/152.0.7977.167 Electron/44.9.0 Safari/537.36",
+          "limits": [
+            "실제 브라우저 검증이며 실제 기기 검증과 구별합니다.",
+            "메모리의 절대 상한·공인 성적은 보장하지 않습니다. DOM 동기 무한 반복의 강제 중지는 보장하지 않습니다."
+          ],
+          "allExercisesPassed": true,
+          "rawReportSha256": "9e66c71c9d0cec642d5708106a129aef4d9b43c2cc06c170cbdd7d2acdaf7423"
+        },
+        "node": {
+          "passed": true,
+          "exerciseCount": 11,
+          "referenceConditions": 110,
+          "allExercisesPassed": true,
+          "rawReportSha256": "62570b7f968fa6152878a99a9b962090d3af5b8d5f6e964af712793ca9f4d78a"
+        },
+        "recovery": {
+          "passed": true,
+          "lessons": 32,
+          "variants": 347,
+          "referenceTypingVariants": 100,
+          "executedVariants": 247,
+          "referenceChecks": 397,
+          "incorrectSources": 263,
+          "structuralRejections": 30,
+          "alternativeSources": 85,
+          "failures": [],
+          "durationMs": 7664
+        },
+        "normalShutdown": true,
+        "packageUnchanged": true,
+        "relocatedEntry": true,
+        "launchServices": true,
+        "sourceCardChecks": [
+          {
+            "name": "source-toggle-dark-100: plus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": false,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-dark-100: minus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": true,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-dark-200: plus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": false,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-dark-200: minus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": true,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-light-200: plus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": false,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          },
+          {
+            "name": "source-toggle-light-200: minus centered in actual app",
+            "passed": true,
+            "details": {
+              "open": true,
+              "hidden": "true",
+              "offsets": [
+                {
+                  "x": 0,
+                  "y": 0
+                }
+              ]
+            }
+          }
+        ],
+        "screenshots": [
+          {
+            "file": "source-toggle-dark-100-plus.png",
+            "zoomFactor": 1,
+            "innerWidth": 1024,
+            "innerHeight": 653,
+            "dpr": 1,
+            "scrollWidth": 1009,
+            "theme": "dark"
+          },
+          {
+            "file": "source-toggle-dark-100-minus.png",
+            "zoomFactor": 1,
+            "innerWidth": 1024,
+            "innerHeight": 653,
+            "dpr": 1,
+            "scrollWidth": 1009,
+            "theme": "dark"
+          },
+          {
+            "file": "desktop-dark-100.png",
+            "zoomFactor": 1,
+            "innerWidth": 1024,
+            "innerHeight": 653,
+            "dpr": 1,
+            "scrollWidth": 1009,
+            "theme": "dark"
+          },
+          {
+            "file": "desktop-dark-200.png",
+            "zoomFactor": 2,
+            "innerWidth": 512,
+            "innerHeight": 326,
+            "dpr": 2,
+            "scrollWidth": 504,
+            "theme": "dark"
+          },
+          {
+            "file": "source-toggle-dark-200-plus.png",
+            "zoomFactor": 2,
+            "innerWidth": 512,
+            "innerHeight": 326,
+            "dpr": 2,
+            "scrollWidth": 504,
+            "theme": "dark"
+          },
+          {
+            "file": "source-toggle-dark-200-minus.png",
+            "zoomFactor": 2,
+            "innerWidth": 512,
+            "innerHeight": 326,
+            "dpr": 2,
+            "scrollWidth": 504,
+            "theme": "dark"
+          },
+          {
+            "file": "source-toggle-light-200-plus.png",
+            "zoomFactor": 2,
+            "innerWidth": 512,
+            "innerHeight": 326,
+            "dpr": 2,
+            "scrollWidth": 504,
+            "theme": "light"
+          },
+          {
+            "file": "source-toggle-light-200-minus.png",
+            "zoomFactor": 2,
+            "innerWidth": 512,
+            "innerHeight": 326,
+            "dpr": 2,
+            "scrollWidth": 504,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-light-200.png",
+            "zoomFactor": 2,
+            "innerWidth": 512,
+            "innerHeight": 326,
+            "dpr": 2,
+            "scrollWidth": 504,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-light-200-glossary.png",
+            "zoomFactor": 2,
+            "innerWidth": 512,
+            "innerHeight": 326,
+            "dpr": 2,
+            "scrollWidth": 504,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-code-example-light.png",
+            "zoomFactor": 1,
+            "innerWidth": 1024,
+            "innerHeight": 653,
+            "dpr": 1,
+            "scrollWidth": 1009,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-recovery-independent.png",
+            "zoomFactor": 1,
+            "innerWidth": 1024,
+            "innerHeight": 653,
+            "dpr": 1,
+            "scrollWidth": 1009,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-node-200-submission.png",
+            "zoomFactor": 2,
+            "innerWidth": 512,
+            "innerHeight": 326,
+            "dpr": 2,
+            "scrollWidth": 504,
+            "theme": "light"
+          },
+          {
+            "file": "desktop-node-100-submission.png",
+            "zoomFactor": 1,
+            "innerWidth": 1024,
+            "innerHeight": 653,
+            "dpr": 1,
+            "scrollWidth": 1009,
+            "theme": "light"
+          }
+        ],
+        "limits": [
+          "Forced-parent checks cover the owned Node service PID, both ports and learner temp directories; renderer/GPU/other descendant PID absence is not measured.",
+          "Native process execution is tested; no OS security sandbox or universal process-tree guarantee",
+          "A dedicated QA profile is retained; existing user profiles are not touched",
+          "Unsigned wrapper; no Developer ID signing, notarization or downloaded-archive Gatekeeper approval."
+        ],
+        "vendorSignatures": {
+          "electron": {
+            "status": "PASS_ORIGINAL_BYTES_AND_CODE_SIGNATURE_SCOPE",
+            "scope": "Original upstream bytes and individual Mach-O signatures; complete bundle signature is NOT verified",
+            "architecture": "arm64",
+            "version": "44.9.0",
+            "vendorRoot": "/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-arm64-260b673b-2df0-41e2-a479-b9d402ffcd79/final-zip-extracted/JavaScript-edu-0.2.0-mac-arm64/JavaScript-edu.app/Contents/Resources/vendor/electron",
+            "bundleSignatureVerified": false,
+            "images": [
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+                "sha256": "dff15be79e4a24dc573823d3fad6875535577b316364a5b94b39ef4b7cadb902",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 49347,
+                "codeDirectorySha256": "c32a24b4bfbc6322d5709b252c66f334110f955ab8cf86ccc1cda7c6187b6574",
+                "codePagesVerified": true,
+                "offset": 202123936,
+                "size": 1579248,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/0/Electron Framework"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/0/Electron Framework\nIdentifier=Electron Framework\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=1579224 flags=0x20002(adhoc,linker-signed) hashes=49347+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=c32a24b4bfbc6322d5709b252c66f334110f955a\nCandidateCDHashFull sha256=c32a24b4bfbc6322d5709b252c66f334110f955ab8cf86ccc1cda7c6187b6574\nHash choices=sha256\nCMSDigest=c32a24b4bfbc6322d5709b252c66f334110f955ab8cf86ccc1cda7c6187b6574\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=191905792\nExecutable Segment flags=0x0\nPage size=4096\nCDHash=c32a24b4bfbc6322d5709b252c66f334110f955a\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/0/Electron Framework"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/0/Electron Framework: valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/0/Electron Framework: satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/app_shim_loader",
+                "sha256": "e5af674d838138471465fd283ce25d1f0497160fb54ef4dba6909180bc874dac",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 13,
+                "codeDirectorySha256": "5c78546d001412e271bb0e958469bedfb7ac2f24e7a16c8a0899050ae3c4fd17",
+                "codePagesVerified": true,
+                "offset": 50800,
+                "size": 544,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/1/app_shim_loader"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/1/app_shim_loader\nIdentifier=app_shim_loader\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=520 flags=0x20002(adhoc,linker-signed) hashes=13+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=5c78546d001412e271bb0e958469bedfb7ac2f24\nCandidateCDHashFull sha256=5c78546d001412e271bb0e958469bedfb7ac2f24e7a16c8a0899050ae3c4fd17\nHash choices=sha256\nCMSDigest=5c78546d001412e271bb0e958469bedfb7ac2f24e7a16c8a0899050ae3c4fd17\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=16384\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=5c78546d001412e271bb0e958469bedfb7ac2f24\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/1/app_shim_loader"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/1/app_shim_loader: valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/1/app_shim_loader: satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler",
+                "sha256": "9f29ce2a82f3d8b1a211ac0575350bd2343c56bc66b84f14472ad4cd7ebf553d",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 298,
+                "codeDirectorySha256": "b767da092a7f86d416f3f7a8bb5dd01c576e9ee935a14d735680c376f23d7ff0",
+                "codePagesVerified": true,
+                "offset": 1217952,
+                "size": 9680,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/2/chrome_crashpad_handler"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/2/chrome_crashpad_handler\nIdentifier=chrome_crashpad_handler\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=9656 flags=0x20002(adhoc,linker-signed) hashes=298+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=b767da092a7f86d416f3f7a8bb5dd01c576e9ee9\nCandidateCDHashFull sha256=b767da092a7f86d416f3f7a8bb5dd01c576e9ee935a14d735680c376f23d7ff0\nHash choices=sha256\nCMSDigest=b767da092a7f86d416f3f7a8bb5dd01c576e9ee935a14d735680c376f23d7ff0\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=1064960\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=b767da092a7f86d416f3f7a8bb5dd01c576e9ee9\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/2/chrome_crashpad_handler"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/2/chrome_crashpad_handler: valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/2/chrome_crashpad_handler: satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib",
+                "sha256": "a5cffcbd41645f7de02341423f229ef312c92b6c9b27a7092e3b99a736e84e65",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 562,
+                "codeDirectorySha256": "f1f96e91c73549a5e1d611663511384cc9cb10f44e4160247192d1f12427e3b3",
+                "codePagesVerified": true,
+                "offset": 2299856,
+                "size": 18112,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/3/libffmpeg.dylib"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/3/libffmpeg.dylib\nIdentifier=libffmpeg.dylib\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=18088 flags=0x20002(adhoc,linker-signed) hashes=562+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=f1f96e91c73549a5e1d611663511384cc9cb10f4\nCandidateCDHashFull sha256=f1f96e91c73549a5e1d611663511384cc9cb10f44e4160247192d1f12427e3b3\nHash choices=sha256\nCMSDigest=f1f96e91c73549a5e1d611663511384cc9cb10f44e4160247192d1f12427e3b3\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=2015232\nExecutable Segment flags=0x0\nPage size=4096\nCDHash=f1f96e91c73549a5e1d611663511384cc9cb10f4\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/3/libffmpeg.dylib"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/3/libffmpeg.dylib: valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/3/libffmpeg.dylib: satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libvk_swiftshader.dylib",
+                "sha256": "71509f904b602128340a2927a9d54e14a4a761e16839c65bf03496f270ca1101",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 4024,
+                "codeDirectorySha256": "08327aba049a4588c34e846191311b4ac85f4e3cbd97f600d7250be74d5b7948",
+                "codePagesVerified": true,
+                "offset": 16478368,
+                "size": 128912,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/4/libvk_swiftshader.dylib"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/4/libvk_swiftshader.dylib\nIdentifier=libvk_swiftshader.dylib\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=128888 flags=0x20002(adhoc,linker-signed) hashes=4024+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=08327aba049a4588c34e846191311b4ac85f4e3c\nCandidateCDHashFull sha256=08327aba049a4588c34e846191311b4ac85f4e3cbd97f600d7250be74d5b7948\nHash choices=sha256\nCMSDigest=08327aba049a4588c34e846191311b4ac85f4e3cbd97f600d7250be74d5b7948\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=15646720\nExecutable Segment flags=0x0\nPage size=4096\nCDHash=08327aba049a4588c34e846191311b4ac85f4e3c\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/4/libvk_swiftshader.dylib"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/4/libvk_swiftshader.dylib: valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/4/libvk_swiftshader.dylib: satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Helper (GPU).app/Contents/MacOS/Electron Helper (GPU)",
+                "sha256": "0a5c8e2455292b57cdaaab809ead1a2aa9fd4fbcb57a3375e36d87283a61542c",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 50,
+                "codeDirectorySha256": "c1a4a1e8fb7cc9f6c2e587e9fb358b6401485bc70c834e21ac3b462696e86147",
+                "codePagesVerified": true,
+                "offset": 201856,
+                "size": 1744,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/5/Electron Helper (GPU)"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/5/Electron Helper (GPU)\nIdentifier=Electron Helper (GPU)\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=1720 flags=0x20002(adhoc,linker-signed) hashes=50+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=c1a4a1e8fb7cc9f6c2e587e9fb358b6401485bc7\nCandidateCDHashFull sha256=c1a4a1e8fb7cc9f6c2e587e9fb358b6401485bc70c834e21ac3b462696e86147\nHash choices=sha256\nCMSDigest=c1a4a1e8fb7cc9f6c2e587e9fb358b6401485bc70c834e21ac3b462696e86147\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=163840\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=c1a4a1e8fb7cc9f6c2e587e9fb358b6401485bc7\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/5/Electron Helper (GPU)"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/5/Electron Helper (GPU): valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/5/Electron Helper (GPU): satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Helper (Plugin).app/Contents/MacOS/Electron Helper (Plugin)",
+                "sha256": "e144cc320cc89c1fe702a371ec873cadc775a2c2d48fad8faafb8b8fe13fe57c",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 50,
+                "codeDirectorySha256": "f86158c2033ed434aeb8cc93ce115020f5bab96a292d02ff89892deee4a59476",
+                "codePagesVerified": true,
+                "offset": 201856,
+                "size": 1744,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/6/Electron Helper (Plugin)"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/6/Electron Helper (Plugin)\nIdentifier=Electron Helper (Plugin)\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=1720 flags=0x20002(adhoc,linker-signed) hashes=50+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=f86158c2033ed434aeb8cc93ce115020f5bab96a\nCandidateCDHashFull sha256=f86158c2033ed434aeb8cc93ce115020f5bab96a292d02ff89892deee4a59476\nHash choices=sha256\nCMSDigest=f86158c2033ed434aeb8cc93ce115020f5bab96a292d02ff89892deee4a59476\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=163840\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=f86158c2033ed434aeb8cc93ce115020f5bab96a\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/6/Electron Helper (Plugin)"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/6/Electron Helper (Plugin): valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/6/Electron Helper (Plugin): satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Helper (Renderer).app/Contents/MacOS/Electron Helper (Renderer)",
+                "sha256": "df4ded2f2606052deb4eea5e28eb8168124f6bcc2fec46da59d4c577bec057c6",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 50,
+                "codeDirectorySha256": "b5786e7845680a64720850fca94fb0971028ea393cfb154c5155c5d510746384",
+                "codePagesVerified": true,
+                "offset": 201856,
+                "size": 1744,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/7/Electron Helper (Renderer)"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/7/Electron Helper (Renderer)\nIdentifier=Electron Helper (Renderer)\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=1720 flags=0x20002(adhoc,linker-signed) hashes=50+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=b5786e7845680a64720850fca94fb0971028ea39\nCandidateCDHashFull sha256=b5786e7845680a64720850fca94fb0971028ea393cfb154c5155c5d510746384\nHash choices=sha256\nCMSDigest=b5786e7845680a64720850fca94fb0971028ea393cfb154c5155c5d510746384\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=163840\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=b5786e7845680a64720850fca94fb0971028ea39\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/7/Electron Helper (Renderer)"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/7/Electron Helper (Renderer): valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/7/Electron Helper (Renderer): satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Electron Helper.app/Contents/MacOS/Electron Helper",
+                "sha256": "50859281bf6f3f3e8d5a260adefd30919b24cb895682f5f82b79725665169cd3",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 50,
+                "codeDirectorySha256": "47a639912cc3b1d6e05721747cbf381c0cfc3ec3eddd237fbd47bcde6c60a203",
+                "codePagesVerified": true,
+                "offset": 201856,
+                "size": 1728,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/8/Electron Helper"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/8/Electron Helper\nIdentifier=Electron Helper\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=1704 flags=0x20002(adhoc,linker-signed) hashes=50+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=47a639912cc3b1d6e05721747cbf381c0cfc3ec3\nCandidateCDHashFull sha256=47a639912cc3b1d6e05721747cbf381c0cfc3ec3eddd237fbd47bcde6c60a203\nHash choices=sha256\nCMSDigest=47a639912cc3b1d6e05721747cbf381c0cfc3ec3eddd237fbd47bcde6c60a203\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=163840\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=47a639912cc3b1d6e05721747cbf381c0cfc3ec3\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/8/Electron Helper"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/8/Electron Helper: valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/8/Electron Helper: satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Mantle.framework/Versions/A/Mantle",
+                "sha256": "79f9c8884ff96198f0a93ec7b0f74a4746b4918a7039474a64529cdf6c657262",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 31,
+                "codeDirectorySha256": "86d8d966b6cc0a4c4c1c2243ec7298e22165ac2b62d35974112a824be3dec8f0",
+                "codePagesVerified": true,
+                "offset": 125536,
+                "size": 1120,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/9/Mantle"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/9/Mantle\nIdentifier=Mantle\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=1096 flags=0x20002(adhoc,linker-signed) hashes=31+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=86d8d966b6cc0a4c4c1c2243ec7298e22165ac2b\nCandidateCDHashFull sha256=86d8d966b6cc0a4c4c1c2243ec7298e22165ac2b62d35974112a824be3dec8f0\nHash choices=sha256\nCMSDigest=86d8d966b6cc0a4c4c1c2243ec7298e22165ac2b62d35974112a824be3dec8f0\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=81920\nExecutable Segment flags=0x0\nPage size=4096\nCDHash=86d8d966b6cc0a4c4c1c2243ec7298e22165ac2b\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/9/Mantle"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/9/Mantle: valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/9/Mantle: satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/ReactiveObjC.framework/Versions/A/ReactiveObjC",
+                "sha256": "4e81640f0069a2f1a8f57d7b102ca3fb8509a0b9c009418d6612da8e9a12203c",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 86,
+                "codeDirectorySha256": "a5aa7eee8a9e0c1064e2f8af09801906d463132dcc3794e6dd96caffa4872fcb",
+                "codePagesVerified": true,
+                "offset": 349856,
+                "size": 2880,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/10/ReactiveObjC"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/10/ReactiveObjC\nIdentifier=ReactiveObjC\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=2856 flags=0x20002(adhoc,linker-signed) hashes=86+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=a5aa7eee8a9e0c1064e2f8af09801906d463132d\nCandidateCDHashFull sha256=a5aa7eee8a9e0c1064e2f8af09801906d463132dcc3794e6dd96caffa4872fcb\nHash choices=sha256\nCMSDigest=a5aa7eee8a9e0c1064e2f8af09801906d463132dcc3794e6dd96caffa4872fcb\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=262144\nExecutable Segment flags=0x0\nPage size=4096\nCDHash=a5aa7eee8a9e0c1064e2f8af09801906d463132d\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/10/ReactiveObjC"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/10/ReactiveObjC: valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/10/ReactiveObjC: satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Squirrel.framework/Versions/A/Resources/ShipIt",
+                "sha256": "0176d3b636edeb92c508bde0fc9eccbb12de885d86757739c561593e6bd810c9",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 31,
+                "codeDirectorySha256": "0303a0a6f6e7ad9423e327d581053ccdf0f75100fbeba2da7c32ff585e051302",
+                "codePagesVerified": true,
+                "offset": 124624,
+                "size": 1120,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/11/ShipIt"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/11/ShipIt\nIdentifier=ShipIt\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=1096 flags=0x20002(adhoc,linker-signed) hashes=31+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=0303a0a6f6e7ad9423e327d581053ccdf0f75100\nCandidateCDHashFull sha256=0303a0a6f6e7ad9423e327d581053ccdf0f75100fbeba2da7c32ff585e051302\nHash choices=sha256\nCMSDigest=0303a0a6f6e7ad9423e327d581053ccdf0f75100fbeba2da7c32ff585e051302\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=81920\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=0303a0a6f6e7ad9423e327d581053ccdf0f75100\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/11/ShipIt"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/11/ShipIt: valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/11/ShipIt: satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              },
+              {
+                "path": "Electron.app/Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel",
+                "sha256": "d6d71288f647a7b1c49a5742996f247d0527247dccf908ebec5703e0cbd15390",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 53,
+                "codeDirectorySha256": "f349a9313658e30ac1802851f424194cfe31e59c9584978dd8068a5abcdd6695",
+                "codePagesVerified": true,
+                "offset": 214528,
+                "size": 1824,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/12/Squirrel"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/12/Squirrel\nIdentifier=Squirrel\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=1800 flags=0x20002(adhoc,linker-signed) hashes=53+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=f349a9313658e30ac1802851f424194cfe31e59c\nCandidateCDHashFull sha256=f349a9313658e30ac1802851f424194cfe31e59c9584978dd8068a5abcdd6695\nHash choices=sha256\nCMSDigest=f349a9313658e30ac1802851f424194cfe31e59c9584978dd8068a5abcdd6695\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=163840\nExecutable Segment flags=0x0\nPage size=4096\nCDHash=f349a9313658e30ac1802851f424194cfe31e59c\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/12/Squirrel"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/12/Squirrel: valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/12/Squirrel: satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              },
+              {
+                "path": "Electron.app/Contents/MacOS/Electron",
+                "sha256": "71bf2b1ac594dd309f7c140de5833678ffc2bfb66895fb1460bef8dc1f7a35a7",
+                "architecture": "arm64",
+                "signed": true,
+                "kind": "original-linker-ad-hoc-code-only",
+                "flags": "0x20002",
+                "specialSlots": 0,
+                "codeSlots": 9,
+                "codeDirectorySha256": "50face6bd6220e26cee7e5d6fbcf0569c3e3b6da5743eadfa2223596f8aa8bea",
+                "codePagesVerified": true,
+                "offset": 33552,
+                "size": 416,
+                "display": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--display",
+                    "--verbose=4",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/13/Electron"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/13/Electron\nIdentifier=Electron\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=392 flags=0x20002(adhoc,linker-signed) hashes=9+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=50face6bd6220e26cee7e5d6fbcf0569c3e3b6da\nCandidateCDHashFull sha256=50face6bd6220e26cee7e5d6fbcf0569c3e3b6da5743eadfa2223596f8aa8bea\nHash choices=sha256\nCMSDigest=50face6bd6220e26cee7e5d6fbcf0569c3e3b6da5743eadfa2223596f8aa8bea\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=16384\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=50face6bd6220e26cee7e5d6fbcf0569c3e3b6da\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+                },
+                "verification": {
+                  "command": "/usr/bin/codesign",
+                  "args": [
+                    "--verify",
+                    "--strict",
+                    "--all-architectures",
+                    "--verbose=2",
+                    "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/13/Electron"
+                  ],
+                  "exitCode": 0,
+                  "signal": null,
+                  "stdout": "",
+                  "stderr": "/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/13/Electron: valid on disk\n/Users/runner/work/JS-edu/JS-edu/artifacts/desktop-ci-smoke/electron-signature-blobs-OkcxS8/13/Electron: satisfies its Designated Requirement\n"
+                },
+                "status": "PASS_CODE_SIGNATURE_ONLY"
+              }
+            ],
+            "bundle": {
+              "display": {
+                "command": "/usr/bin/codesign",
+                "args": [
+                  "--display",
+                  "--verbose=4",
+                  "/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-arm64-260b673b-2df0-41e2-a479-b9d402ffcd79/final-zip-extracted/JavaScript-edu-0.2.0-mac-arm64/JavaScript-edu.app/Contents/Resources/vendor/electron/Electron.app"
+                ],
+                "exitCode": 0,
+                "signal": null,
+                "stdout": "",
+                "stderr": "Executable=/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-arm64-260b673b-2df0-41e2-a479-b9d402ffcd79/final-zip-extracted/JavaScript-edu-0.2.0-mac-arm64/JavaScript-edu.app/Contents/Resources/vendor/electron/Electron.app/Contents/MacOS/Electron\nIdentifier=Electron\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=392 flags=0x20002(adhoc,linker-signed) hashes=9+0 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=1705216\nHash type=sha256 size=32\nCandidateCDHash sha256=50face6bd6220e26cee7e5d6fbcf0569c3e3b6da\nCandidateCDHashFull sha256=50face6bd6220e26cee7e5d6fbcf0569c3e3b6da5743eadfa2223596f8aa8bea\nHash choices=sha256\nCMSDigest=50face6bd6220e26cee7e5d6fbcf0569c3e3b6da5743eadfa2223596f8aa8bea\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=16384\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=50face6bd6220e26cee7e5d6fbcf0569c3e3b6da\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+              },
+              "verification": {
+                "command": "/usr/bin/codesign",
+                "args": [
+                  "--verify",
+                  "--deep",
+                  "--strict",
+                  "--all-architectures",
+                  "--verbose=2",
+                  "/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-arm64-260b673b-2df0-41e2-a479-b9d402ffcd79/final-zip-extracted/JavaScript-edu-0.2.0-mac-arm64/JavaScript-edu.app/Contents/Resources/vendor/electron/Electron.app"
+                ],
+                "exitCode": 1,
+                "signal": null,
+                "stdout": "",
+                "stderr": "/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-arm64-260b673b-2df0-41e2-a479-b9d402ffcd79/final-zip-extracted/JavaScript-edu-0.2.0-mac-arm64/JavaScript-edu.app/Contents/Resources/vendor/electron/Electron.app: code has no resources but signature indicates they must be present\n"
+              },
+              "status": "FAIL_UNSEALED_ORIGINAL_BUNDLE"
+            }
+          },
+          "node": {
+            "signed": true,
+            "kind": "upstream-signature-see-details",
+            "verification": "codesign-strict-pass",
+            "details": "Executable=/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-arm64-260b673b-2df0-41e2-a479-b9d402ffcd79/final-zip-extracted/JavaScript-edu-0.2.0-mac-arm64/JavaScript-edu.app/Contents/Resources/vendor/node/node-v24.22.0-darwin-arm64/bin/node\nIdentifier=node\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20500 size=949840 flags=0x10000(runtime) hashes=29672+7 location=embedded\nVersionPlatform=1\nVersionMin=853248\nVersionSDK=983040\nHash type=sha256 size=32\nCandidateCDHash sha256=8453f134d03dda9ebf6707d1e603b8fda79d7fbe\nCandidateCDHashFull sha256=8453f134d03dda9ebf6707d1e603b8fda79d7fbe4eaa5868f708c558c0e8a79f\nHash choices=sha256\nCMSDigest=8453f134d03dda9ebf6707d1e603b8fda79d7fbe4eaa5868f708c558c0e8a79f\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=91684864\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=8453f134d03dda9ebf6707d1e603b8fda79d7fbe\nSignature size=8987\nAuthority=Developer ID Application: Node.js Foundation (HX7739G8FX)\nAuthority=Developer ID Certification Authority\nAuthority=Apple Root CA\nTimestamp=Oct 14, 2026 at 7:36:11 AM\nInfo.plist=not bound\nTeamIdentifier=HX7739G8FX\nRuntime Version=15.0.0\nSealed Resources=none\nInternal requirements count=1 size=164\n",
+            "verificationOutput": "/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-arm64-260b673b-2df0-41e2-a479-b9d402ffcd79/final-zip-extracted/JavaScript-edu-0.2.0-mac-arm64/JavaScript-edu.app/Contents/Resources/vendor/node/node-v24.22.0-darwin-arm64/bin/node: valid on disk\n/Users/runner/work/JS-edu/JS-edu/work/desktop-build-mac-arm64-260b673b-2df0-41e2-a479-b9d402ffcd79/final-zip-extracted/JavaScript-edu-0.2.0-mac-arm64/JavaScript-edu.app/Contents/Resources/vendor/node/node-v24.22.0-darwin-arm64/bin/node: satisfies its Designated Requirement\n"
+          }
+        }
+      },
+      "ciArtifact": {
+        "id": 15457381049,
+        "digest": "sha256:346fadc5a6f44706d2e4105096c7f9e61c3bbe5d9b713b760ca847aabf12b97e"
+      }
+    }
+  ],
+  "localRecoveryBrowser": {
+    "passed": true,
+    "lessons": 32,
+    "variants": 347,
+    "referenceTypingVariants": 100,
+    "executedVariants": 247,
+    "referenceChecks": 397,
+    "incorrectSources": 263,
+    "structuralRejections": 30,
+    "alternativeSources": 85,
+    "failures": [],
+    "durationMs": 7623
+  },
+  "ui": {
+    "status": "PASS",
+    "browser": "157.0.8103.79",
+    "checks": [
+      {
+        "jsPrediction": "예측과 같아요. 실제 결과: 1200. price는 문자열이 아니라 1200을 가리키는 이름이에요."
+      },
+      "Light/dark recovery content at narrow/tablet/desktop/short height",
+      "React track availability and input scope",
+      "TypeScript track availability",
+      "Original quiz missing-answer feedback retained",
+      "Typing dialog input / Escape",
+      "Draft retained on theme change, keyboard Tab, CSS200 substitute"
+    ],
+    "errors": [],
+    "limitations": [
+      "Emulated viewports, not physical mobile or OS IME",
+      "Native and package tests reported separately"
+    ]
+  },
+  "sourceTests": {
+    "pass": 373,
+    "skip": 5,
+    "fail": 0
+  },
+  "delivery": {
+    "files": [
+      {
+        "name": "JavaScript-edu-0.2.0-win-x64.zip",
+        "sha256": "664f8d386f90771c78787ff351a9c9c55c5eaa3b4b7fa9ee36819696e3d8cf3c",
+        "bytes": 315710740
+      },
+      {
+        "name": "JavaScript-edu-0.2.0-mac-x64.zip",
+        "sha256": "869dccac08ea58a1c9aa991806a26351b1f6d9df417898ad7f85f4114d3a917c",
+        "bytes": 195332062
+      },
+      {
+        "name": "JavaScript-edu-0.2.0-mac-arm64.zip",
+        "sha256": "473273bf4f21d73fe16dbd0d73f2bcb83e9a14566a226c65f1e10e1ad1bee881",
+        "bytes": 190184553
+      },
+      {
+        "name": "JavaScript-edu-0.2.0-source-context.zip",
+        "bytes": 2207746,
+        "sha256": "e854a0af37f31d9bb11db577802f3a5f0ea7230cd5e2b609b0a7e3f22db99e02"
+      },
+      {
+        "name": "SOURCE-PROVENANCE-0.2.0.md",
+        "bytes": 9452,
+        "sha256": "ffe3cd614b067f237a2a708a50b3e55f06dfca728e1653ad7b679b757a5de4c3"
+      }
+    ],
+    "published": {
+      "releaseId": 464345662,
+      "publishedAt": "2026-12-01T06:04:11Z",
+      "assets": [
+        {
+          "name": "JavaScript-edu-0.2.0-mac-arm64.zip",
+          "bytes": 190184553,
+          "digest": "sha256:473273bf4f21d73fe16dbd0d73f2bcb83e9a14566a226c65f1e10e1ad1bee881",
+          "url": "https://github.com/jbsim999/JS-edu/releases/download/v0.2.0/JavaScript-edu-0.2.0-mac-arm64.zip"
+        },
+        {
+          "name": "JavaScript-edu-0.2.0-mac-x64.zip",
+          "bytes": 195332062,
+          "digest": "sha256:869dccac08ea58a1c9aa991806a26351b1f6d9df417898ad7f85f4114d3a917c",
+          "url": "https://github.com/jbsim999/JS-edu/releases/download/v0.2.0/JavaScript-edu-0.2.0-mac-x64.zip"
+        },
+        {
+          "name": "JavaScript-edu-0.2.0-source-context.zip",
+          "bytes": 2207746,
+          "digest": "sha256:e854a0af37f31d9bb11db577802f3a5f0ea7230cd5e2b609b0a7e3f22db99e02",
+          "url": "https://github.com/jbsim999/JS-edu/releases/download/v0.2.0/JavaScript-edu-0.2.0-source-context.zip"
+        },
+        {
+          "name": "JavaScript-edu-0.2.0-verification.json",
+          "bytes": 113759,
+          "digest": "sha256:8863d54f9eb3c3e637ad4d490a4efd04b55dc0a0d78ea8befa5f968de3ac8ff9",
+          "url": "https://github.com/jbsim999/JS-edu/releases/download/v0.2.0/JavaScript-edu-0.2.0-verification.json"
+        },
+        {
+          "name": "JavaScript-edu-0.2.0-win-x64.zip",
+          "bytes": 315710740,
+          "digest": "sha256:664f8d386f90771c78787ff351a9c9c55c5eaa3b4b7fa9ee36819696e3d8cf3c",
+          "url": "https://github.com/jbsim999/JS-edu/releases/download/v0.2.0/JavaScript-edu-0.2.0-win-x64.zip"
+        },
+        {
+          "name": "SHA256SUMS-0.2.0.txt",
+          "bytes": 603,
+          "digest": "sha256:13ccbb71dacf760504b48c57e090011fec9ba8a86a5f54f1eb591a477cd39fb6",
+          "url": "https://github.com/jbsim999/JS-edu/releases/download/v0.2.0/SHA256SUMS-0.2.0.txt"
+        },
+        {
+          "name": "SOURCE-PROVENANCE-0.2.0.md",
+          "bytes": 9452,
+          "digest": "sha256:ffe3cd614b067f237a2a708a50b3e55f06dfca728e1653ad7b679b757a5de4c3",
+          "url": "https://github.com/jbsim999/JS-edu/releases/download/v0.2.0/SOURCE-PROVENANCE-0.2.0.md"
+        }
+      ],
+      "anonymousDownloads": {
+        "status": "PASS",
+        "checkedAt": "2026-12-01T06:04:34.619Z",
+        "results": [
+          {
+            "target": "win-x64",
+            "url": "https://github.com/jbsim999/JS-edu/releases/download/v0.2.0/JavaScript-edu-0.2.0-win-x64.zip",
+            "status": "PASS",
+            "httpStatus": 206,
+            "downloadedBytes": 1,
+            "authenticated": false
+          },
+          {
+            "target": "mac-x64",
+            "url": "https://github.com/jbsim999/JS-edu/releases/download/v0.2.0/JavaScript-edu-0.2.0-mac-x64.zip",
+            "status": "PASS",
+            "httpStatus": 206,
+            "downloadedBytes": 1,
+            "authenticated": false
+          },
+          {
+            "target": "mac-arm64",
+            "url": "https://github.com/jbsim999/JS-edu/releases/download/v0.2.0/JavaScript-edu-0.2.0-mac-arm64.zip",
+            "status": "PASS",
+            "httpStatus": 206,
+            "downloadedBytes": 1,
+            "authenticated": false
+          }
+        ]
+      }
+    }
+  },
+  "limits": [
+    "React/TypeScript: reference input comparison, not compiler/render verification",
+    "Unsigned wrapper; no Developer ID/notarization/download Gatekeeper verification",
+    "Native tests use isolated CI hosts, not personal learner profiles; not physical mobile, OS IME or screen-reader tests",
+    "Original Mac ARM Electron whole-bundle signature fails because upstream has no resource envelope; preserved unchanged. Individual code signatures and vendor byte identity are reported separately."
+  ],
+  "releaseVerificationSnapshot": {
+    "name": "JavaScript-edu-0.2.0-verification.json",
+    "sha256": "8863d54f9eb3c3e637ad4d490a4efd04b55dc0a0d78ea8befa5f968de3ac8ff9",
+    "scope": "Pre-publication package verification; this repository document adds publication receipts without changing released assets."
+  }
+}

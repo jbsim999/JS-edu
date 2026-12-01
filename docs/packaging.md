@@ -1,5 +1,15 @@
 # 데스크톱 패키징
 
+## 2026-12-01 0.2.0 통합·세CPU 패키징·공개 다운로드 완료
+
+패키징 소스는 `cc455b89a6abcd34ec6cf18ec2426ed6ce905824`이다. 기존 main 이력을 유지해 Lite 변경을 병합했고 원본 보존 브랜치를 유지했다. [0.2.0 프리뷰](https://github.com/jbsim999/JS-edu/releases/tag/v0.2.0)에 Windows x64·Mac Intel x64·Apple Silicon arm64 앱ZIP, 동일 제품 source-context·소스출처·검증JSON·체크섬 총7첨부를 게시했다. 로컬 파일은 `dist/JavaScript-edu-0.2.0-{win-x64,mac-x64,mac-arm64}.zip`에 있다.
+
+[desktop CI46585592060](https://github.com/jbsim999/JS-edu/actions/runs/46585592060)의 세CPU 최종ZIP 해제·전체 바이트/링크 대조·실제 앱·정상 종료·저장/복원·이동 실행이 PASS다. 각 앱에서 기존 브라우저44실습361조건·Node11실습110조건과 새 회복JS247변형397조건·대표오답263개·대안85개를 통과했다. React·TypeScript100활동은 예제 입력 비교이며 실행/컴파일/렌더링 검사가 아니다. 공개 안내55개와 회복 화면의 실제 독립 제출도 검사했다. 기존 SVG 펼침아이콘100/200%와 밝은/어두운 화면 검사를 유지했고 세CPU 합성 화면을 직접 확인했다.
+
+동일 소스의 일반CI46585592338 4작업·고정Node CI46585592155 2작업도 success다. 원격 전송artifact SHA·인증 복호화·실제 ZIP SHA를 대조했고 공개 첨부7개의 크기/digest를 확인했다. 앱3링크는 인증 없이 실제 HTTP206/1byte 다운로드로 확인했다. [파일·플랫폼·검사 증거](desktop-0.2.0-evidence.json)를 따른다. 이 후속 문서 커밋과 패키지 생성 소스는 구분한다.
+
+전체 Electron44.9.0·Node24.22.0 배포본과 고지/서명을 보존했다. Mac ARM 원본 Electron 전체 bundle 서명은 upstream resource envelope 부재로 FAIL인 상태를 그대로 보존했으며 개별 코드 서명과 원본 바이트 대조 PASS를 구분한다. wrapper는 미서명·미공증이며 다운로드 후 Gatekeeper, 실제 모바일·OS IME·스크린리더·실제 학습 효과는 미검증이다. 이전 패키지와 사용자 학습 데이터는 변경하지 않았다. 아래 준비/미완료/이전 버전 결과는 해당 시점의 이력이다.
+
 ## 0.2.0 소스 준비 · Lite 학습 기능 통합
 
 기존 세CPU 정식 패키지 경로를 유지한다. 회복32강·Acorn 모듈/고지와 공개 안내55개를 제품 폴더에서 복사하고 HEAD 파일/바이트 대조에 포함한다. 확장자 없는 Acorn LICENSE는 정확한 경로만 허용한다. 기존 SVG 정렬·원본 런타임 전수대조·암호화전송·재시작보존 검사를 보존하며 새 native smoke에서 공개 안내HTTP55개, 회복247변형 전수 실행과 실제 UI 제출을 검사한다. 별도Mac Lite 빌더는 보존 브랜치에만 남기고 출시에는 사용하지 않는다.
