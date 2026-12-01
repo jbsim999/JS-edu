@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createWorkspaceState, readPreferences, writePreferences } from '../web/features/workspace-state.mjs';
+import { createWorkspaceState, readLastRoute, readPreferences, writeLastRoute, writePreferences } from '../web/features/workspace-state.mjs';
 
 const identity = { lessonId: 'bindings-and-closures', contentRevision: 'draft-1', exerciseId: 'independent-counter', fileId: 'create-counter' };
 function memoryStorage() {
@@ -86,4 +86,16 @@ test('settings restore independently and invalid settings do not erase stored da
   assert.equal(backend.entries.get(key), '{broken');
   assert.equal(readPreferences(null, 'js-edu').status, 'unavailable');
   assert.equal(writePreferences(null, 'js-edu', { theme: 'light', effects: true }), false);
+});
+
+test('last learning route restores the coding step without persisting utility dialogs', () => {
+  const backend = memoryStorage();
+  const route = { lesson: 'bindings-and-closures', step: 'lab', version: 'ES2026', track: 'common', host: 'browser', term: 'closure' };
+  assert.equal(writeLastRoute(backend, 'js-edu', route), true);
+  assert.deepEqual(readLastRoute(backend, 'js-edu'), {
+    lesson: 'bindings-and-closures', step: 'lab', version: 'ES2026', track: 'common', host: 'browser',
+  });
+  backend.entries.set('js-edu:last-route:v1', '{broken');
+  assert.equal(readLastRoute(backend, 'js-edu'), null);
+  assert.equal(readLastRoute(null, 'js-edu'), null);
 });

@@ -1,0 +1,2224 @@
+{
+  "id": "recovery-arrays-and-mutation",
+  "revision": "1",
+  "title": "배열 찾기와 내용 바꾸기",
+  "conceptIds": [
+    "array.read",
+    "array.mutate"
+  ],
+  "prerequisites": [
+    "recovery-if-and-comparison"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    },
+    {
+      "id": "transfer-c",
+      "kind": "independent",
+      "variantId": "transfer-c"
+    },
+    {
+      "id": "transfer-d",
+      "kind": "independent",
+      "variantId": "transfer-d"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b",
+    "review-c",
+    "review-d"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "prompt": "배열에서 이름 찾기",
+      "source": "const names = ['Mina', 'Jin'];\nreturn names.includes('Jin');",
+      "initialSource": "",
+      "referenceSource": "const names = ['Mina', 'Jin'];\nreturn names.includes('Jin');",
+      "blocks": [
+        {
+          "blockId": "predict-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.read"
+          ],
+          "meaning": "names을 선언하고 ['Mina', 'Jin']로 초기화해요.",
+          "why": "names이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const는 names의 재할당을 막지만 이 배열의 내용까지 고정하지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const names = ['Mina', 'Jin']을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": true,
+            "explanation": "const names = ['Mina', 'Jin']의 역할: names을 선언하고 ['Mina', 'Jin']로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": true
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "array.read"
+          ],
+          "meaning": "names.includes('Jin')의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "찾은 항목 자체가 아니라 포함 여부인 true/false를 결과로 써요.",
+          "misconception": "대소문자나 공백이 다른 문자열은 같은 항목으로 보지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "return names.includes('Jin')을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": true,
+            "explanation": "return names.includes('Jin')의 역할: names.includes('Jin')의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": true
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "찾을 문자열과 목록의 문자열이 대소문자까지 같은지 확인해요.",
+        "names.includes(찾을 값)은 포함되어 있으면 true, 없으면 false예요.",
+        "const names = ['Mina', 'Jin'];\nreturn names.includes('Jin');"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-predict-a",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-predict-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-predict-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": true
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "names에 Jin이 있는지 확인한 결과를 true/false로 적어 보세요.",
+        "answer": "true",
+        "explanation": "includes는 정확히 같은 값이 배열 안에 있는지 확인해요.",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": true
+        }
+      },
+      "conceptIds": [
+        "array.read"
+      ],
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": true,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": true
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "prompt": "같은 배열에 값 추가",
+      "source": "const names = ['Mina'];\nnames.push('Jin');\nreturn names;",
+      "initialSource": "",
+      "referenceSource": "const names = ['Mina'];\nnames.push('Jin');\nreturn names;",
+      "blocks": [
+        {
+          "blockId": "predict-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "names을 선언하고 ['Mina']로 초기화해요.",
+          "why": "names이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const는 names의 재할당을 막지만 이 배열의 내용까지 고정하지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const names = ['Mina']을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": [
+              "Mina",
+              "Jin"
+            ],
+            "explanation": "const names = ['Mina']의 역할: names을 선언하고 ['Mina']로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": [
+                "Mina",
+                "Jin"
+              ]
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "names 배열의 끝에 'Jin'을 하나 추가해요.",
+          "why": "앞서 만든 names 배열의 내용을 늘리는 줄이에요. 이름이 가리키는 배열은 그대로예요.",
+          "misconception": "push의 반환값은 배열이 아니라 추가 뒤의 길이예요. 배열을 반환할 때는 names을 읽어요.",
+          "prediction": {
+            "input": null,
+            "question": "names.push('Jin')을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": [
+              "Mina",
+              "Jin"
+            ],
+            "explanation": "names.push('Jin')의 역할: names 배열의 끝에 'Jin'을 하나 추가해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": [
+                "Mina",
+                "Jin"
+              ]
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "names의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return names을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": [
+              "Mina",
+              "Jin"
+            ],
+            "explanation": "return names의 역할: names의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": [
+                "Mina",
+                "Jin"
+              ]
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "원래 배열의 내용을 바꾸는 동작과 마지막에 돌려줄 값을 나누어 생각해요.",
+        "배열.push(추가값)을 실행한 뒤 문제에서 요구한 배열 또는 length를 반환해요.",
+        "const names = ['Mina'];\nnames.push('Jin');\nreturn names;"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-predict-b",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-predict-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-predict-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": [
+              "Mina",
+              "Jin"
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "push 뒤 names의 내용을 JSON 배열로 적어 보세요.",
+        "answer": "[\"Mina\",\"Jin\"]",
+        "explanation": "const 이름을 다른 배열로 바꾼 것이 아니라 같은 배열의 내용을 늘렸어요.",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": [
+            "Mina",
+            "Jin"
+          ]
+        }
+      },
+      "conceptIds": [
+        "array.mutate"
+      ],
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": [
+          "Mina",
+          "Jin"
+        ],
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": [
+            "Mina",
+            "Jin"
+          ]
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "prompt": "먼저 includes만 연습해요. names에 Mina가 있는지 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "return names.includes('Mina');",
+      "blocks": [
+        {
+          "blockId": "guided-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.read"
+          ],
+          "meaning": "names.includes('Mina')의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "찾은 항목 자체가 아니라 포함 여부인 true/false를 결과로 써요.",
+          "misconception": "대소문자나 공백이 다른 문자열은 같은 항목으로 보지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "return names.includes('Mina')을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": true,
+            "explanation": "return names.includes('Mina')의 역할: names.includes('Mina')의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(['Mina','Jin']));",
+              "expected": true
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "찾을 문자열과 목록의 문자열이 대소문자까지 같은지 확인해요.",
+        "names.includes(찾을 값)은 포함되어 있으면 true, 없으면 false예요.",
+        "return names.includes('Mina');"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-guided-a",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-guided-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "names"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(['Mina','Jin']));"
+        },
+        "editable": {
+          "prefix": "export function solve(names) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-guided-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(['Mina','Jin']));",
+            "expected": true
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(['mina']));",
+            "expected": false
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve([]));",
+            "expected": false
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "conceptIds": [
+        "array.read"
+      ],
+      "invocation": {
+        "signature": "solve(names)",
+        "inputsDescription": "names: 문자열 배열 · 이름 목록",
+        "call": "solve(['Mina','Jin']);",
+        "expected": true,
+        "observation": {
+          "probe": "observe(submission.solve(['Mina','Jin']));",
+          "expected": true
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "prompt": "Mina의 대소문자가 요구와 같도록 고치세요.",
+      "source": "return names.includes('mina');",
+      "initialSource": "return names.includes('mina');",
+      "referenceSource": "return names.includes('Mina');",
+      "blocks": [
+        {
+          "blockId": "repair-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.read"
+          ],
+          "meaning": "names.includes('Mina')의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "찾은 항목 자체가 아니라 포함 여부인 true/false를 결과로 써요.",
+          "misconception": "대소문자나 공백이 다른 문자열은 같은 항목으로 보지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "return names.includes('Mina')을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": true,
+            "explanation": "return names.includes('Mina')의 역할: names.includes('Mina')의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(['Mina']));",
+              "expected": true
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "찾을 문자열과 목록의 문자열이 대소문자까지 같은지 확인해요.",
+        "names.includes(찾을 값)은 포함되어 있으면 true, 없으면 false예요.",
+        "names.includes('Mina')"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-repair-a",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-repair-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "names"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(['Mina']));"
+        },
+        "editable": {
+          "prefix": "export function solve(names) {\n",
+          "suffix": "\n}\n",
+          "initialBody": "return names.includes('mina');"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-repair-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(['Mina']));",
+            "expected": true
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(['mina']));",
+            "expected": false
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "conceptIds": [
+        "array.read"
+      ],
+      "invocation": {
+        "signature": "solve(names)",
+        "inputsDescription": "names: 문자열 배열 · 이름 목록",
+        "call": "solve(['Mina']);",
+        "expected": true,
+        "observation": {
+          "probe": "observe(submission.solve(['Mina']));",
+          "expected": true
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "prompt": "이번에는 push만 연습해요. const 이름 재할당 대신 기존 배열 끝에 Jin을 추가하세요.",
+      "source": "const names = ['Mina'];\nnames = ['Mina', 'Jin'];\nreturn names;",
+      "initialSource": "const names = ['Mina'];\nnames = ['Mina', 'Jin'];\nreturn names;",
+      "referenceSource": "const names = ['Mina'];\nnames.push('Jin');\nreturn names;",
+      "blocks": [
+        {
+          "blockId": "repair-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "names을 선언하고 ['Mina']로 초기화해요.",
+          "why": "names이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const는 names의 재할당을 막지만 이 배열의 내용까지 고정하지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const names = ['Mina']을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": [
+              "Mina",
+              "Jin"
+            ],
+            "explanation": "const names = ['Mina']의 역할: names을 선언하고 ['Mina']로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": [
+                "Mina",
+                "Jin"
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "names 배열의 끝에 'Jin'을 하나 추가해요.",
+          "why": "앞서 만든 names 배열의 내용을 늘리는 줄이에요. 이름이 가리키는 배열은 그대로예요.",
+          "misconception": "push의 반환값은 배열이 아니라 추가 뒤의 길이예요. 배열을 반환할 때는 names을 읽어요.",
+          "prediction": {
+            "input": null,
+            "question": "names.push('Jin')을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": [
+              "Mina",
+              "Jin"
+            ],
+            "explanation": "names.push('Jin')의 역할: names 배열의 끝에 'Jin'을 하나 추가해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": [
+                "Mina",
+                "Jin"
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "names의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return names을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": [
+              "Mina",
+              "Jin"
+            ],
+            "explanation": "return names의 역할: names의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": [
+                "Mina",
+                "Jin"
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "원래 배열의 내용을 바꾸는 동작과 마지막에 돌려줄 값을 나누어 생각해요.",
+        "배열.push(추가값)을 실행한 뒤 문제에서 요구한 배열 또는 length를 반환해요.",
+        "names.push('Jin');"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-repair-b",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-repair-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": "const names = ['Mina'];\nnames = ['Mina', 'Jin'];\nreturn names;"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-repair-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": [
+              "Mina",
+              "Jin"
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "conceptIds": [
+        "array.mutate"
+      ],
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": [
+          "Mina",
+          "Jin"
+        ],
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": [
+            "Mina",
+            "Jin"
+          ]
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "prompt": "names 목록에 Jin이 없으면 true, 있으면 false를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "return !names.includes('Jin');",
+      "blocks": [
+        {
+          "blockId": "transfer-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.read"
+          ],
+          "meaning": "!names.includes('Jin')의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "찾은 항목 자체가 아니라 포함 여부인 true/false를 결과로 써요.",
+          "misconception": "대소문자나 공백이 다른 문자열은 같은 항목으로 보지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "return !names.includes('Jin')을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": false,
+            "explanation": "return !names.includes('Jin')의 역할: !names.includes('Jin')의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(['Jin']));",
+              "expected": false
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "찾을 문자열과 목록의 문자열이 대소문자까지 같은지 확인해요.",
+        "includes의 true/false를 !로 뒤집으면 없을 때 true가 돼요.",
+        "return !names.includes('Jin');"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-transfer-a",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-transfer-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "names"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(['Jin']));"
+        },
+        "editable": {
+          "prefix": "export function solve(names) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-transfer-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(['Jin']));",
+            "expected": false
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(['Mina']));",
+            "expected": true
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve([]));",
+            "expected": true
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [
+        "return names.includes('Jin') === false;"
+      ],
+      "conceptIds": [
+        "array.read"
+      ],
+      "examples": "입력 [[\"Jin\"]] → 반환 false\n입력 [[\"Mina\"]] → 반환 true",
+      "invocation": {
+        "signature": "solve(names)",
+        "inputsDescription": "names: 문자열 배열 · 이름 목록",
+        "call": "solve(['Jin']);",
+        "expected": false,
+        "observation": {
+          "probe": "observe(submission.solve(['Jin']));",
+          "expected": false
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "prompt": "items 배열 끝에 입력 item 하나를 추가하고 그 배열을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "items.push(item);\nreturn items;",
+      "blocks": [
+        {
+          "blockId": "transfer-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "items 배열의 끝에 item을 하나 추가해요.",
+          "why": "호출한 쪽에서도 바뀐 내용을 보려면 전달받은 items 자체를 수정해야 해요.",
+          "misconception": "push의 반환값은 배열이 아니라 추가 뒤의 길이예요. 배열을 반환할 때는 items을 읽어요.",
+          "prediction": {
+            "input": null,
+            "question": "items.push(item)을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": {
+              "result": [
+                "pen",
+                "book"
+              ],
+              "after": [
+                "pen",
+                "book"
+              ],
+              "same": true
+            },
+            "explanation": "items.push(item)의 역할: items 배열의 끝에 item을 하나 추가해요.",
+            "observation": {
+              "probe": "const input=[\"pen\"]; const result=submission.solve(input,\"book\"); observe({result,after:input,same:result===input});",
+              "expected": {
+                "result": [
+                  "pen",
+                  "book"
+                ],
+                "after": [
+                  "pen",
+                  "book"
+                ],
+                "same": true
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "items의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return items을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": {
+              "result": [
+                "pen",
+                "book"
+              ],
+              "after": [
+                "pen",
+                "book"
+              ],
+              "same": true
+            },
+            "explanation": "return items의 역할: items의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "const input=[\"pen\"]; const result=submission.solve(input,\"book\"); observe({result,after:input,same:result===input});",
+              "expected": {
+                "result": [
+                  "pen",
+                  "book"
+                ],
+                "after": [
+                  "pen",
+                  "book"
+                ],
+                "same": true
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "원래 배열의 내용을 바꾸는 동작과 마지막에 돌려줄 값을 나누어 생각해요.",
+        "배열.push(추가값)을 실행한 뒤 문제에서 요구한 배열 또는 length를 반환해요.",
+        "items.push(item);\nreturn items;"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-transfer-b",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-transfer-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "item"
+          ],
+          "async": false,
+          "runProbe": "const input=[\"pen\"]; const result=submission.solve(input,\"book\"); observe({result,after:input,same:result===input});"
+        },
+        "editable": {
+          "prefix": "export function solve(items, item) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-transfer-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "const input=[\"pen\"]; const result=submission.solve(input,\"book\"); observe({result,after:input,same:result===input});",
+            "expected": {
+              "result": [
+                "pen",
+                "book"
+              ],
+              "after": [
+                "pen",
+                "book"
+              ],
+              "same": true
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "const input=[]; const result=submission.solve(input,3); observe({result,after:input,same:result===input});",
+            "expected": {
+              "result": [
+                3
+              ],
+              "after": [
+                3
+              ],
+              "same": true
+            }
+          },
+          {
+            "id": "case-3",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "const input=[\"pen\"]; const result=submission.solve(input,\"pen\"); observe({result,after:input,same:result===input});",
+            "expected": {
+              "result": [
+                "pen",
+                "pen"
+              ],
+              "after": [
+                "pen",
+                "pen"
+              ],
+              "same": true
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;",
+        "return [...items, item];"
+      ],
+      "alternativeSources": [
+        "items[items.length] = item; return items;"
+      ],
+      "conceptIds": [
+        "array.mutate"
+      ],
+      "examples": "입력 [[\"pen\"],\"book\"] → 반환 [\"pen\",\"book\"] · 바뀐 배열 [\"pen\",\"book\"]\n입력 [[],3] → 반환 [3] · 바뀐 배열 [3]",
+      "invocation": {
+        "signature": "solve(items, item)",
+        "inputsDescription": "items: 배열 · 내용을 바꿀 목록\nitem: 문자열 · 끝에 넣을 값",
+        "call": "const input=[\"pen\"];\nsolve(input,\"book\");",
+        "expected": [
+          "pen",
+          "book"
+        ],
+        "observation": {
+          "probe": "const input=[\"pen\"]; const result=submission.solve(input,\"book\"); observe({result,after:input,same:result===input});",
+          "expected": {
+            "result": [
+              "pen",
+              "book"
+            ],
+            "after": [
+              "pen",
+              "book"
+            ],
+            "same": true
+          }
+        },
+        "afterCall": {
+          "after": [
+            "pen",
+            "book"
+          ],
+          "same": true
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "prompt": "names에 target이 있으면 문자열 found, 없으면 missing을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "if (names.includes(target)) return 'found';\nreturn 'missing';",
+      "blocks": [
+        {
+          "blockId": "review-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.read"
+          ],
+          "meaning": "names.includes(target)이 참일 때 return 'found'를 실행해요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "includes는 문자열의 대소문자를 구별하고 정확히 같은 값을 찾아요.",
+          "prediction": {
+            "input": null,
+            "question": "if (names.includes(target)) return 'found'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "found",
+            "explanation": "if (names.includes(target)) return 'found'의 역할: names.includes(target)이 참일 때 return 'found'를 실행해요.",
+            "observation": {
+              "probe": "observe(submission.solve(['A','B'],'B'));",
+              "expected": "found"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "array.read"
+          ],
+          "meaning": "'missing'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "앞선 조건에서 반환하지 않은 경우에 이 줄까지 도달해요.",
+          "misconception": "따옴표 안의 missing는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'missing'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "found",
+            "explanation": "return 'missing'의 역할: 'missing'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(['A','B'],'B'));",
+              "expected": "found"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "찾을 문자열과 목록의 문자열이 대소문자까지 같은지 확인해요.",
+        "if (names.includes(target))에서 found를, 나머지 경우에는 missing을 반환해요.",
+        "if (names.includes(target)) return 'found';\nreturn 'missing';"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-review-a",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-review-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "names",
+            "target"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(['A','B'],'B'));"
+        },
+        "editable": {
+          "prefix": "export function solve(names, target) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-review-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "observe(submission.solve(['A','B'],'B'));",
+            "expected": "found"
+          },
+          {
+            "id": "case-2",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "observe(submission.solve(['A'],'a'));",
+            "expected": "missing"
+          },
+          {
+            "id": "case-3",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "observe(submission.solve([],'A'));",
+            "expected": "missing"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "conceptIds": [
+        "array.read"
+      ],
+      "examples": "입력 [[\"A\",\"B\"],\"B\"] → 반환 \"found\"\n입력 [[\"A\"],\"a\"] → 반환 \"missing\"",
+      "invocation": {
+        "signature": "solve(names, target)",
+        "inputsDescription": "names: 문자열 배열 · 이름 목록\ntarget: 문자열 · 찾을 이름",
+        "call": "solve(['A','B'],'B');",
+        "expected": "found",
+        "observation": {
+          "probe": "observe(submission.solve(['A','B'],'B'));",
+          "expected": "found"
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "prompt": "queue 끝에 name을 두 번 추가하고, 추가 뒤의 배열 길이를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "queue.push(name);\nqueue.push(name);\nreturn queue.length;",
+      "blocks": [
+        {
+          "blockId": "review-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "queue 배열의 끝에 name을 하나 추가해요.",
+          "why": "호출한 쪽에서도 바뀐 내용을 보려면 전달받은 queue 자체를 수정해야 해요.",
+          "misconception": "push의 반환값은 배열이 아니라 추가 뒤의 길이예요. 배열을 반환할 때는 queue을 읽어요.",
+          "prediction": {
+            "input": null,
+            "question": "queue.push(name)을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": {
+              "result": 3,
+              "after": [
+                "A",
+                "B",
+                "B"
+              ]
+            },
+            "explanation": "queue.push(name)의 역할: queue 배열의 끝에 name을 하나 추가해요.",
+            "observation": {
+              "probe": "const input=['A']; const result=submission.solve(input,'B'); observe({result,after:input});",
+              "expected": {
+                "result": 3,
+                "after": [
+                  "A",
+                  "B",
+                  "B"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "queue 배열의 끝에 name을 하나 추가해요.",
+          "why": "같은 값을 두 번 넣어야 하므로 첫 추가 뒤에 한 번 더 실행해요.",
+          "misconception": "같은 이름이 이미 있어도 push는 중복 추가를 건너뛰지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "queue.push(name)을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": {
+              "result": 3,
+              "after": [
+                "A",
+                "B",
+                "B"
+              ]
+            },
+            "explanation": "queue.push(name)의 역할: queue 배열의 끝에 name을 하나 추가해요.",
+            "observation": {
+              "probe": "const input=['A']; const result=submission.solve(input,'B'); observe({result,after:input});",
+              "expected": {
+                "result": 3,
+                "after": [
+                  "A",
+                  "B",
+                  "B"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "queue.length의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "배열 내용 대신 원소 개수가 문제의 결과이기 때문이에요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return queue.length을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": {
+              "result": 3,
+              "after": [
+                "A",
+                "B",
+                "B"
+              ]
+            },
+            "explanation": "return queue.length의 역할: queue.length의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "const input=['A']; const result=submission.solve(input,'B'); observe({result,after:input});",
+              "expected": {
+                "result": 3,
+                "after": [
+                  "A",
+                  "B",
+                  "B"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "원래 배열의 내용을 바꾸는 동작과 마지막에 돌려줄 값을 나누어 생각해요.",
+        "queue.push(name)을 필요한 횟수만큼 한 뒤 queue.length를 읽어요.",
+        "queue.push(name);\nqueue.push(name);\nreturn queue.length;"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-review-b",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-review-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "queue",
+            "name"
+          ],
+          "async": false,
+          "runProbe": "const input=['A']; const result=submission.solve(input,'B'); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(queue, name) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-review-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "const input=['A']; const result=submission.solve(input,'B'); observe({result,after:input});",
+            "expected": {
+              "result": 3,
+              "after": [
+                "A",
+                "B",
+                "B"
+              ]
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "const input=[]; const result=submission.solve(input,'A'); observe({result,after:input});",
+            "expected": {
+              "result": 2,
+              "after": [
+                "A",
+                "A"
+              ]
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "conceptIds": [
+        "array.mutate"
+      ],
+      "examples": "입력 [[\"A\"],\"B\"] → 반환 3 · 바뀐 배열 [\"A\",\"B\",\"B\"]\n입력 [[],\"A\"] → 반환 2 · 바뀐 배열 [\"A\",\"A\"]",
+      "invocation": {
+        "signature": "solve(queue, name)",
+        "inputsDescription": "queue: 문자열 배열 · 내용을 바꿀 이름 목록\nname: 문자열 · 끝에 넣을 이름",
+        "call": "const input=['A'];\nsolve(input,'B');",
+        "expected": 3,
+        "observation": {
+          "probe": "const input=['A']; const result=submission.solve(input,'B'); observe({result,after:input});",
+          "expected": {
+            "result": 3,
+            "after": [
+              "A",
+              "B",
+              "B"
+            ]
+          }
+        },
+        "afterCall": {
+          "after": [
+            "A",
+            "B",
+            "B"
+          ]
+        }
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "prompt": "이번에는 push예요. 기존 배열 끝에 Jin을 추가해 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "const names = ['Mina'];\nnames.push('Jin');\nreturn names;",
+      "blocks": [
+        {
+          "blockId": "guided-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "names을 선언하고 ['Mina']로 초기화해요.",
+          "why": "names이라는 이름으로 이 값을 다음 줄에서 읽을 수 있어요.",
+          "misconception": "const는 names의 재할당을 막지만 이 배열의 내용까지 고정하지는 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "const names = ['Mina']을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": [
+              "Mina",
+              "Jin"
+            ],
+            "explanation": "const names = ['Mina']의 역할: names을 선언하고 ['Mina']로 초기화해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": [
+                "Mina",
+                "Jin"
+              ]
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "names 배열의 끝에 'Jin'을 하나 추가해요.",
+          "why": "앞서 만든 names 배열의 내용을 늘리는 줄이에요. 이름이 가리키는 배열은 그대로예요.",
+          "misconception": "push의 반환값은 배열이 아니라 추가 뒤의 길이예요. 배열을 반환할 때는 names을 읽어요.",
+          "prediction": {
+            "input": null,
+            "question": "names.push('Jin')을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": [
+              "Mina",
+              "Jin"
+            ],
+            "explanation": "names.push('Jin')의 역할: names 배열의 끝에 'Jin'을 하나 추가해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": [
+                "Mina",
+                "Jin"
+              ]
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "names의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "계산하거나 저장한 값을 밖에서 사용할 수 있게 반환해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return names을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": [
+              "Mina",
+              "Jin"
+            ],
+            "explanation": "return names의 역할: names의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": [
+                "Mina",
+                "Jin"
+              ]
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "원래 배열의 내용을 바꾸는 동작과 마지막에 돌려줄 값을 나누어 생각해요.",
+        "배열.push(추가값)을 실행한 뒤 문제에서 요구한 배열 또는 length를 반환해요.",
+        "const names = ['Mina'];\nnames.push('Jin');\nreturn names;"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-guided-b",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-guided-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-guided-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve());",
+            "expected": [
+              "Mina",
+              "Jin"
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "conceptIds": [
+        "array.mutate"
+      ],
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력 없음",
+        "call": "solve();",
+        "expected": [
+          "Mina",
+          "Jin"
+        ],
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": [
+            "Mina",
+            "Jin"
+          ]
+        }
+      }
+    },
+    {
+      "id": "transfer-c",
+      "kind": "independent",
+      "prompt": "names 안에 입력 target이 있으면 true, 없으면 false를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "return names.includes(target);",
+      "blocks": [
+        {
+          "blockId": "transfer-c-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.read"
+          ],
+          "meaning": "names.includes(target)의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "찾은 항목 자체가 아니라 포함 여부인 true/false를 결과로 써요.",
+          "misconception": "대소문자나 공백이 다른 문자열은 같은 항목으로 보지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "return names.includes(target)을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": true,
+            "explanation": "return names.includes(target)의 역할: names.includes(target)의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(['A','B'],'A'));",
+              "expected": true
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "찾을 문자열과 목록의 문자열이 대소문자까지 같은지 확인해요.",
+        "names.includes(찾을 값)은 포함되어 있으면 true, 없으면 false예요.",
+        "return names.includes(target);"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-transfer-c",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-transfer-c-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "names",
+            "target"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(['A','B'],'A'));"
+        },
+        "editable": {
+          "prefix": "export function solve(names, target) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-transfer-c",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-transfer-c-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(['A','B'],'A'));",
+            "expected": true
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(['A'],'a'));",
+            "expected": false
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve([],'A'));",
+            "expected": false
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [
+        "return names.indexOf(target) >= 0;"
+      ],
+      "conceptIds": [
+        "array.read"
+      ],
+      "examples": "입력 [[\"A\",\"B\"],\"A\"] → 반환 true\n입력 [[\"A\"],\"a\"] → 반환 false",
+      "invocation": {
+        "signature": "solve(names, target)",
+        "inputsDescription": "names: 문자열 배열 · 이름 목록\ntarget: 문자열 · 찾을 이름",
+        "call": "solve(['A','B'],'A');",
+        "expected": true,
+        "observation": {
+          "probe": "observe(submission.solve(['A','B'],'A'));",
+          "expected": true
+        }
+      }
+    },
+    {
+      "id": "transfer-d",
+      "kind": "independent",
+      "prompt": "items 끝에 item을 추가하고, 추가 뒤의 배열 길이를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "items.push(item);\nreturn items.length;",
+      "blocks": [
+        {
+          "blockId": "transfer-d-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "items 배열의 끝에 item을 하나 추가해요.",
+          "why": "호출한 쪽에서도 바뀐 내용을 보려면 전달받은 items 자체를 수정해야 해요.",
+          "misconception": "push의 반환값은 배열이 아니라 추가 뒤의 길이예요. 배열을 반환할 때는 items을 읽어요.",
+          "prediction": {
+            "input": null,
+            "question": "items.push(item)을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": {
+              "result": 2,
+              "after": [
+                "x",
+                "y"
+              ]
+            },
+            "explanation": "items.push(item)의 역할: items 배열의 끝에 item을 하나 추가해요.",
+            "observation": {
+              "probe": "const input=[\"x\"]; const result=submission.solve(input,\"y\"); observe({result,after:input});",
+              "expected": {
+                "result": 2,
+                "after": [
+                  "x",
+                  "y"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-d-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "items.length의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "배열 내용 대신 원소 개수가 문제의 결과이기 때문이에요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return items.length을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": {
+              "result": 2,
+              "after": [
+                "x",
+                "y"
+              ]
+            },
+            "explanation": "return items.length의 역할: items.length의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "const input=[\"x\"]; const result=submission.solve(input,\"y\"); observe({result,after:input});",
+              "expected": {
+                "result": 2,
+                "after": [
+                  "x",
+                  "y"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "원래 배열의 내용을 바꾸는 동작과 마지막에 돌려줄 값을 나누어 생각해요.",
+        "배열.push(추가값)을 실행한 뒤 문제에서 요구한 배열 또는 length를 반환해요.",
+        "items.push(item);\nreturn items.length;"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-transfer-d",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-transfer-d-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "item"
+          ],
+          "async": false,
+          "runProbe": "const input=[\"x\"]; const result=submission.solve(input,\"y\"); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(items, item) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-transfer-d",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-transfer-d-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "const input=[\"x\"]; const result=submission.solve(input,\"y\"); observe({result,after:input});",
+            "expected": {
+              "result": 2,
+              "after": [
+                "x",
+                "y"
+              ]
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "const input=[]; const result=submission.solve(input,\"x\"); observe({result,after:input});",
+            "expected": {
+              "result": 1,
+              "after": [
+                "x"
+              ]
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;",
+        "return items.length + 1;"
+      ],
+      "alternativeSources": [
+        "return items.push(item);"
+      ],
+      "conceptIds": [
+        "array.mutate"
+      ],
+      "examples": "입력 [[\"x\"],\"y\"] → 반환 2 · 바뀐 배열 [\"x\",\"y\"]\n입력 [[],\"x\"] → 반환 1 · 바뀐 배열 [\"x\"]",
+      "invocation": {
+        "signature": "solve(items, item)",
+        "inputsDescription": "items: 배열 · 내용을 바꿀 목록\nitem: 문자열 · 끝에 넣을 값",
+        "call": "const input=[\"x\"];\nsolve(input,\"y\");",
+        "expected": 2,
+        "observation": {
+          "probe": "const input=[\"x\"]; const result=submission.solve(input,\"y\"); observe({result,after:input});",
+          "expected": {
+            "result": 2,
+            "after": [
+              "x",
+              "y"
+            ]
+          }
+        },
+        "afterCall": {
+          "after": [
+            "x",
+            "y"
+          ]
+        }
+      }
+    },
+    {
+      "id": "review-c",
+      "kind": "review",
+      "prompt": "names에 Mina와 target이 둘 다 있으면 true, 하나라도 없으면 false를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "if (!names.includes('Mina')) return false;\nreturn names.includes(target);",
+      "blocks": [
+        {
+          "blockId": "review-c-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.read"
+          ],
+          "meaning": "!names.includes('Mina')이 참일 때 return false를 실행해요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "!는 포함 여부를 뒤집어요. 대상이 없을 때 이 조건이 참이에요.",
+          "prediction": {
+            "input": null,
+            "question": "if (!names.includes('Mina')) return false을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": true,
+            "explanation": "if (!names.includes('Mina')) return false의 역할: !names.includes('Mina')이 참일 때 return false를 실행해요.",
+            "observation": {
+              "probe": "observe(submission.solve(['Mina','Jin'],'Jin'));",
+              "expected": true
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-c-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "array.read"
+          ],
+          "meaning": "names.includes(target)의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "찾은 항목 자체가 아니라 포함 여부인 true/false를 결과로 써요.",
+          "misconception": "대소문자나 공백이 다른 문자열은 같은 항목으로 보지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "return names.includes(target)을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": true,
+            "explanation": "return names.includes(target)의 역할: names.includes(target)의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(['Mina','Jin'],'Jin'));",
+              "expected": true
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "찾을 문자열과 목록의 문자열이 대소문자까지 같은지 확인해요.",
+        "Mina가 없는 경우를 먼저 거르고, 남은 경우 target을 확인해요.",
+        "if (!names.includes('Mina')) return false;\nreturn names.includes(target);"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-review-c",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-review-c-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "names",
+            "target"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(['Mina','Jin'],'Jin'));"
+        },
+        "editable": {
+          "prefix": "export function solve(names, target) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-review-c",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-review-c-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "observe(submission.solve(['Mina','Jin'],'Jin'));",
+            "expected": true
+          },
+          {
+            "id": "case-2",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "observe(submission.solve(['Jin'],'Jin'));",
+            "expected": false
+          },
+          {
+            "id": "case-3",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "observe(submission.solve(['Mina'],'Jin'));",
+            "expected": false
+          },
+          {
+            "id": "case-4",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "observe(submission.solve([],'Mina'));",
+            "expected": false
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "conceptIds": [
+        "array.read"
+      ],
+      "examples": "입력 [[\"Mina\",\"Jin\"],\"Jin\"] → 반환 true\n입력 [[\"Jin\"],\"Jin\"] → 반환 false",
+      "invocation": {
+        "signature": "solve(names, target)",
+        "inputsDescription": "names: 문자열 배열 · 이름 목록\ntarget: 문자열 · 찾을 이름",
+        "call": "solve(['Mina','Jin'],'Jin');",
+        "expected": true,
+        "observation": {
+          "probe": "observe(submission.solve(['Mina','Jin'],'Jin'));",
+          "expected": true
+        }
+      }
+    },
+    {
+      "id": "review-d",
+      "kind": "review",
+      "prompt": "queue 끝에 name을 추가한 뒤 배열의 마지막 원소를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "queue.push(name);\nreturn queue[queue.length - 1];",
+      "blocks": [
+        {
+          "blockId": "review-d-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "queue 배열의 끝에 name을 하나 추가해요.",
+          "why": "호출한 쪽에서도 바뀐 내용을 보려면 전달받은 queue 자체를 수정해야 해요.",
+          "misconception": "push의 반환값은 배열이 아니라 추가 뒤의 길이예요. 배열을 반환할 때는 queue을 읽어요.",
+          "prediction": {
+            "input": null,
+            "question": "queue.push(name)을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": {
+              "result": "B",
+              "after": [
+                "A",
+                "B"
+              ]
+            },
+            "explanation": "queue.push(name)의 역할: queue 배열의 끝에 name을 하나 추가해요.",
+            "observation": {
+              "probe": "const input=['A']; const result=submission.solve(input,'B'); observe({result,after:input});",
+              "expected": {
+                "result": "B",
+                "after": [
+                  "A",
+                  "B"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-d-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "array.mutate"
+          ],
+          "meaning": "queue[queue.length - 1]의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "배열 위치는 0부터 시작하므로 마지막 위치는 길이보다 1 작아요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return queue[queue.length - 1]을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": {
+              "result": "B",
+              "after": [
+                "A",
+                "B"
+              ]
+            },
+            "explanation": "return queue[queue.length - 1]의 역할: queue[queue.length - 1]의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "const input=['A']; const result=submission.solve(input,'B'); observe({result,after:input});",
+              "expected": {
+                "result": "B",
+                "after": [
+                  "A",
+                  "B"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "원래 배열의 내용을 바꾸는 동작과 마지막에 돌려줄 값을 나누어 생각해요.",
+        "push 뒤의 마지막 위치는 queue.length - 1이에요.",
+        "queue.push(name);\nreturn queue[queue.length - 1];"
+      ],
+      "exercise": {
+        "id": "recovery-arrays-and-mutation-review-d",
+        "lessonId": "recovery-arrays-and-mutation",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-review-d-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "queue",
+            "name"
+          ],
+          "async": false,
+          "runProbe": "const input=['A']; const result=submission.solve(input,'B'); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(queue, name) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-arrays-and-mutation-review-d",
+        "contentRevision": "1",
+        "graderRevision": "recovery-arrays-and-mutation-review-d-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "const input=['A']; const result=submission.solve(input,'B'); observe({result,after:input});",
+            "expected": {
+              "result": "B",
+              "after": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "반환값과 배열의 변경을 확인해요",
+            "probe": "const input=[]; const result=submission.solve(input,'A'); observe({result,after:input});",
+            "expected": {
+              "result": "A",
+              "after": [
+                "A"
+              ]
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "conceptIds": [
+        "array.mutate"
+      ],
+      "examples": "입력 [[\"A\"],\"B\"] → 반환 \"B\" · 바뀐 배열 [\"A\",\"B\"]\n입력 [[],\"A\"] → 반환 \"A\" · 바뀐 배열 [\"A\"]",
+      "invocation": {
+        "signature": "solve(queue, name)",
+        "inputsDescription": "queue: 문자열 배열 · 내용을 바꿀 이름 목록\nname: 문자열 · 끝에 넣을 이름",
+        "call": "const input=['A'];\nsolve(input,'B');",
+        "expected": "B",
+        "observation": {
+          "probe": "const input=['A']; const result=submission.solve(input,'B'); observe({result,after:input});",
+          "expected": {
+            "result": "B",
+            "after": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        "afterCall": {
+          "after": [
+            "A",
+            "B"
+          ]
+        }
+      }
+    }
+  ]
+}

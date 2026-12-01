@@ -40,7 +40,7 @@ const appRelativePath = isMac ? build.appRelativePath : 'resources/app';
 const sourceManifest = JSON.parse(await readFile(path.join(packageRoot, 'integrity', 'source.json'), 'utf8'));
 for (const entry of sourceManifest.files.filter(item => item.type === 'file')) if (await sha256File(path.join(root, entry.path)) !== entry.sha256) throw new Error(`Author inputs differ from packaged source: ${entry.path}`);
 async function authorInputs() {
-  const names = ['scripts/check-desktop-smoke.mjs', 'scripts/desktop-smoke-main.mjs', 'scripts/desktop-integrity.mjs', 'scripts/macos-integrity.mjs', 'scripts/macos-platform.mjs', 'scripts/macos-signatures.mjs',
+  const names = ['scripts/check-desktop-smoke.mjs', 'scripts/desktop-smoke-main.mjs', 'scripts/recovery-browser-qualification.mjs', 'scripts/desktop-integrity.mjs', 'scripts/macos-integrity.mjs', 'scripts/macos-platform.mjs', 'scripts/macos-signatures.mjs',
     ...(await readdir(path.join(root, 'web', 'execution'))).filter(name => name.startsWith('qualification')).map(name => `web/execution/${name}`),
     ...(await inventory(path.join(root, 'reference'))).filter(item => item.type === 'file').map(item => `reference/${item.path}`)].sort();
   return Promise.all(names.map(async filename => ({ path: filename, type: 'file', size: (await stat(path.join(root, filename))).size, sha256: await sha256File(path.join(root, filename)) })));

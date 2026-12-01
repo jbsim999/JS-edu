@@ -1,0 +1,1759 @@
+{
+  "id": "recovery-react-app",
+  "track": "react",
+  "revision": "1",
+  "title": "성능·접근성 Hook과 React 앱 완성",
+  "conceptIds": [
+    "react.app-hooks"
+  ],
+  "prerequisites": [
+    "recovery-cart-summary"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "prompt": "필터 계산 결과를 메모하기",
+      "instructions": "useMemo는 계산 결과를 캐시하는 성능 최적화예요. 모든 값에 기본으로 쓸 필요는 없어요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function TodoList({ todos, tab }) {\nconst visibleTodos = useMemo(\n  () => filterTodos(todos, tab),\n  [todos, tab]\n);\n  return <ul>{visibleTodos.map(todo => <li key={todo.id}>{todo.text}</li>)}</ul>;\n}",
+      "initialSource": "",
+      "referenceSource": "function TodoList({ todos, tab }) {\nconst visibleTodos = useMemo(\n  () => filterTodos(todos, tab),\n  [todos, tab]\n);\n  return <ul>{visibleTodos.map(todo => <li key={todo.id}>{todo.text}</li>)}</ul>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "todos나 tab이 바뀌면 다시 계산",
+        "expected": "계산 캐시"
+      },
+      "examples": "function TodoList({ todos, tab }) {\nconst visibleTodos = useMemo(\n  () => filterTodos(todos, tab),\n  [todos, tab]\n);\n  return <ul>{visibleTodos.map(todo => <li key={todo.id}>{todo.text}</li>)}</ul>;\n}",
+      "blocks": [
+        {
+          "blockId": "predict-a-1",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "의존 값이 같을 때 계산 결과를 재사용합니다.",
+          "why": "useMemo는 계산 결과를 캐시하는 성능 최적화예요. 모든 값에 기본으로 쓸 필요는 없어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "필터 계산 결과를 메모하기",
+            "answer": "계산 캐시",
+            "explanation": "useMemo는 계산 결과를 캐시하는 성능 최적화예요. 모든 값에 기본으로 쓸 필요는 없어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-a-2",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "useMemo는 계산 결과를 캐시하는 성능 최적화예요. 모든 값에 기본으로 쓸 필요는 없어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "필터 계산 결과를 메모하기",
+            "answer": "계산 캐시",
+            "explanation": "useMemo는 계산 결과를 캐시하는 성능 최적화예요. 모든 값에 기본으로 쓸 필요는 없어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-a-3",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "useMemo는 계산 결과를 캐시하는 성능 최적화예요. 모든 값에 기본으로 쓸 필요는 없어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "필터 계산 결과를 메모하기",
+            "answer": "계산 캐시",
+            "explanation": "useMemo는 계산 결과를 캐시하는 성능 최적화예요. 모든 값에 기본으로 쓸 필요는 없어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-a-4",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "useMemo는 계산 결과를 캐시하는 성능 최적화예요. 모든 값에 기본으로 쓸 필요는 없어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "필터 계산 결과를 메모하기",
+            "answer": "계산 캐시",
+            "explanation": "useMemo는 계산 결과를 캐시하는 성능 최적화예요. 모든 값에 기본으로 쓸 필요는 없어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "useMemo는 계산 결과를 캐시하는 성능 최적화예요. 모든 값에 기본으로 쓸 필요는 없어요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function TodoList({ todos, tab }) {\nconst visibleTodos = useMemo(\n  () => filterTodos(todos, tab),\n  [todos, tab]\n);\n  return <ul>{visibleTodos.map(todo => <li key={todo.id}>{todo.text}</li>)}</ul>;\n}"
+      ],
+      "exampleSource": "function TodoList({ todos, tab }) {\nconst visibleTodos = useMemo(\n  () => filterTodos(todos, tab),\n  [todos, tab]\n);\n  return <ul>{visibleTodos.map(todo => <li key={todo.id}>{todo.text}</li>)}</ul>;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/hooks",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-app-predict-a",
+        "lessonId": "recovery-react-app",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-predict-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function TodoList({ todos, tab }) {\nconst visibleTodos = useMemo(\n  () => filterTodos(todos, tab),\n  [todos, tab]\n);\n  return <ul>{visibleTodos.map(todo => <li key={todo.id}>{todo.text}</li>)}</ul>;\n}",
+          "exampleUrl": "https://react.dev/reference/react/hooks"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-app-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-predict-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "필터 계산 결과를 메모하기",
+        "answer": "계산 캐시",
+        "explanation": "useMemo는 계산 결과를 캐시하는 성능 최적화예요. 모든 값에 기본으로 쓸 필요는 없어요."
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "prompt": "긴 목록 검색을 덜 급하게 반영하기",
+      "instructions": "useDeferredValue는 덜 급한 화면 갱신을 뒤로 미뤄 입력 반응성을 지켜요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function SearchPage({ items }) {\n  const [query, setQuery] = useState(\"\");\nconst deferredQuery = useDeferredValue(query);\nconst results = searchItems(items, deferredQuery);\n  return <ul>{results.map(item => <li key={item.id}>{item.name}</li>)}</ul>;\n}",
+      "initialSource": "",
+      "referenceSource": "function SearchPage({ items }) {\n  const [query, setQuery] = useState(\"\");\nconst deferredQuery = useDeferredValue(query);\nconst results = searchItems(items, deferredQuery);\n  return <ul>{results.map(item => <li key={item.id}>{item.name}</li>)}</ul>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "입력은 즉시, 무거운 결과 갱신은 늦게",
+        "expected": "응답성 유지"
+      },
+      "examples": "function SearchPage({ items }) {\n  const [query, setQuery] = useState(\"\");\nconst deferredQuery = useDeferredValue(query);\nconst results = searchItems(items, deferredQuery);\n  return <ul>{results.map(item => <li key={item.id}>{item.name}</li>)}</ul>;\n}",
+      "blocks": [
+        {
+          "blockId": "predict-b-1",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "useDeferredValue는 덜 급한 화면 갱신을 뒤로 미뤄 입력 반응성을 지켜요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "긴 목록 검색을 덜 급하게 반영하기",
+            "answer": "응답성 유지",
+            "explanation": "useDeferredValue는 덜 급한 화면 갱신을 뒤로 미뤄 입력 반응성을 지켜요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "predict-b-2",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "useDeferredValue는 덜 급한 화면 갱신을 뒤로 미뤄 입력 반응성을 지켜요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "긴 목록 검색을 덜 급하게 반영하기",
+            "answer": "응답성 유지",
+            "explanation": "useDeferredValue는 덜 급한 화면 갱신을 뒤로 미뤄 입력 반응성을 지켜요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "useDeferredValue는 덜 급한 화면 갱신을 뒤로 미뤄 입력 반응성을 지켜요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function SearchPage({ items }) {\n  const [query, setQuery] = useState(\"\");\nconst deferredQuery = useDeferredValue(query);\nconst results = searchItems(items, deferredQuery);\n  return <ul>{results.map(item => <li key={item.id}>{item.name}</li>)}</ul>;\n}"
+      ],
+      "exampleSource": "function SearchPage({ items }) {\n  const [query, setQuery] = useState(\"\");\nconst deferredQuery = useDeferredValue(query);\nconst results = searchItems(items, deferredQuery);\n  return <ul>{results.map(item => <li key={item.id}>{item.name}</li>)}</ul>;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/hooks",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-app-predict-b",
+        "lessonId": "recovery-react-app",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-predict-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function SearchPage({ items }) {\n  const [query, setQuery] = useState(\"\");\nconst deferredQuery = useDeferredValue(query);\nconst results = searchItems(items, deferredQuery);\n  return <ul>{results.map(item => <li key={item.id}>{item.name}</li>)}</ul>;\n}",
+          "exampleUrl": "https://react.dev/reference/react/hooks"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-app-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-predict-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "긴 목록 검색을 덜 급하게 반영하기",
+        "answer": "응답성 유지",
+        "explanation": "useDeferredValue는 덜 급한 화면 갱신을 뒤로 미뤄 입력 반응성을 지켜요."
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "prompt": "label과 입력창에 고유 id 연결하기",
+      "instructions": "useId는 접근성 속성에 연결할 고유 ID를 만들 때 쓸 수 있어요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function EmailField() {\n  const id = useId();\n  return <><label htmlFor={id}>이메일</label><input id={id} /></>;\n}",
+      "initialSource": "",
+      "referenceSource": "function EmailField() {\n  const id = useId();\n  return <><label htmlFor={id}>이메일</label><input id={id} /></>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "label 클릭과 input 연결",
+        "expected": "접근성 id"
+      },
+      "examples": "function EmailField() {\n  const id = useId();\n  return <><label htmlFor={id}>이메일</label><input id={id} /></>;\n}",
+      "blocks": [
+        {
+          "blockId": "guided-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "useId는 접근성 속성에 연결할 고유 ID를 만들 때 쓸 수 있어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "label과 입력창에 고유 id 연결하기",
+            "answer": "접근성 id",
+            "explanation": "useId는 접근성 속성에 연결할 고유 ID를 만들 때 쓸 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "접근성 속성에 연결할 고유 ID를 만듭니다.",
+          "why": "useId는 접근성 속성에 연결할 고유 ID를 만들 때 쓸 수 있어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "label과 입력창에 고유 id 연결하기",
+            "answer": "접근성 id",
+            "explanation": "useId는 접근성 속성에 연결할 고유 ID를 만들 때 쓸 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "useId는 접근성 속성에 연결할 고유 ID를 만들 때 쓸 수 있어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "label과 입력창에 고유 id 연결하기",
+            "answer": "접근성 id",
+            "explanation": "useId는 접근성 속성에 연결할 고유 ID를 만들 때 쓸 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "useId는 접근성 속성에 연결할 고유 ID를 만들 때 쓸 수 있어요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "label과 입력창에 고유 id 연결하기",
+            "answer": "접근성 id",
+            "explanation": "useId는 접근성 속성에 연결할 고유 ID를 만들 때 쓸 수 있어요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "useId는 접근성 속성에 연결할 고유 ID를 만들 때 쓸 수 있어요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function EmailField() {\n  const id = useId();\n  return <><label htmlFor={id}>이메일</label><input id={id} /></>;\n}"
+      ],
+      "exampleSource": "function EmailField() {\n  const id = useId();\n  return <><label htmlFor={id}>이메일</label><input id={id} /></>;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/hooks",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-app-guided-a",
+        "lessonId": "recovery-react-app",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-guided-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function EmailField() {\n  const id = useId();\n  return <><label htmlFor={id}>이메일</label><input id={id} /></>;\n}",
+          "exampleUrl": "https://react.dev/reference/react/hooks"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-app-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-guided-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "label과 입력창에 고유 id 연결하기",
+        "answer": "접근성 id",
+        "explanation": "useId는 접근성 속성에 연결할 고유 ID를 만들 때 쓸 수 있어요."
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "prompt": "느린 화면 갱신을 Transition으로 표시하기",
+      "instructions": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function Tabs() {\n  const [tab, setTab] = useState(\"all\");\n  const [isPending, startTransition] = useTransition();\n  function selectTab(nextTab) { startTransition(() => setTab(nextTab)); }\n  return <button onClick={() => selectTab(\"archive\")}>{isPending ? \"바꾸는 중\" : tab}</button>;\n}",
+      "initialSource": "",
+      "referenceSource": "function Tabs() {\n  const [tab, setTab] = useState(\"all\");\n  const [isPending, startTransition] = useTransition();\n  function selectTab(nextTab) { startTransition(() => setTab(nextTab)); }\n  return <button onClick={() => selectTab(\"archive\")}>{isPending ? \"바꾸는 중\" : tab}</button>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "느린 목록 렌더 중에도 입력 반응성 유지",
+        "expected": "비긴급 업데이트"
+      },
+      "examples": "function Tabs() {\n  const [tab, setTab] = useState(\"all\");\n  const [isPending, startTransition] = useTransition();\n  function selectTab(nextTab) { startTransition(() => setTab(nextTab)); }\n  return <button onClick={() => selectTab(\"archive\")}>{isPending ? \"바꾸는 중\" : tab}</button>;\n}",
+      "blocks": [
+        {
+          "blockId": "guided-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "느린 화면 갱신을 Transition으로 표시하기",
+            "answer": "비긴급 업데이트",
+            "explanation": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "화면이 기억할 상태와 바꾸는 함수를 선언합니다.",
+          "why": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "느린 화면 갱신을 Transition으로 표시하기",
+            "answer": "비긴급 업데이트",
+            "explanation": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "급하지 않은 상태 갱신을 표시합니다.",
+          "why": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "느린 화면 갱신을 Transition으로 표시하기",
+            "answer": "비긴급 업데이트",
+            "explanation": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "느린 화면 갱신을 Transition으로 표시하기",
+            "answer": "비긴급 업데이트",
+            "explanation": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-b-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "느린 화면 갱신을 Transition으로 표시하기",
+            "answer": "비긴급 업데이트",
+            "explanation": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "guided-b-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "느린 화면 갱신을 Transition으로 표시하기",
+            "answer": "비긴급 업데이트",
+            "explanation": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function Tabs() {\n  const [tab, setTab] = useState(\"all\");\n  const [isPending, startTransition] = useTransition();\n  function selectTab(nextTab) { startTransition(() => setTab(nextTab)); }\n  return <button onClick={() => selectTab(\"archive\")}>{isPending ? \"바꾸는 중\" : tab}</button>;\n}"
+      ],
+      "exampleSource": "function Tabs() {\n  const [tab, setTab] = useState(\"all\");\n  const [isPending, startTransition] = useTransition();\n  function selectTab(nextTab) { startTransition(() => setTab(nextTab)); }\n  return <button onClick={() => selectTab(\"archive\")}>{isPending ? \"바꾸는 중\" : tab}</button>;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/hooks",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-app-guided-b",
+        "lessonId": "recovery-react-app",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-guided-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function Tabs() {\n  const [tab, setTab] = useState(\"all\");\n  const [isPending, startTransition] = useTransition();\n  function selectTab(nextTab) { startTransition(() => setTab(nextTab)); }\n  return <button onClick={() => selectTab(\"archive\")}>{isPending ? \"바꾸는 중\" : tab}</button>;\n}",
+          "exampleUrl": "https://react.dev/reference/react/hooks"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-app-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-guided-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "느린 화면 갱신을 Transition으로 표시하기",
+        "answer": "비긴급 업데이트",
+        "explanation": "useTransition은 느린 상태 갱신을 긴급 입력과 구분해요."
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "prompt": "불필요한 useCallback을 성능 도구로만 쓰기",
+      "instructions": "useMemo·useCallback은 동작을 맞추기 위한 필수 문법이 아니라 성능 최적화예요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function TodoList({ todos, tab }) {\n  const visible = useMemo(() => filterTodos(todos, tab), [todos, tab]);\n  return <List items={visible} />;\n}",
+      "initialSource": "function TodoList({ todos, tab }) {\n  const visible = useMemo(() => filterTodos(todos, tab), []);\n  return <List items={visible} />;\n}",
+      "referenceSource": "function TodoList({ todos, tab }) {\n  const visible = useMemo(() => filterTodos(todos, tab), [todos, tab]);\n  return <List items={visible} />;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "비용 있는 계산을 필요한 경우만 캐시",
+        "expected": "계산 최적화"
+      },
+      "examples": "function TodoList({ todos, tab }) {\n  const visible = useMemo(() => filterTodos(todos, tab), [todos, tab]);\n  return <List items={visible} />;\n}",
+      "blocks": [
+        {
+          "blockId": "repair-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "useMemo·useCallback은 동작을 맞추기 위한 필수 문법이 아니라 성능 최적화예요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "불필요한 useCallback을 성능 도구로만 쓰기",
+            "answer": "계산 최적화",
+            "explanation": "useMemo·useCallback은 동작을 맞추기 위한 필수 문법이 아니라 성능 최적화예요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "의존 값이 같을 때 계산 결과를 재사용합니다.",
+          "why": "useMemo·useCallback은 동작을 맞추기 위한 필수 문법이 아니라 성능 최적화예요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "불필요한 useCallback을 성능 도구로만 쓰기",
+            "answer": "계산 최적화",
+            "explanation": "useMemo·useCallback은 동작을 맞추기 위한 필수 문법이 아니라 성능 최적화예요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "useMemo·useCallback은 동작을 맞추기 위한 필수 문법이 아니라 성능 최적화예요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "불필요한 useCallback을 성능 도구로만 쓰기",
+            "answer": "계산 최적화",
+            "explanation": "useMemo·useCallback은 동작을 맞추기 위한 필수 문법이 아니라 성능 최적화예요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "useMemo·useCallback은 동작을 맞추기 위한 필수 문법이 아니라 성능 최적화예요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "불필요한 useCallback을 성능 도구로만 쓰기",
+            "answer": "계산 최적화",
+            "explanation": "useMemo·useCallback은 동작을 맞추기 위한 필수 문법이 아니라 성능 최적화예요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "useMemo·useCallback은 동작을 맞추기 위한 필수 문법이 아니라 성능 최적화예요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function TodoList({ todos, tab }) {\n  const visible = useMemo(() => filterTodos(todos, tab), [todos, tab]);\n  return <List items={visible} />;\n}"
+      ],
+      "exampleSource": "function TodoList({ todos, tab }) {\n  const visible = useMemo(() => filterTodos(todos, tab), [todos, tab]);\n  return <List items={visible} />;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/hooks",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-app-repair-a",
+        "lessonId": "recovery-react-app",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-repair-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function TodoList({ todos, tab }) {\n  const visible = useMemo(() => filterTodos(todos, tab), [todos, tab]);\n  return <List items={visible} />;\n}",
+          "exampleUrl": "https://react.dev/reference/react/hooks"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-app-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-repair-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "function TodoList({ todos, tab }) {\n  const visible = useMemo(() => filterTodos(todos, tab), []);\n  return <List items={visible} />;\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "불필요한 useCallback을 성능 도구로만 쓰기",
+        "answer": "계산 최적화",
+        "explanation": "useMemo·useCallback은 동작을 맞추기 위한 필수 문법이 아니라 성능 최적화예요."
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "prompt": "폼 제출 상태를 action으로 관리하기",
+      "instructions": "useActionState는 action 결과와 대기 상태를 함께 다루는 React 기능이에요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function Form() {\n  const [state, submitAction, isPending] = useActionState(saveForm, { message: \"\" });\n  return <form action={submitAction}><button disabled={isPending}>저장</button><p>{state.message}</p></form>;\n}",
+      "initialSource": "function Form() {\n  const [state, submitAction, isPending] = useActionState(saveForm, { message: \"\" });\n  return <form onSubmit={submitAction}><button disabled={isPending}>저장</button><p>{state.message}</p></form>;\n}",
+      "referenceSource": "function Form() {\n  const [state, submitAction, isPending] = useActionState(saveForm, { message: \"\" });\n  return <form action={submitAction}><button disabled={isPending}>저장</button><p>{state.message}</p></form>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "제출 중 버튼 비활성화, 완료 문구 표시",
+        "expected": "폼 action 상태"
+      },
+      "examples": "function Form() {\n  const [state, submitAction, isPending] = useActionState(saveForm, { message: \"\" });\n  return <form action={submitAction}><button disabled={isPending}>저장</button><p>{state.message}</p></form>;\n}",
+      "blocks": [
+        {
+          "blockId": "repair-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "useActionState는 action 결과와 대기 상태를 함께 다루는 React 기능이에요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "폼 제출 상태를 action으로 관리하기",
+            "answer": "폼 action 상태",
+            "explanation": "useActionState는 action 결과와 대기 상태를 함께 다루는 React 기능이에요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "폼 action의 결과와 대기 상태를 관리합니다.",
+          "why": "useActionState는 action 결과와 대기 상태를 함께 다루는 React 기능이에요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "폼 제출 상태를 action으로 관리하기",
+            "answer": "폼 action 상태",
+            "explanation": "useActionState는 action 결과와 대기 상태를 함께 다루는 React 기능이에요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "useActionState는 action 결과와 대기 상태를 함께 다루는 React 기능이에요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "폼 제출 상태를 action으로 관리하기",
+            "answer": "폼 action 상태",
+            "explanation": "useActionState는 action 결과와 대기 상태를 함께 다루는 React 기능이에요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "repair-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "useActionState는 action 결과와 대기 상태를 함께 다루는 React 기능이에요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "폼 제출 상태를 action으로 관리하기",
+            "answer": "폼 action 상태",
+            "explanation": "useActionState는 action 결과와 대기 상태를 함께 다루는 React 기능이에요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "useActionState는 action 결과와 대기 상태를 함께 다루는 React 기능이에요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function Form() {\n  const [state, submitAction, isPending] = useActionState(saveForm, { message: \"\" });\n  return <form action={submitAction}><button disabled={isPending}>저장</button><p>{state.message}</p></form>;\n}"
+      ],
+      "exampleSource": "function Form() {\n  const [state, submitAction, isPending] = useActionState(saveForm, { message: \"\" });\n  return <form action={submitAction}><button disabled={isPending}>저장</button><p>{state.message}</p></form>;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/hooks",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-app-repair-b",
+        "lessonId": "recovery-react-app",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-repair-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function Form() {\n  const [state, submitAction, isPending] = useActionState(saveForm, { message: \"\" });\n  return <form action={submitAction}><button disabled={isPending}>저장</button><p>{state.message}</p></form>;\n}",
+          "exampleUrl": "https://react.dev/reference/react/hooks"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-app-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-repair-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "function Form() {\n  const [state, submitAction, isPending] = useActionState(saveForm, { message: \"\" });\n  return <form onSubmit={submitAction}><button disabled={isPending}>저장</button><p>{state.message}</p></form>;\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "폼 제출 상태를 action으로 관리하기",
+        "answer": "폼 action 상태",
+        "explanation": "useActionState는 action 결과와 대기 상태를 함께 다루는 React 기능이에요."
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "prompt": "정말 비용이 큰 계산만 useMemo 적용하기",
+      "instructions": "먼저 올바른 렌더를 만들고 실제 계산 비용을 확인한 다음 최적화해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function Results({ items, query }) {\n  const filtered = useMemo(() => expensiveFilter(items, query), [items, query]);\n  return <List items={filtered} />;\n}",
+      "initialSource": "",
+      "referenceSource": "function Results({ items, query }) {\n  const filtered = useMemo(() => expensiveFilter(items, query), [items, query]);\n  return <List items={filtered} />;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "items/query가 그대로면 이전 계산 재사용",
+        "expected": "조건부 최적화"
+      },
+      "examples": "function Results({ items, query }) {\n  const filtered = useMemo(() => expensiveFilter(items, query), [items, query]);\n  return <List items={filtered} />;\n}",
+      "blocks": [
+        {
+          "blockId": "transfer-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "먼저 올바른 렌더를 만들고 실제 계산 비용을 확인한 다음 최적화해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "정말 비용이 큰 계산만 useMemo 적용하기",
+            "answer": "조건부 최적화",
+            "explanation": "먼저 올바른 렌더를 만들고 실제 계산 비용을 확인한 다음 최적화해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "의존 값이 같을 때 계산 결과를 재사용합니다.",
+          "why": "먼저 올바른 렌더를 만들고 실제 계산 비용을 확인한 다음 최적화해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "정말 비용이 큰 계산만 useMemo 적용하기",
+            "answer": "조건부 최적화",
+            "explanation": "먼저 올바른 렌더를 만들고 실제 계산 비용을 확인한 다음 최적화해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "먼저 올바른 렌더를 만들고 실제 계산 비용을 확인한 다음 최적화해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "정말 비용이 큰 계산만 useMemo 적용하기",
+            "answer": "조건부 최적화",
+            "explanation": "먼저 올바른 렌더를 만들고 실제 계산 비용을 확인한 다음 최적화해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "먼저 올바른 렌더를 만들고 실제 계산 비용을 확인한 다음 최적화해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "정말 비용이 큰 계산만 useMemo 적용하기",
+            "answer": "조건부 최적화",
+            "explanation": "먼저 올바른 렌더를 만들고 실제 계산 비용을 확인한 다음 최적화해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "먼저 올바른 렌더를 만들고 실제 계산 비용을 확인한 다음 최적화해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function Results({ items, query }) {\n  const filtered = useMemo(() => expensiveFilter(items, query), [items, query]);\n  return <List items={filtered} />;\n}"
+      ],
+      "exampleSource": "function Results({ items, query }) {\n  const filtered = useMemo(() => expensiveFilter(items, query), [items, query]);\n  return <List items={filtered} />;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/hooks",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-app-transfer-a",
+        "lessonId": "recovery-react-app",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-transfer-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function Results({ items, query }) {\n  const filtered = useMemo(() => expensiveFilter(items, query), [items, query]);\n  return <List items={filtered} />;\n}",
+          "exampleUrl": "https://react.dev/reference/react/hooks"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-app-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-transfer-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "정말 비용이 큰 계산만 useMemo 적용하기",
+        "answer": "조건부 최적화",
+        "explanation": "먼저 올바른 렌더를 만들고 실제 계산 비용을 확인한 다음 최적화해요."
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "prompt": "useSyncExternalStore 역할 구분하기",
+      "instructions": "useSyncExternalStore는 외부 상태 저장소를 구독하는 전문 Hook이에요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function OnlineStatus({ store }) {\nconst value = useSyncExternalStore(\n  store.subscribe,\n  store.getSnapshot\n);\n  return <span>{String(value)}</span>;\n}",
+      "initialSource": "",
+      "referenceSource": "function OnlineStatus({ store }) {\nconst value = useSyncExternalStore(\n  store.subscribe,\n  store.getSnapshot\n);\n  return <span>{String(value)}</span>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "React 바깥 store 변경 구독",
+        "expected": "외부 store 구독"
+      },
+      "examples": "function OnlineStatus({ store }) {\nconst value = useSyncExternalStore(\n  store.subscribe,\n  store.getSnapshot\n);\n  return <span>{String(value)}</span>;\n}",
+      "blocks": [
+        {
+          "blockId": "transfer-b-1",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "useSyncExternalStore는 외부 상태 저장소를 구독하는 전문 Hook이에요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "useSyncExternalStore 역할 구분하기",
+            "answer": "외부 store 구독",
+            "explanation": "useSyncExternalStore는 외부 상태 저장소를 구독하는 전문 Hook이에요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-b-2",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "useSyncExternalStore는 외부 상태 저장소를 구독하는 전문 Hook이에요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "useSyncExternalStore 역할 구분하기",
+            "answer": "외부 store 구독",
+            "explanation": "useSyncExternalStore는 외부 상태 저장소를 구독하는 전문 Hook이에요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-b-3",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "useSyncExternalStore는 외부 상태 저장소를 구독하는 전문 Hook이에요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "useSyncExternalStore 역할 구분하기",
+            "answer": "외부 store 구독",
+            "explanation": "useSyncExternalStore는 외부 상태 저장소를 구독하는 전문 Hook이에요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "transfer-b-4",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "useSyncExternalStore는 외부 상태 저장소를 구독하는 전문 Hook이에요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "useSyncExternalStore 역할 구분하기",
+            "answer": "외부 store 구독",
+            "explanation": "useSyncExternalStore는 외부 상태 저장소를 구독하는 전문 Hook이에요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "useSyncExternalStore는 외부 상태 저장소를 구독하는 전문 Hook이에요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function OnlineStatus({ store }) {\nconst value = useSyncExternalStore(\n  store.subscribe,\n  store.getSnapshot\n);\n  return <span>{String(value)}</span>;\n}"
+      ],
+      "exampleSource": "function OnlineStatus({ store }) {\nconst value = useSyncExternalStore(\n  store.subscribe,\n  store.getSnapshot\n);\n  return <span>{String(value)}</span>;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/hooks",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-app-transfer-b",
+        "lessonId": "recovery-react-app",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-transfer-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function OnlineStatus({ store }) {\nconst value = useSyncExternalStore(\n  store.subscribe,\n  store.getSnapshot\n);\n  return <span>{String(value)}</span>;\n}",
+          "exampleUrl": "https://react.dev/reference/react/hooks"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-app-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-transfer-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "useSyncExternalStore 역할 구분하기",
+        "answer": "외부 store 구독",
+        "explanation": "useSyncExternalStore는 외부 상태 저장소를 구독하는 전문 Hook이에요."
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "prompt": "복습: 효과보다 이벤트 핸들러에서 처리하기",
+      "instructions": "특정 사용자 행동에 대한 처리는 Effect보다 이벤트 핸들러에 두는 편이 명확해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function handleBuy() {\n  buyProduct(product.id);\n}\nreturn <button onClick={handleBuy}>구매</button>;",
+      "initialSource": "",
+      "referenceSource": "function handleBuy() {\n  buyProduct(product.id);\n}\nreturn <button onClick={handleBuy}>구매</button>;",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "사용자가 구매 버튼 클릭",
+        "expected": "이벤트 동작"
+      },
+      "examples": "function handleBuy() {\n  buyProduct(product.id);\n}\nreturn <button onClick={handleBuy}>구매</button>;",
+      "blocks": [
+        {
+          "blockId": "review-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "특정 사용자 행동에 대한 처리는 Effect보다 이벤트 핸들러에 두는 편이 명확해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 효과보다 이벤트 핸들러에서 처리하기",
+            "answer": "이벤트 동작",
+            "explanation": "특정 사용자 행동에 대한 처리는 Effect보다 이벤트 핸들러에 두는 편이 명확해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "특정 사용자 행동에 대한 처리는 Effect보다 이벤트 핸들러에 두는 편이 명확해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 효과보다 이벤트 핸들러에서 처리하기",
+            "answer": "이벤트 동작",
+            "explanation": "특정 사용자 행동에 대한 처리는 Effect보다 이벤트 핸들러에 두는 편이 명확해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "특정 사용자 행동에 대한 처리는 Effect보다 이벤트 핸들러에 두는 편이 명확해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 효과보다 이벤트 핸들러에서 처리하기",
+            "answer": "이벤트 동작",
+            "explanation": "특정 사용자 행동에 대한 처리는 Effect보다 이벤트 핸들러에 두는 편이 명확해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-a-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "특정 사용자 행동에 대한 처리는 Effect보다 이벤트 핸들러에 두는 편이 명확해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 효과보다 이벤트 핸들러에서 처리하기",
+            "answer": "이벤트 동작",
+            "explanation": "특정 사용자 행동에 대한 처리는 Effect보다 이벤트 핸들러에 두는 편이 명확해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "특정 사용자 행동에 대한 처리는 Effect보다 이벤트 핸들러에 두는 편이 명확해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function handleBuy() {\n  buyProduct(product.id);\n}\nreturn <button onClick={handleBuy}>구매</button>;"
+      ],
+      "exampleSource": "function handleBuy() {\n  buyProduct(product.id);\n}\nreturn <button onClick={handleBuy}>구매</button>;",
+      "exampleSourceUrl": "https://react.dev/reference/react/hooks",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-app-review-a",
+        "lessonId": "recovery-react-app",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-review-a-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function handleBuy() {\n  buyProduct(product.id);\n}\nreturn <button onClick={handleBuy}>구매</button>;",
+          "exampleUrl": "https://react.dev/reference/react/hooks"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-app-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-review-a-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 효과보다 이벤트 핸들러에서 처리하기",
+        "answer": "이벤트 동작",
+        "explanation": "특정 사용자 행동에 대한 처리는 Effect보다 이벤트 핸들러에 두는 편이 명확해요."
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "prompt": "전체 앱: 입력·목록·상태·접근성 연결하기",
+      "instructions": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요. 공식 예제를 먼저 읽고, 코드 조각을 직접 입력해요.",
+      "source": "function TaskApp() {\n  const [tasks, setTasks] = useState([]);\n  const [text, setText] = useState(\"\");\n  const id = useId();\n  function addTask() { setTasks(current => [...current, text]); setText(\"\"); }\n  return <><label htmlFor={id}>할 일</label><input id={id} value={text} onChange={event => setText(event.target.value)} />\n    <button onClick={addTask}>추가</button><ul>{tasks.map((task, index) => <li key={task + index}>{task}</li>)}</ul></>;\n}",
+      "initialSource": "",
+      "referenceSource": "function TaskApp() {\n  const [tasks, setTasks] = useState([]);\n  const [text, setText] = useState(\"\");\n  const id = useId();\n  function addTask() { setTasks(current => [...current, text]); setText(\"\"); }\n  return <><label htmlFor={id}>할 일</label><input id={id} value={text} onChange={event => setText(event.target.value)} />\n    <button onClick={addTask}>추가</button><ul>{tasks.map((task, index) => <li key={task + index}>{task}</li>)}</ul></>;\n}",
+      "invocation": {
+        "signature": "React 컴포넌트 예제",
+        "inputsDescription": "props·state·화면 입력은 예시 설명에 표시합니다.",
+        "call": "React state·props·이벤트·목록·접근성 사용",
+        "expected": "작은 React 앱"
+      },
+      "examples": "function TaskApp() {\n  const [tasks, setTasks] = useState([]);\n  const [text, setText] = useState(\"\");\n  const id = useId();\n  function addTask() { setTasks(current => [...current, text]); setText(\"\"); }\n  return <><label htmlFor={id}>할 일</label><input id={id} value={text} onChange={event => setText(event.target.value)} />\n    <button onClick={addTask}>추가</button><ul>{tasks.map((task, index) => <li key={task + index}>{task}</li>)}</ul></>;\n}",
+      "blocks": [
+        {
+          "blockId": "review-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "전체 앱: 입력·목록·상태·접근성 연결하기",
+            "answer": "작은 React 앱",
+            "explanation": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "화면이 기억할 상태와 바꾸는 함수를 선언합니다.",
+          "why": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "전체 앱: 입력·목록·상태·접근성 연결하기",
+            "answer": "작은 React 앱",
+            "explanation": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "화면이 기억할 상태와 바꾸는 함수를 선언합니다.",
+          "why": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "전체 앱: 입력·목록·상태·접근성 연결하기",
+            "answer": "작은 React 앱",
+            "explanation": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "접근성 속성에 연결할 고유 ID를 만듭니다.",
+          "why": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "전체 앱: 입력·목록·상태·접근성 연결하기",
+            "answer": "작은 React 앱",
+            "explanation": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "재사용할 컴포넌트 또는 동작을 정의합니다.",
+          "why": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "전체 앱: 입력·목록·상태·접근성 연결하기",
+            "answer": "작은 React 앱",
+            "explanation": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "컴포넌트가 화면에 그릴 JSX를 반환합니다.",
+          "why": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "전체 앱: 입력·목록·상태·접근성 연결하기",
+            "answer": "작은 React 앱",
+            "explanation": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-7",
+          "sourceRange": {
+            "startLine": 7,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 이벤트에 실행할 함수를 연결합니다.",
+          "why": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "전체 앱: 입력·목록·상태·접근성 연결하기",
+            "answer": "작은 React 앱",
+            "explanation": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        },
+        {
+          "blockId": "review-b-8",
+          "sourceRange": {
+            "startLine": 8,
+            "endLine": 8
+          },
+          "conceptIds": [
+            "react.app-hooks"
+          ],
+          "meaning": "사용자 경험이 필요한 지점에 적절한 Hook 선택에 필요한 값을 연결합니다.",
+          "why": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+          "misconception": "이 코드 예제는 React 화면을 실행하는 검사기가 아니라, 공식 예제를 읽고 타이핑하는 연습입니다.",
+          "prediction": {
+            "input": [],
+            "question": "전체 앱: 입력·목록·상태·접근성 연결하기",
+            "answer": "작은 React 앱",
+            "explanation": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "official-example-adapted",
+          "reviewedAgainstRevision": "react-docs-current"
+        }
+      ],
+      "hints": [
+        "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요.",
+        "왜 이 Hook이나 문법이 필요한 상황인지 먼저 골라요.",
+        "function TaskApp() {\n  const [tasks, setTasks] = useState([]);\n  const [text, setText] = useState(\"\");\n  const id = useId();\n  function addTask() { setTasks(current => [...current, text]); setText(\"\"); }\n  return <><label htmlFor={id}>할 일</label><input id={id} value={text} onChange={event => setText(event.target.value)} />\n    <button onClick={addTask}>추가</button><ul>{tasks.map((task, index) => <li key={task + index}>{task}</li>)}</ul></>;\n}"
+      ],
+      "exampleSource": "function TaskApp() {\n  const [tasks, setTasks] = useState([]);\n  const [text, setText] = useState(\"\");\n  const id = useId();\n  function addTask() { setTasks(current => [...current, text]); setText(\"\"); }\n  return <><label htmlFor={id}>할 일</label><input id={id} value={text} onChange={event => setText(event.target.value)} />\n    <button onClick={addTask}>추가</button><ul>{tasks.map((task, index) => <li key={task + index}>{task}</li>)}</ul></>;\n}",
+      "exampleSourceUrl": "https://react.dev/reference/react/hooks",
+      "exampleAttribution": "React 공식 문서, CC BY 4.0",
+      "exercise": {
+        "id": "recovery-react-app-review-b",
+        "lessonId": "recovery-react-app",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-review-b-typing-1",
+        "profileId": "react-reference-typing",
+        "profileByVersion": {
+          "React19": "react-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function TaskApp() {\n  const [tasks, setTasks] = useState([]);\n  const [text, setText] = useState(\"\");\n  const id = useId();\n  function addTask() { setTasks(current => [...current, text]); setText(\"\"); }\n  return <><label htmlFor={id}>할 일</label><input id={id} value={text} onChange={event => setText(event.target.value)} />\n    <button onClick={addTask}>추가</button><ul>{tasks.map((task, index) => <li key={task + index}>{task}</li>)}</ul></>;\n}",
+          "exampleUrl": "https://react.dev/reference/react/hooks"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-react-app-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-react-app-review-b-typing-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "전체 앱: 입력·목록·상태·접근성 연결하기",
+        "answer": "작은 React 앱",
+        "explanation": "여러 Hook 중 필요한 것만 고르고, 왜 쓰는지 설명할 수 있어야 해요."
+      }
+    }
+  ],
+  "officialSource": {
+    "title": "React 공식 문서",
+    "url": "https://react.dev/reference/react/hooks",
+    "license": "CC BY 4.0"
+  }
+}

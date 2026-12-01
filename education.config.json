@@ -4,7 +4,8 @@
   "language": "javascript",
   "audience": [
     "other-language-experienced",
-    "working-engineers"
+    "working-engineers",
+    "ai-assisted-development-recovery"
   ],
   "languageVersions": [
     "ES2026"
@@ -16,5 +17,12 @@
   "executionMode": "local-multi-provider",
   "sourcePolicy": "Official language/API/tool documentation; job-post observations recorded separately",
   "displayName": "JavaScript-edu",
-  "contentRevisionPolicy": "Achievement and drafts must include contentRevision; migration is not implemented."
+  "contentRevisionPolicy": "Achievement and drafts must include contentRevision; migration is not implemented.",
+  "paths": [
+    {
+      "id": "recovery",
+      "catalog": "curriculum/recovery/catalog.json",
+      "audience": "ai-assisted-development-recovery"
+    }
+  ]
 }

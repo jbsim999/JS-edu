@@ -87,6 +87,8 @@ export function normalizeRoute(params, entries, versions) {
     term: params.get("term") || null, track,
     version: supported.includes(params.get("version")) ? params.get("version") : supported[0],
     ...(host ? { host } : {}),
+    ...(["recovery", "legacy"].includes(params.get("path")) ? { path: params.get("path") } : {}),
+    ...Object.fromEntries(["recoveryLesson", "recoveryVariant", "recoveryPhase"].filter(key => /^[a-z0-9-]{1,100}$/u.test(params.get(key) || "")).map(key => [key, params.get(key)])),
   };
 }
 
@@ -143,13 +145,17 @@ export async function loadLearningData(fetchResource = fetch) {
         const file = moduleWorkspace ? null : exercise?.files?.find(item => item.editable);
         const profile = runtimeCatalog.profiles.find(item => item.id === exercise?.profileId);
         const exampleFile = (host === "node" ? exercise?.exampleFile : selectedLesson.exampleFile) || exercise?.exampleFile || `curriculum/examples/${lesson.id}.mjs`;
-        const [example, starter] = await Promise.all([
+        const guideFile = exercise?.referenceFile ? `curriculum/guides/${exercise.id}.mjs` : exampleFile;
+        const [example, starter, authoredGuide] = await Promise.all([
           resource(exampleFile, "text", fetchResource),
           file ? resource(file.path, "text", fetchResource) : Promise.resolve(""),
+          resource(guideFile, "text", fetchResource).catch(() => null),
         ]);
+        const guide = authoredGuide || example;
+        const guidesByFile = moduleWorkspace ? { [moduleWorkspace.entry]: guide } : null;
         const editable = moduleWorkspace ? null : editableDefinition(exercise, starter);
         return { ...base, name: entry.shortTitle || lesson.shortTitle || entry.title || lesson.title, track: normalizeTrack(entry.track || lesson.track),
-          ready: true, lesson: selectedLesson, exercise, file, profile, example, exampleFile, editable, moduleWorkspace,
+          ready: true, lesson: selectedLesson, exercise, file, profile, example, exampleFile, guide, guideFile, guidesByFile, editable, moduleWorkspace,
           host: host || (nodeNativeProfile(profile) ? "node" : "browser"), baseExerciseId: lesson.exerciseId,
           reason: "", runnable: Boolean((moduleWorkspace || (editable && file)) && supportsExerciseProvider(exercise, profile) && profile?.execution?.available === true),
           runtimeReason: !supportsExerciseProvider(exercise, profile) ? "이 과제에 필요한 전용 실행 환경을 준비하고 있습니다."

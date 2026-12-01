@@ -1,0 +1,1369 @@
+{
+  "id": "recovery-promise-async",
+  "revision": "1",
+  "title": "Promise와 async·await",
+  "conceptIds": [
+    "async.promise-await"
+  ],
+  "prerequisites": [
+    "recovery-form-input"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "conceptIds": [
+        "async.promise-await"
+      ],
+      "prompt": "Promise가 끝난 값에 1 더하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, Promise가 끝난 값에 1 더하기 코드를 완성하세요.",
+      "source": "const value = await task;\nreturn value + 1;",
+      "initialSource": "",
+      "referenceSource": "const value = await task;\nreturn value + 1;",
+      "invocation": {
+        "signature": "solve(task)",
+        "inputsDescription": "task 입력값",
+        "call": "solve(Promise.resolve(4))",
+        "expected": 5,
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(4)));",
+          "expected": 5
+        }
+      },
+      "examples": "async function solve(task) {\nconst value = await task;\nreturn value + 1;\n}\nsolve(Promise.resolve(4)) → 5",
+      "blocks": [
+        {
+          "blockId": "predict-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "await는 Promise가 완료된 값으로 바꿔 다음 계산을 이어가요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "Promise가 끝난 값에 1 더하기",
+            "answer": "5",
+            "explanation": "await는 Promise가 완료된 값으로 바꿔 다음 계산을 이어가요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(4)));",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "await는 Promise가 완료된 값으로 바꿔 다음 계산을 이어가요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "Promise가 끝난 값에 1 더하기",
+            "answer": "5",
+            "explanation": "await는 Promise가 완료된 값으로 바꿔 다음 계산을 이어가요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(4)));",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "await는 Promise가 완료된 값으로 바꿔 다음 계산을 이어가요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const value = await task;\nreturn value + 1;"
+      ],
+      "exercise": {
+        "id": "recovery-promise-async-predict-a",
+        "lessonId": "recovery-promise-async",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-predict-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "task"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(Promise.resolve(4)));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-promise-async-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-predict-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "Promise가 끝난 값에 1 더하기",
+            "probe": "observe(await submission.solve(Promise.resolve(4)));",
+            "expected": 5
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "Promise가 끝난 값에 1 더하기",
+        "answer": "5",
+        "explanation": "await는 Promise가 완료된 값으로 바꿔 다음 계산을 이어가요.",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(4)));",
+          "expected": 5
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "conceptIds": [
+        "async.promise-await"
+      ],
+      "prompt": "기다린 글 뒤에 표시 붙이기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 기다린 글 뒤에 표시 붙이기 코드를 완성하세요.",
+      "source": "const value = await task;\nreturn value + \"!\";",
+      "initialSource": "",
+      "referenceSource": "const value = await task;\nreturn value + \"!\";",
+      "invocation": {
+        "signature": "solve(task)",
+        "inputsDescription": "task 입력값",
+        "call": "solve(Promise.resolve(\"완료\"))",
+        "expected": "완료!",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(\"완료\")));",
+          "expected": "완료!"
+        }
+      },
+      "examples": "async function solve(task) {\nconst value = await task;\nreturn value + \"!\";\n}\nsolve(Promise.resolve(\"완료\")) → \"완료!\"",
+      "blocks": [
+        {
+          "blockId": "predict-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다린 글 뒤에 표시 붙이기",
+            "answer": "\"완료!\"",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(\"완료\")));",
+              "expected": "완료!"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다린 글 뒤에 표시 붙이기",
+            "answer": "\"완료!\"",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(\"완료\")));",
+              "expected": "완료!"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const value = await task;\nreturn value + \"!\";"
+      ],
+      "exercise": {
+        "id": "recovery-promise-async-predict-b",
+        "lessonId": "recovery-promise-async",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-predict-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "task"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(Promise.resolve(\"완료\")));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-promise-async-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-predict-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "기다린 글 뒤에 표시 붙이기",
+            "probe": "observe(await submission.solve(Promise.resolve(\"완료\")));",
+            "expected": "완료!"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "기다린 글 뒤에 표시 붙이기",
+        "answer": "\"완료!\"",
+        "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(\"완료\")));",
+          "expected": "완료!"
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "conceptIds": [
+        "async.promise-await"
+      ],
+      "prompt": "비동기로 받은 배열 합하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 비동기로 받은 배열 합하기 코드를 완성하세요.",
+      "source": "const values = await task;\nreturn values[0] + values[1];",
+      "initialSource": "",
+      "referenceSource": "const values = await task;\nreturn values[0] + values[1];",
+      "invocation": {
+        "signature": "solve(task)",
+        "inputsDescription": "task 입력값",
+        "call": "solve(Promise.resolve([2, 3]))",
+        "expected": 5,
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve([2, 3])));",
+          "expected": 5
+        }
+      },
+      "examples": "async function solve(task) {\nconst values = await task;\nreturn values[0] + values[1];\n}\nsolve(Promise.resolve([2, 3])) → 5",
+      "blocks": [
+        {
+          "blockId": "guided-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "비동기로 받은 배열 합하기",
+            "answer": "5",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve([2, 3])));",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "비동기로 받은 배열 합하기",
+            "answer": "5",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve([2, 3])));",
+              "expected": 5
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const values = await task;\nreturn values[0] + values[1];"
+      ],
+      "exercise": {
+        "id": "recovery-promise-async-guided-a",
+        "lessonId": "recovery-promise-async",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-guided-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "task"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(Promise.resolve([2, 3])));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-promise-async-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-guided-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "비동기로 받은 배열 합하기",
+            "probe": "observe(await submission.solve(Promise.resolve([2, 3])));",
+            "expected": 5
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "비동기로 받은 배열 합하기",
+        "answer": "5",
+        "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve([2, 3])));",
+          "expected": 5
+        }
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "conceptIds": [
+        "async.promise-await"
+      ],
+      "prompt": "비동기 객체에서 이름 꺼내기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 비동기 객체에서 이름 꺼내기 코드를 완성하세요.",
+      "source": "const user = await task;\nreturn user.name;",
+      "initialSource": "",
+      "referenceSource": "const user = await task;\nreturn user.name;",
+      "invocation": {
+        "signature": "solve(task)",
+        "inputsDescription": "task 입력값",
+        "call": "solve(Promise.resolve({name:\"Jin\"}))",
+        "expected": "Jin",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve({name:\"Jin\"})));",
+          "expected": "Jin"
+        }
+      },
+      "examples": "async function solve(task) {\nconst user = await task;\nreturn user.name;\n}\nsolve(Promise.resolve({name:\"Jin\"})) → \"Jin\"",
+      "blocks": [
+        {
+          "blockId": "guided-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "비동기 객체에서 이름 꺼내기",
+            "answer": "\"Jin\"",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve({name:\"Jin\"})));",
+              "expected": "Jin"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "비동기 객체에서 이름 꺼내기",
+            "answer": "\"Jin\"",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve({name:\"Jin\"})));",
+              "expected": "Jin"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const user = await task;\nreturn user.name;"
+      ],
+      "exercise": {
+        "id": "recovery-promise-async-guided-b",
+        "lessonId": "recovery-promise-async",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-guided-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "task"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(Promise.resolve({name:\"Jin\"})));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-promise-async-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-guided-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "비동기 객체에서 이름 꺼내기",
+            "probe": "observe(await submission.solve(Promise.resolve({name:\"Jin\"})));",
+            "expected": "Jin"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "비동기 객체에서 이름 꺼내기",
+        "answer": "\"Jin\"",
+        "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve({name:\"Jin\"})));",
+          "expected": "Jin"
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "conceptIds": [
+        "async.promise-await"
+      ],
+      "prompt": "await로 받은 값 두 배 만들기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, await로 받은 값 두 배 만들기 코드를 완성하세요.",
+      "source": "const value = await task;\nreturn value * 2;",
+      "initialSource": "return task * 2;",
+      "referenceSource": "const value = await task;\nreturn value * 2;",
+      "invocation": {
+        "signature": "solve(task)",
+        "inputsDescription": "task 입력값",
+        "call": "solve(Promise.resolve(3))",
+        "expected": 6,
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(3)));",
+          "expected": 6
+        }
+      },
+      "examples": "async function solve(task) {\nconst value = await task;\nreturn value * 2;\n}\nsolve(Promise.resolve(3)) → 6",
+      "blocks": [
+        {
+          "blockId": "repair-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "await로 받은 값 두 배 만들기",
+            "answer": "6",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(3)));",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "await로 받은 값 두 배 만들기",
+            "answer": "6",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(3)));",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const value = await task;\nreturn value * 2;"
+      ],
+      "exercise": {
+        "id": "recovery-promise-async-repair-a",
+        "lessonId": "recovery-promise-async",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-repair-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "task"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(Promise.resolve(3)));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-promise-async-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-repair-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "await로 받은 값 두 배 만들기",
+            "probe": "observe(await submission.solve(Promise.resolve(3)));",
+            "expected": 6
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return task * 2;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "await로 받은 값 두 배 만들기",
+        "answer": "6",
+        "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(3)));",
+          "expected": 6
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "conceptIds": [
+        "async.promise-await"
+      ],
+      "prompt": "비동기 배열을 구분자로 연결하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 비동기 배열을 구분자로 연결하기 코드를 완성하세요.",
+      "source": "const values = await task;\nreturn values.join(\"-\");",
+      "initialSource": "return task.join(\"-\");",
+      "referenceSource": "const values = await task;\nreturn values.join(\"-\");",
+      "invocation": {
+        "signature": "solve(task)",
+        "inputsDescription": "task 입력값",
+        "call": "solve(Promise.resolve([\"a\",\"b\"]))",
+        "expected": "a-b",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve([\"a\",\"b\"])));",
+          "expected": "a-b"
+        }
+      },
+      "examples": "async function solve(task) {\nconst values = await task;\nreturn values.join(\"-\");\n}\nsolve(Promise.resolve([\"a\",\"b\"])) → \"a-b\"",
+      "blocks": [
+        {
+          "blockId": "repair-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "비동기 배열을 구분자로 연결하기",
+            "answer": "\"a-b\"",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve([\"a\",\"b\"])));",
+              "expected": "a-b"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "비동기 배열을 구분자로 연결하기",
+            "answer": "\"a-b\"",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve([\"a\",\"b\"])));",
+              "expected": "a-b"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const values = await task;\nreturn values.join(\"-\");"
+      ],
+      "exercise": {
+        "id": "recovery-promise-async-repair-b",
+        "lessonId": "recovery-promise-async",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-repair-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "task"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(Promise.resolve([\"a\",\"b\"])));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-promise-async-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-repair-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "비동기 배열을 구분자로 연결하기",
+            "probe": "observe(await submission.solve(Promise.resolve([\"a\",\"b\"])));",
+            "expected": "a-b"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return task.join(\"-\");"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "비동기 배열을 구분자로 연결하기",
+        "answer": "\"a-b\"",
+        "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve([\"a\",\"b\"])));",
+          "expected": "a-b"
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "conceptIds": [
+        "async.promise-await"
+      ],
+      "prompt": "비동기 결과를 작은 함수로 넘기기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 비동기 결과를 작은 함수로 넘기기 코드를 완성하세요.",
+      "source": "function addOne(value) { return value + 1; }\nconst value = await task;\nreturn addOne(value);",
+      "initialSource": "",
+      "referenceSource": "function addOne(value) { return value + 1; }\nconst value = await task;\nreturn addOne(value);",
+      "invocation": {
+        "signature": "solve(task)",
+        "inputsDescription": "task 입력값",
+        "call": "solve(Promise.resolve(7))",
+        "expected": 8,
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(7)));",
+          "expected": 8
+        }
+      },
+      "examples": "async function solve(task) {\nfunction addOne(value) { return value + 1; }\nconst value = await task;\nreturn addOne(value);\n}\nsolve(Promise.resolve(7)) → 8",
+      "blocks": [
+        {
+          "blockId": "transfer-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "비동기 결과를 작은 함수로 넘기기",
+            "answer": "8",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(7)));",
+              "expected": 8
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "비동기 결과를 작은 함수로 넘기기",
+            "answer": "8",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(7)));",
+              "expected": 8
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "비동기 결과를 작은 함수로 넘기기",
+            "answer": "8",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(7)));",
+              "expected": 8
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "function addOne(value) { return value + 1; }\nconst value = await task;\nreturn addOne(value);"
+      ],
+      "exercise": {
+        "id": "recovery-promise-async-transfer-a",
+        "lessonId": "recovery-promise-async",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-transfer-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "task"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(Promise.resolve(7)));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-promise-async-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-transfer-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "비동기 결과를 작은 함수로 넘기기",
+            "probe": "observe(await submission.solve(Promise.resolve(7)));",
+            "expected": 8
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "비동기 결과를 작은 함수로 넘기기",
+        "answer": "8",
+        "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(7)));",
+          "expected": 8
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "conceptIds": [
+        "async.promise-await"
+      ],
+      "prompt": "기다린 값으로 조건 나누기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 기다린 값으로 조건 나누기 코드를 완성하세요.",
+      "source": "const value = await task;\nif (value > 3) return value * 2;\nreturn 0;",
+      "initialSource": "",
+      "referenceSource": "const value = await task;\nif (value > 3) return value * 2;\nreturn 0;",
+      "invocation": {
+        "signature": "solve(task)",
+        "inputsDescription": "task 입력값",
+        "call": "solve(Promise.resolve(5))",
+        "expected": 10,
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(5)));",
+          "expected": 10
+        }
+      },
+      "examples": "async function solve(task) {\nconst value = await task;\nif (value > 3) return value * 2;\nreturn 0;\n}\nsolve(Promise.resolve(5)) → 10",
+      "blocks": [
+        {
+          "blockId": "transfer-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다린 값으로 조건 나누기",
+            "answer": "10",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(5)));",
+              "expected": 10
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다린 값으로 조건 나누기",
+            "answer": "10",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(5)));",
+              "expected": 10
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다린 값으로 조건 나누기",
+            "answer": "10",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(5)));",
+              "expected": 10
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const value = await task;\nif (value > 3) return value * 2;\nreturn 0;"
+      ],
+      "exercise": {
+        "id": "recovery-promise-async-transfer-b",
+        "lessonId": "recovery-promise-async",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-transfer-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "task"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(Promise.resolve(5)));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-promise-async-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-transfer-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "기다린 값으로 조건 나누기",
+            "probe": "observe(await submission.solve(Promise.resolve(5)));",
+            "expected": 10
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "기다린 값으로 조건 나누기",
+        "answer": "10",
+        "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(5)));",
+          "expected": 10
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "conceptIds": [
+        "async.promise-await"
+      ],
+      "prompt": "복습: await 뒤에 계산하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 복습: await 뒤에 계산하기 코드를 완성하세요.",
+      "source": "const value = await task;\nreturn value + 1;",
+      "initialSource": "",
+      "referenceSource": "const value = await task;\nreturn value + 1;",
+      "invocation": {
+        "signature": "solve(task)",
+        "inputsDescription": "task 입력값",
+        "call": "solve(Promise.resolve(1))",
+        "expected": 2,
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(1)));",
+          "expected": 2
+        }
+      },
+      "examples": "async function solve(task) {\nconst value = await task;\nreturn value + 1;\n}\nsolve(Promise.resolve(1)) → 2",
+      "blocks": [
+        {
+          "blockId": "review-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: await 뒤에 계산하기",
+            "answer": "2",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(1)));",
+              "expected": 2
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: await 뒤에 계산하기",
+            "answer": "2",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(1)));",
+              "expected": 2
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const value = await task;\nreturn value + 1;"
+      ],
+      "exercise": {
+        "id": "recovery-promise-async-review-a",
+        "lessonId": "recovery-promise-async",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-review-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "task"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(Promise.resolve(1)));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-promise-async-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-review-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "복습: await 뒤에 계산하기",
+            "probe": "observe(await submission.solve(Promise.resolve(1)));",
+            "expected": 2
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: await 뒤에 계산하기",
+        "answer": "2",
+        "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(1)));",
+          "expected": 2
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "conceptIds": [
+        "async.promise-await"
+      ],
+      "prompt": "복습: 기다린 문자열로 결과 만들기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 복습: 기다린 문자열로 결과 만들기 코드를 완성하세요.",
+      "source": "const value = await task;\nreturn value + \" 연습\";",
+      "initialSource": "",
+      "referenceSource": "const value = await task;\nreturn value + \" 연습\";",
+      "invocation": {
+        "signature": "solve(task)",
+        "inputsDescription": "task 입력값",
+        "call": "solve(Promise.resolve(\"JS\"))",
+        "expected": "JS 연습",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(\"JS\")));",
+          "expected": "JS 연습"
+        }
+      },
+      "examples": "async function solve(task) {\nconst value = await task;\nreturn value + \" 연습\";\n}\nsolve(Promise.resolve(\"JS\")) → \"JS 연습\"",
+      "blocks": [
+        {
+          "blockId": "review-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 기다린 문자열로 결과 만들기",
+            "answer": "\"JS 연습\"",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(\"JS\")));",
+              "expected": "JS 연습"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.promise-await"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 기다린 문자열로 결과 만들기",
+            "answer": "\"JS 연습\"",
+            "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+            "observation": {
+              "probe": "observe(await submission.solve(Promise.resolve(\"JS\")));",
+              "expected": "JS 연습"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "const value = await task;\nreturn value + \" 연습\";"
+      ],
+      "exercise": {
+        "id": "recovery-promise-async-review-b",
+        "lessonId": "recovery-promise-async",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-review-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "task"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(Promise.resolve(\"JS\")));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-promise-async-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-promise-async-review-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "복습: 기다린 문자열로 결과 만들기",
+            "probe": "observe(await submission.solve(Promise.resolve(\"JS\")));",
+            "expected": "JS 연습"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 기다린 문자열로 결과 만들기",
+        "answer": "\"JS 연습\"",
+        "explanation": "await는 Promise가 완료된 뒤의 값을 다음 줄에 전달해요.",
+        "observation": {
+          "probe": "observe(await submission.solve(Promise.resolve(\"JS\")));",
+          "expected": "JS 연습"
+        }
+      }
+    }
+  ]
+}

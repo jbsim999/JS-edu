@@ -1,0 +1,1631 @@
+{
+  "id": "recovery-small-app-capstone",
+  "revision": "1",
+  "title": "파일을 나눠 작은 앱 완성하기",
+  "conceptIds": [
+    "app.small-capstone"
+  ],
+  "prerequisites": [
+    "recovery-local-storage"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "conceptIds": [
+        "app.small-capstone"
+      ],
+      "prompt": "작은 함수로 항목 수 계산하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 작은 함수로 항목 수 계산하기 코드를 완성하세요.",
+      "source": "function countItems(values) { return values.length; }\nreturn countItems(items);",
+      "initialSource": "",
+      "referenceSource": "function countItems(values) { return values.length; }\nreturn countItems(items);",
+      "invocation": {
+        "signature": "solve(items)",
+        "inputsDescription": "items 입력값",
+        "call": "solve([{text:\"하나\"},{text:\"둘\"}])",
+        "expected": 2,
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"하나\"},{text:\"둘\"}]));",
+          "expected": 2
+        }
+      },
+      "examples": "function solve(items) {\nfunction countItems(values) { return values.length; }\nreturn countItems(items);\n}\nsolve([{text:\"하나\"},{text:\"둘\"}]) → 2",
+      "blocks": [
+        {
+          "blockId": "predict-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "작은 함수로 항목 수 계산하기",
+            "answer": "2",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"하나\"},{text:\"둘\"}]));",
+              "expected": 2
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "작은 함수로 항목 수 계산하기",
+            "answer": "2",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"하나\"},{text:\"둘\"}]));",
+              "expected": 2
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "function countItems(values) { return values.length; }\nreturn countItems(items);"
+      ],
+      "exercise": {
+        "id": "recovery-small-app-capstone-predict-a",
+        "lessonId": "recovery-small-app-capstone",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-predict-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([{text:\"하나\"},{text:\"둘\"}]));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-small-app-capstone-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-predict-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "작은 함수로 항목 수 계산하기",
+            "probe": "observe(submission.solve([{text:\"하나\"},{text:\"둘\"}]));",
+            "expected": 2
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "작은 함수로 항목 수 계산하기",
+        "answer": "2",
+        "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"하나\"},{text:\"둘\"}]));",
+          "expected": 2
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "conceptIds": [
+        "app.small-capstone"
+      ],
+      "prompt": "읽기 전용 도구 함수로 화면 문구 만들기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 읽기 전용 도구 함수로 화면 문구 만들기 코드를 완성하세요.",
+      "source": "function formatItems(values) { return values.map(item => item.text).join(\", \"); }\nreturn formatItems(items);",
+      "initialSource": "",
+      "referenceSource": "function formatItems(values) { return values.map(item => item.text).join(\", \"); }\nreturn formatItems(items);",
+      "invocation": {
+        "signature": "solve(items)",
+        "inputsDescription": "items 입력값",
+        "call": "solve([{text:\"정리\"}])",
+        "expected": "정리",
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"정리\"}]));",
+          "expected": "정리"
+        }
+      },
+      "examples": "function solve(items) {\nfunction formatItems(values) { return values.map(item => item.text).join(\", \"); }\nreturn formatItems(items);\n}\nsolve([{text:\"정리\"}]) → \"정리\"",
+      "blocks": [
+        {
+          "blockId": "predict-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "목록의 각 항목을 새 값으로 바꿉니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "읽기 전용 도구 함수로 화면 문구 만들기",
+            "answer": "\"정리\"",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"정리\"}]));",
+              "expected": "정리"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "읽기 전용 도구 함수로 화면 문구 만들기",
+            "answer": "\"정리\"",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"정리\"}]));",
+              "expected": "정리"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "function formatItems(values) { return values.map(item => item.text).join(\", \"); }\nreturn formatItems(items);"
+      ],
+      "exercise": {
+        "id": "recovery-small-app-capstone-predict-b",
+        "lessonId": "recovery-small-app-capstone",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-predict-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([{text:\"정리\"}]));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-small-app-capstone-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-predict-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "읽기 전용 도구 함수로 화면 문구 만들기",
+            "probe": "observe(submission.solve([{text:\"정리\"}]));",
+            "expected": "정리"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "읽기 전용 도구 함수로 화면 문구 만들기",
+        "answer": "\"정리\"",
+        "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"정리\"}]));",
+          "expected": "정리"
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "conceptIds": [
+        "app.small-capstone"
+      ],
+      "prompt": "입력 검사를 도우미 함수로 분리하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 입력 검사를 도우미 함수로 분리하기 코드를 완성하세요.",
+      "source": "function isBlank(value) { return value.trim() === \"\"; }\nif (isBlank(text)) return items;\nreturn [...items, {text:text.trim()}];",
+      "initialSource": "",
+      "referenceSource": "function isBlank(value) { return value.trim() === \"\"; }\nif (isBlank(text)) return items;\nreturn [...items, {text:text.trim()}];",
+      "invocation": {
+        "signature": "solve(items, text)",
+        "inputsDescription": "items, text 입력값",
+        "call": "solve([], \"  공부  \")",
+        "expected": [
+          {
+            "text": "공부"
+          }
+        ],
+        "observation": {
+          "probe": "observe(submission.solve([],\"  공부  \"));",
+          "expected": [
+            {
+              "text": "공부"
+            }
+          ]
+        }
+      },
+      "examples": "function solve(items, text) {\nfunction isBlank(value) { return value.trim() === \"\"; }\nif (isBlank(text)) return items;\nreturn [...items, {text:text.trim()}];\n}\nsolve([], \"  공부  \") → [{\"text\":\"공부\"}]",
+      "blocks": [
+        {
+          "blockId": "guided-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "입력 검사를 도우미 함수로 분리하기",
+            "answer": "[{\"text\":\"공부\"}]",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([],\"  공부  \"));",
+              "expected": [
+                {
+                  "text": "공부"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "입력 검사를 도우미 함수로 분리하기",
+            "answer": "[{\"text\":\"공부\"}]",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([],\"  공부  \"));",
+              "expected": [
+                {
+                  "text": "공부"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "입력 검사를 도우미 함수로 분리하기",
+            "answer": "[{\"text\":\"공부\"}]",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([],\"  공부  \"));",
+              "expected": [
+                {
+                  "text": "공부"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "function isBlank(value) { return value.trim() === \"\"; }\nif (isBlank(text)) return items;\nreturn [...items, {text:text.trim()}];"
+      ],
+      "exercise": {
+        "id": "recovery-small-app-capstone-guided-a",
+        "lessonId": "recovery-small-app-capstone",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-guided-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([],\"  공부  \"));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-small-app-capstone-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-guided-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력 검사를 도우미 함수로 분리하기",
+            "probe": "observe(submission.solve([],\"  공부  \"));",
+            "expected": [
+              {
+                "text": "공부"
+              }
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "입력 검사를 도우미 함수로 분리하기",
+        "answer": "[{\"text\":\"공부\"}]",
+        "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "observation": {
+          "probe": "observe(submission.solve([],\"  공부  \"));",
+          "expected": [
+            {
+              "text": "공부"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "conceptIds": [
+        "app.small-capstone"
+      ],
+      "prompt": "삭제 기능을 작은 함수로 분리하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 삭제 기능을 작은 함수로 분리하기 코드를 완성하세요.",
+      "source": "function removeItem(values, targetId) { return values.filter(item => item.id !== targetId); }\nreturn removeItem(items, id);",
+      "initialSource": "",
+      "referenceSource": "function removeItem(values, targetId) { return values.filter(item => item.id !== targetId); }\nreturn removeItem(items, id);",
+      "invocation": {
+        "signature": "solve(items, id)",
+        "inputsDescription": "items, id 입력값",
+        "call": "solve([{id:1},{id:2}], 1)",
+        "expected": [
+          {
+            "id": 2
+          }
+        ],
+        "observation": {
+          "probe": "observe(submission.solve([{id:1},{id:2}],1));",
+          "expected": [
+            {
+              "id": 2
+            }
+          ]
+        }
+      },
+      "examples": "function solve(items, id) {\nfunction removeItem(values, targetId) { return values.filter(item => item.id !== targetId); }\nreturn removeItem(items, id);\n}\nsolve([{id:1},{id:2}], 1) → [{\"id\":2}]",
+      "blocks": [
+        {
+          "blockId": "guided-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "조건에 맞는 항목만 새 목록에 남깁니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "삭제 기능을 작은 함수로 분리하기",
+            "answer": "[{\"id\":2}]",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{id:1},{id:2}],1));",
+              "expected": [
+                {
+                  "id": 2
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "삭제 기능을 작은 함수로 분리하기",
+            "answer": "[{\"id\":2}]",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{id:1},{id:2}],1));",
+              "expected": [
+                {
+                  "id": 2
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "function removeItem(values, targetId) { return values.filter(item => item.id !== targetId); }\nreturn removeItem(items, id);"
+      ],
+      "exercise": {
+        "id": "recovery-small-app-capstone-guided-b",
+        "lessonId": "recovery-small-app-capstone",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-guided-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "id"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([{id:1},{id:2}],1));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-small-app-capstone-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-guided-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "삭제 기능을 작은 함수로 분리하기",
+            "probe": "observe(submission.solve([{id:1},{id:2}],1));",
+            "expected": [
+              {
+                "id": 2
+              }
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "삭제 기능을 작은 함수로 분리하기",
+        "answer": "[{\"id\":2}]",
+        "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "observation": {
+          "probe": "observe(submission.solve([{id:1},{id:2}],1));",
+          "expected": [
+            {
+              "id": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "conceptIds": [
+        "app.small-capstone"
+      ],
+      "prompt": "목록 갱신과 화면 문구 연결하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 목록 갱신과 화면 문구 연결하기 코드를 완성하세요.",
+      "source": "function addItem(values, value) { return [...values, {text:value}]; }\nconst next = addItem(items, text);\nreturn {items:next, message:`${next.length}개 항목`};",
+      "initialSource": "return null;",
+      "referenceSource": "function addItem(values, value) { return [...values, {text:value}]; }\nconst next = addItem(items, text);\nreturn {items:next, message:`${next.length}개 항목`};",
+      "invocation": {
+        "signature": "solve(items, text)",
+        "inputsDescription": "items, text 입력값",
+        "call": "solve([], \"복습\")",
+        "expected": {
+          "items": [
+            {
+              "text": "복습"
+            }
+          ],
+          "message": "1개 항목"
+        },
+        "observation": {
+          "probe": "observe(submission.solve([],\"복습\"));",
+          "expected": {
+            "items": [
+              {
+                "text": "복습"
+              }
+            ],
+            "message": "1개 항목"
+          }
+        }
+      },
+      "examples": "function solve(items, text) {\nfunction addItem(values, value) { return [...values, {text:value}]; }\nconst next = addItem(items, text);\nreturn {items:next, message:`${next.length}개 항목`};\n}\nsolve([], \"복습\") → {\"items\":[{\"text\":\"복습\"}],\"message\":\"1개 항목\"}",
+      "blocks": [
+        {
+          "blockId": "repair-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "목록 갱신과 화면 문구 연결하기",
+            "answer": "{\"items\":[{\"text\":\"복습\"}],\"message\":\"1개 항목\"}",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([],\"복습\"));",
+              "expected": {
+                "items": [
+                  {
+                    "text": "복습"
+                  }
+                ],
+                "message": "1개 항목"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "뒤에서 쓸 값을 이름에 담습니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "목록 갱신과 화면 문구 연결하기",
+            "answer": "{\"items\":[{\"text\":\"복습\"}],\"message\":\"1개 항목\"}",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([],\"복습\"));",
+              "expected": {
+                "items": [
+                  {
+                    "text": "복습"
+                  }
+                ],
+                "message": "1개 항목"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "목록 갱신과 화면 문구 연결하기",
+            "answer": "{\"items\":[{\"text\":\"복습\"}],\"message\":\"1개 항목\"}",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([],\"복습\"));",
+              "expected": {
+                "items": [
+                  {
+                    "text": "복습"
+                  }
+                ],
+                "message": "1개 항목"
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "function addItem(values, value) { return [...values, {text:value}]; }\nconst next = addItem(items, text);\nreturn {items:next, message:`${next.length}개 항목`};"
+      ],
+      "exercise": {
+        "id": "recovery-small-app-capstone-repair-a",
+        "lessonId": "recovery-small-app-capstone",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-repair-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "text"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([],\"복습\"));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-small-app-capstone-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-repair-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "목록 갱신과 화면 문구 연결하기",
+            "probe": "observe(submission.solve([],\"복습\"));",
+            "expected": {
+              "items": [
+                {
+                  "text": "복습"
+                }
+              ],
+              "message": "1개 항목"
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "목록 갱신과 화면 문구 연결하기",
+        "answer": "{\"items\":[{\"text\":\"복습\"}],\"message\":\"1개 항목\"}",
+        "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "observation": {
+          "probe": "observe(submission.solve([],\"복습\"));",
+          "expected": {
+            "items": [
+              {
+                "text": "복습"
+              }
+            ],
+            "message": "1개 항목"
+          }
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "conceptIds": [
+        "app.small-capstone"
+      ],
+      "prompt": "도우미 함수를 이용해 완료 항목 고르기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 도우미 함수를 이용해 완료 항목 고르기 코드를 완성하세요.",
+      "source": "function completed(values) { return values.filter(item => item.done); }\nreturn completed(items).map(item => item.text);",
+      "initialSource": "return null;",
+      "referenceSource": "function completed(values) { return values.filter(item => item.done); }\nreturn completed(items).map(item => item.text);",
+      "invocation": {
+        "signature": "solve(items)",
+        "inputsDescription": "items 입력값",
+        "call": "solve([{text:\"읽기\",done:true},{text:\"걷기\",done:false}])",
+        "expected": [
+          "읽기"
+        ],
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"읽기\",done:true},{text:\"걷기\",done:false}]));",
+          "expected": [
+            "읽기"
+          ]
+        }
+      },
+      "examples": "function solve(items) {\nfunction completed(values) { return values.filter(item => item.done); }\nreturn completed(items).map(item => item.text);\n}\nsolve([{text:\"읽기\",done:true},{text:\"걷기\",done:false}]) → [\"읽기\"]",
+      "blocks": [
+        {
+          "blockId": "repair-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "조건에 맞는 항목만 새 목록에 남깁니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "도우미 함수를 이용해 완료 항목 고르기",
+            "answer": "[\"읽기\"]",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"읽기\",done:true},{text:\"걷기\",done:false}]));",
+              "expected": [
+                "읽기"
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "목록의 각 항목을 새 값으로 바꿉니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "도우미 함수를 이용해 완료 항목 고르기",
+            "answer": "[\"읽기\"]",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"읽기\",done:true},{text:\"걷기\",done:false}]));",
+              "expected": [
+                "읽기"
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "function completed(values) { return values.filter(item => item.done); }\nreturn completed(items).map(item => item.text);"
+      ],
+      "exercise": {
+        "id": "recovery-small-app-capstone-repair-b",
+        "lessonId": "recovery-small-app-capstone",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-repair-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([{text:\"읽기\",done:true},{text:\"걷기\",done:false}]));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-small-app-capstone-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-repair-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "도우미 함수를 이용해 완료 항목 고르기",
+            "probe": "observe(submission.solve([{text:\"읽기\",done:true},{text:\"걷기\",done:false}]));",
+            "expected": [
+              "읽기"
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "도우미 함수를 이용해 완료 항목 고르기",
+        "answer": "[\"읽기\"]",
+        "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"읽기\",done:true},{text:\"걷기\",done:false}]));",
+          "expected": [
+            "읽기"
+          ]
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "conceptIds": [
+        "app.small-capstone"
+      ],
+      "prompt": "항목 목록과 완료 수 계산하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 항목 목록과 완료 수 계산하기 코드를 완성하세요.",
+      "source": "function completedCount(values) { return values.filter(item => item.done).length; }\nreturn {items, completed:completedCount(items)};",
+      "initialSource": "",
+      "referenceSource": "function completedCount(values) { return values.filter(item => item.done).length; }\nreturn {items, completed:completedCount(items)};",
+      "invocation": {
+        "signature": "solve(items)",
+        "inputsDescription": "items 입력값",
+        "call": "solve([{text:\"읽기\",done:true}])",
+        "expected": {
+          "items": [
+            {
+              "text": "읽기",
+              "done": true
+            }
+          ],
+          "completed": 1
+        },
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"읽기\",done:true}]));",
+          "expected": {
+            "items": [
+              {
+                "text": "읽기",
+                "done": true
+              }
+            ],
+            "completed": 1
+          }
+        }
+      },
+      "examples": "function solve(items) {\nfunction completedCount(values) { return values.filter(item => item.done).length; }\nreturn {items, completed:completedCount(items)};\n}\nsolve([{text:\"읽기\",done:true}]) → {\"items\":[{\"text\":\"읽기\",\"done\":true}],\"completed\":1}",
+      "blocks": [
+        {
+          "blockId": "transfer-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "조건에 맞는 항목만 새 목록에 남깁니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "항목 목록과 완료 수 계산하기",
+            "answer": "{\"items\":[{\"text\":\"읽기\",\"done\":true}],\"completed\":1}",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"읽기\",done:true}]));",
+              "expected": {
+                "items": [
+                  {
+                    "text": "읽기",
+                    "done": true
+                  }
+                ],
+                "completed": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "항목 목록과 완료 수 계산하기",
+            "answer": "{\"items\":[{\"text\":\"읽기\",\"done\":true}],\"completed\":1}",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"읽기\",done:true}]));",
+              "expected": {
+                "items": [
+                  {
+                    "text": "읽기",
+                    "done": true
+                  }
+                ],
+                "completed": 1
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "function completedCount(values) { return values.filter(item => item.done).length; }\nreturn {items, completed:completedCount(items)};"
+      ],
+      "exercise": {
+        "id": "recovery-small-app-capstone-transfer-a",
+        "lessonId": "recovery-small-app-capstone",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-transfer-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([{text:\"읽기\",done:true}]));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-small-app-capstone-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-transfer-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "항목 목록과 완료 수 계산하기",
+            "probe": "observe(submission.solve([{text:\"읽기\",done:true}]));",
+            "expected": {
+              "items": [
+                {
+                  "text": "읽기",
+                  "done": true
+                }
+              ],
+              "completed": 1
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "항목 목록과 완료 수 계산하기",
+        "answer": "{\"items\":[{\"text\":\"읽기\",\"done\":true}],\"completed\":1}",
+        "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"읽기\",done:true}]));",
+          "expected": {
+            "items": [
+              {
+                "text": "읽기",
+                "done": true
+              }
+            ],
+            "completed": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "conceptIds": [
+        "app.small-capstone"
+      ],
+      "prompt": "입력·상태 갱신·요약 결과 연결하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 입력·상태 갱신·요약 결과 연결하기 코드를 완성하세요.",
+      "source": "import { labels } from \"./app-tools.mjs\";\n\nexport function solve(items) {\n  return labels(items);\n}",
+      "initialSource": "import { labels } from \"./app-tools.mjs\";\n\nexport function solve(items) {\n  // labels에 items를 넘기고 결과를 반환하세요.\n}",
+      "referenceSource": "import { labels } from \"./app-tools.mjs\";\n\nexport function solve(items) {\n  return labels(items);\n}",
+      "invocation": {
+        "signature": "solve(items)",
+        "inputsDescription": "items: text 문자열을 가진 항목 객체 배열",
+        "call": "solve([{text:\"정리\"},{text:\"공부\"}])",
+        "expected": "정리, 공부",
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"정리\"},{text:\"공부\"}]));",
+          "expected": "정리, 공부"
+        }
+      },
+      "examples": "main.mjs\nimport { labels } from \"./app-tools.mjs\";\n\nexport function solve(items) {\n  return labels(items);\n}\n\napp-tools.mjs · 읽기 전용\nexport function labels(items) {\n  return items.map(item => item.text).join(\", \");\n}\n\nsolve([{text:\"정리\"},{text:\"공부\"}]) → \"정리, 공부\"",
+      "blocks": [
+        {
+          "blockId": "transfer-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "다른 파일의 함수를 현재 파일에서 가져옵니다.",
+          "why": "import로 파일의 함수를 가져오고, 반환값을 다시 호출한 곳에 전달해요.",
+          "misconception": "요소를 만들거나 이벤트를 등록하는 줄과 이벤트가 발생한 뒤 실행되는 줄은 시점이 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "입력·상태 갱신·요약 결과 연결하기",
+            "answer": "\"정리, 공부\"",
+            "explanation": "import로 파일의 함수를 가져오고, 반환값을 다시 호출한 곳에 전달해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"정리\"},{text:\"공부\"}]));",
+              "expected": "정리, 공부"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "앞 줄에서 받은 값을 다음 동작에 사용합니다.",
+          "why": "import로 파일의 함수를 가져오고, 반환값을 다시 호출한 곳에 전달해요.",
+          "misconception": "요소를 만들거나 이벤트를 등록하는 줄과 이벤트가 발생한 뒤 실행되는 줄은 시점이 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "입력·상태 갱신·요약 결과 연결하기",
+            "answer": "\"정리, 공부\"",
+            "explanation": "import로 파일의 함수를 가져오고, 반환값을 다시 호출한 곳에 전달해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"정리\"},{text:\"공부\"}]));",
+              "expected": "정리, 공부"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "결과를 호출한 곳에 돌려줍니다.",
+          "why": "import로 파일의 함수를 가져오고, 반환값을 다시 호출한 곳에 전달해요.",
+          "misconception": "요소를 만들거나 이벤트를 등록하는 줄과 이벤트가 발생한 뒤 실행되는 줄은 시점이 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "입력·상태 갱신·요약 결과 연결하기",
+            "answer": "\"정리, 공부\"",
+            "explanation": "import로 파일의 함수를 가져오고, 반환값을 다시 호출한 곳에 전달해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"정리\"},{text:\"공부\"}]));",
+              "expected": "정리, 공부"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "앞 줄에서 받은 값을 다음 동작에 사용합니다.",
+          "why": "import로 파일의 함수를 가져오고, 반환값을 다시 호출한 곳에 전달해요.",
+          "misconception": "요소를 만들거나 이벤트를 등록하는 줄과 이벤트가 발생한 뒤 실행되는 줄은 시점이 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "입력·상태 갱신·요약 결과 연결하기",
+            "answer": "\"정리, 공부\"",
+            "explanation": "import로 파일의 함수를 가져오고, 반환값을 다시 호출한 곳에 전달해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"정리\"},{text:\"공부\"}]));",
+              "expected": "정리, 공부"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "main.mjs에서 app-tools.mjs의 labels를 가져옵니다.",
+        "가져온 함수에 items를 전달한 뒤 반환값을 돌려주세요.",
+        "import { labels } from \"./app-tools.mjs\";\n\nexport function solve(items) {\n  return labels(items);\n}"
+      ],
+      "exercise": {
+        "id": "recovery-small-app-capstone-transfer-b",
+        "lessonId": "recovery-small-app-capstone",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-transfer-b-checks-1-modules",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.solve([{text:\"정리\"},{text:\"공부\"}]));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": "import { labels } from \"./app-tools.mjs\";\n\nexport function solve(items) {\n  // labels에 items를 넘기고 결과를 반환하세요.\n}"
+            },
+            {
+              "path": "app-tools.mjs",
+              "editable": false,
+              "source": "export function labels(items) {\n  return items.map(item => item.text).join(\", \");\n}"
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-small-app-capstone-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-transfer-b-checks-1-modules",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "읽기 전용 파일의 함수를 가져와 호출해요.",
+            "probe": "observe(submission.solve([{text:\"정리\"},{text:\"공부\"}]));",
+            "expected": "정리, 공부"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "import { labels } from \"./app-tools.mjs\";\nexport function solve(items) { return null; }"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "입력·상태 갱신·요약 결과 연결하기",
+        "answer": "\"정리, 공부\"",
+        "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"정리\"},{text:\"공부\"}]));",
+          "expected": "정리, 공부"
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "conceptIds": [
+        "app.small-capstone"
+      ],
+      "prompt": "복습: 기능을 이름 있는 함수로 나누기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 복습: 기능을 이름 있는 함수로 나누기 코드를 완성하세요.",
+      "source": "function labels(values) { return values.map(item => item.text); }\nreturn labels(items);",
+      "initialSource": "",
+      "referenceSource": "function labels(values) { return values.map(item => item.text); }\nreturn labels(items);",
+      "invocation": {
+        "signature": "solve(items)",
+        "inputsDescription": "items 입력값",
+        "call": "solve([{text:\"완성\"}])",
+        "expected": [
+          "완성"
+        ],
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"완성\"}]));",
+          "expected": [
+            "완성"
+          ]
+        }
+      },
+      "examples": "function solve(items) {\nfunction labels(values) { return values.map(item => item.text); }\nreturn labels(items);\n}\nsolve([{text:\"완성\"}]) → [\"완성\"]",
+      "blocks": [
+        {
+          "blockId": "review-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "목록의 각 항목을 새 값으로 바꿉니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 기능을 이름 있는 함수로 나누기",
+            "answer": "[\"완성\"]",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"완성\"}]));",
+              "expected": [
+                "완성"
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 기능을 이름 있는 함수로 나누기",
+            "answer": "[\"완성\"]",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{text:\"완성\"}]));",
+              "expected": [
+                "완성"
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "function labels(values) { return values.map(item => item.text); }\nreturn labels(items);"
+      ],
+      "exercise": {
+        "id": "recovery-small-app-capstone-review-a",
+        "lessonId": "recovery-small-app-capstone",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-review-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([{text:\"완성\"}]));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-small-app-capstone-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-review-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "복습: 기능을 이름 있는 함수로 나누기",
+            "probe": "observe(submission.solve([{text:\"완성\"}]));",
+            "expected": [
+              "완성"
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 기능을 이름 있는 함수로 나누기",
+        "answer": "[\"완성\"]",
+        "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "observation": {
+          "probe": "observe(submission.solve([{text:\"완성\"}]));",
+          "expected": [
+            "완성"
+          ]
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "conceptIds": [
+        "app.small-capstone"
+      ],
+      "prompt": "복습: 목록 기능 결과를 호출한 곳에 반환하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 복습: 목록 기능 결과를 호출한 곳에 반환하기 코드를 완성하세요.",
+      "source": "function remove(values, target) { return values.filter(item => item.id !== target); }\nreturn remove(items, id);",
+      "initialSource": "",
+      "referenceSource": "function remove(values, target) { return values.filter(item => item.id !== target); }\nreturn remove(items, id);",
+      "invocation": {
+        "signature": "solve(items, id)",
+        "inputsDescription": "items, id 입력값",
+        "call": "solve([{id:\"a\"},{id:\"b\"}], \"b\")",
+        "expected": [
+          {
+            "id": "a"
+          }
+        ],
+        "observation": {
+          "probe": "observe(submission.solve([{id:\"a\"},{id:\"b\"}],\"b\"));",
+          "expected": [
+            {
+              "id": "a"
+            }
+          ]
+        }
+      },
+      "examples": "function solve(items, id) {\nfunction remove(values, target) { return values.filter(item => item.id !== target); }\nreturn remove(items, id);\n}\nsolve([{id:\"a\"},{id:\"b\"}], \"b\") → [{\"id\":\"a\"}]",
+      "blocks": [
+        {
+          "blockId": "review-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "조건에 맞는 항목만 새 목록에 남깁니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 목록 기능 결과를 호출한 곳에 반환하기",
+            "answer": "[{\"id\":\"a\"}]",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{id:\"a\"},{id:\"b\"}],\"b\"));",
+              "expected": [
+                {
+                  "id": "a"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "app.small-capstone"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 목록 기능 결과를 호출한 곳에 반환하기",
+            "answer": "[{\"id\":\"a\"}]",
+            "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve([{id:\"a\"},{id:\"b\"}],\"b\"));",
+              "expected": [
+                {
+                  "id": "a"
+                }
+              ]
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "function remove(values, target) { return values.filter(item => item.id !== target); }\nreturn remove(items, id);"
+      ],
+      "exercise": {
+        "id": "recovery-small-app-capstone-review-b",
+        "lessonId": "recovery-small-app-capstone",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-review-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "items",
+            "id"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve([{id:\"a\"},{id:\"b\"}],\"b\"));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-small-app-capstone-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-small-app-capstone-review-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "복습: 목록 기능 결과를 호출한 곳에 반환하기",
+            "probe": "observe(submission.solve([{id:\"a\"},{id:\"b\"}],\"b\"));",
+            "expected": [
+              {
+                "id": "a"
+              }
+            ]
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 목록 기능 결과를 호출한 곳에 반환하기",
+        "answer": "[{\"id\":\"a\"}]",
+        "explanation": "한 파일의 함수가 다른 작은 함수에 입력을 넘기고 반환값을 다음 동작에 사용해요.",
+        "observation": {
+          "probe": "observe(submission.solve([{id:\"a\"},{id:\"b\"}],\"b\"));",
+          "expected": [
+            {
+              "id": "a"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { glossary, findTerms, normalizeSearch } from "./glossary-data.mjs";
+import { glossary, beginnerTermTriggers, findTerms, normalizeSearch } from "./glossary-data.mjs";
 import { createBrowserRunner, fingerprintSource } from "./execution/browser-runner.mjs";
 import { createModuleRunner } from "./execution/module-runner.mjs";
 import { createDomRunner } from "./execution/dom-runner.mjs";
@@ -6,10 +6,14 @@ import { createNodeRunner } from "./execution/node-runner.mjs";
 import { loadLearningData, normalizeRoute, trackLabels, conceptAliases, supportsExerciseProvider, browserWorkerProfile, browserModuleProfile, browserDomProfile, nodeNativeProfile, entryInTrack, resolveEntryHost, entryHostVariants } from "./features/learning-data.mjs";
 import { createExecutionRouter, createExecutionState, submissionPassed } from "./features/execution-state.mjs";
 import { createLearningProgress, progressIdentity, assessQuiz, validSubmission, quizForRevision } from "./features/learning-progress.mjs";
-import { createWorkspaceState, readPreferences, writePreferences } from "./features/workspace-state.mjs";
+import { createWorkspaceState, readLastRoute, readPreferences, writeLastRoute, writePreferences } from "./features/workspace-state.mjs";
 import { createModuleWorkspaceState } from "./features/module-workspace-state.mjs";
 import { highlightCode, codeLanguage, attachCodeEditor, syncCodeEditor } from "./features/code-theme.mjs";
 import { learningText, learningParagraphs } from "./features/inline-code.mjs";
+import { nextTypingIndex, typingMetrics, typingPracticeLevels } from "./features/typing-practice.mjs";
+import { explainGuideLine, functionGuide, guideStep, sourceGuide } from "./features/guided-coding.mjs";
+
+import { createRecoveryView } from "./features/recovery-view.mjs";
 
 const steps = [
   { id: "theory", name: "이론" },
@@ -50,6 +54,7 @@ let returnToSearch = false;
 let searchScroll = 0;
 let searchTermId = null;
 let composing = false;
+let codeComposing = false;
 let closePending = false;
 let backdropPointer = null;
 let announcementTimer = null;
@@ -65,6 +70,11 @@ let executionInitiator = null;
 let navigationLayoutFrame = null;
 let navigationRevealPending = false;
 let detachCodeEditor = () => {};
+let typingLevel = "basics";
+let typingIndex = 0;
+let typingStartedAt = null;
+let typingMeasured = true;
+let recoveryView;
 const moduleWorkspaces = new WeakMap();
 const nodeConsents = new Set();
 
@@ -111,7 +121,11 @@ function currentQuiz() {
 }
 
 function textParagraphs(text) {
-  return learningParagraphs(text);
+  const terms = beginnerTermTriggers.map(({ id, triggers }) => {
+    const entry = glossary.find(item => item.id === id);
+    return entry ? { id, triggers, summary: entry.summary } : null;
+  }).filter(Boolean);
+  return learningParagraphs(text, { terms, maximum: 5 });
 }
 
 function fieldMessage(record) {
@@ -136,6 +150,7 @@ function updateFieldStatus(kind) {
 
 function flushDrafts() {
   clearTimeout(saveTimer);
+  recoveryView?.save();
   if (!workspaceState || !product) return;
   for (const record of workspaceState.records()) workspaceState.save(record.identity);
   if (progress) for (const record of progress.records()) progress.save(record.identity);
@@ -154,6 +169,33 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>"']/gu, character => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   })[character]);
+}
+
+function currentTypingPrompt() {
+  return typingPracticeLevels[typingLevel][typingIndex];
+}
+
+function renderTypingPractice({ reset = false, focus = false } = {}) {
+  const input = byId("typing-input");
+  if (reset) { input.value = ""; typingStartedAt = null; typingMeasured = true; }
+  const prompt = currentTypingPrompt();
+  const typed = input.value;
+  const elapsed = typingStartedAt === null ? 0 : Math.max(1, performance.now() - typingStartedAt);
+  const metrics = typingMetrics(prompt, typed, elapsed);
+  byId("typing-prompt").innerHTML = [...prompt].map((character, index) => {
+    const state = index < typed.length ? (typed[index] === character ? "correct" : "wrong") : index === typed.length ? "current" : "waiting";
+    return `<span class="typing-character" data-state="${state}">${escapeHtml(character === " " ? "·" : character)}</span>`;
+  }).join("");
+  byId("typing-prompt").setAttribute("aria-label", prompt);
+  byId("typing-accuracy").textContent = `${metrics.accuracy}%`;
+  byId("typing-speed").textContent = typingMeasured ? `${metrics.charactersPerMinute}타/분` : "측정 제외 · 붙여넣기";
+  byId("typing-status").textContent = metrics.complete
+    ? "잘했어요. 정확하게 입력했습니다. 다음 문장으로 넘어가세요."
+    : typed.length > prompt.length ? "입력한 글자가 더 많습니다. 끝부분을 지워 보세요."
+      : metrics.accuracy < 100 ? "빨간 글자부터 천천히 고쳐 보세요." : typed.length ? "좋아요. 정확하게 이어서 입력하세요." : "첫 글자부터 시작해 보세요.";
+  byId("typing-next").disabled = !metrics.complete;
+  document.querySelectorAll("[data-typing-level]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.typingLevel === typingLevel)));
+  if (focus) input.focus();
 }
 
 function termButton(id, label) {
@@ -233,26 +275,75 @@ function codingContent() {
   const entry = currentEntry();
   const { exercise, file: sourceFile, editable } = entry;
   if (!exercise || (!entry.moduleWorkspace && (!editable || !sourceFile))) return `<span class="section-number">05 / 직접 코딩</span>${textParagraphs(entry.lesson.steps.lab)}<p class="sample-note">이 강의의 편집 과제를 준비하고 있습니다.</p>`;
-  return `<span class="section-number">05 / 직접 코딩</span><h2>${escapeHtml(exercise.title || "조건을 만족하는 코드를 완성하세요")}</h2>${textParagraphs(entry.lesson.steps.lab)}<ul class="reading-list">${exercise.instructions.map(text => `<li>${learningText(text)}</li>`).join("")}</ul>
+  return `<span class="section-number">05 / 직접 코딩</span><h2>${escapeHtml(exercise.title || "조건을 만족하는 코드를 완성하세요")}</h2><p class="coding-intro">완성 예시를 편집기 옆에 두고, 코드와 짧은 설명을 눈으로 비교하며 직접 입력합니다.</p>
     ${editorContent()}
     <details><summary>구현할 때 확인할 조건</summary><ul class="reading-list">${exercise.behaviorCriteria.map(text => `<li>${learningText(text)}</li>`).join("")}</ul></details>${executionContent()}`;
 }
 
 function editorContent() {
   const entry = currentEntry();
+  const { exercise, editable } = entry;
   const module = moduleWorkspace(entry);
   const selectedIndex = module ? module.files.findIndex(file => file.path === module.selectedPath()) : -1;
   const selected = module?.files[selectedIndex];
   const readOnly = selected?.editable === false;
   const filename = selected?.path || entry.file.path;
   const help = module
-    ? `${module.files.length}개 파일을 함께 실행·검사합니다. ${readOnly ? "이 파일은 읽기 전용입니다." : "선택한 파일 전체를 편집할 수 있습니다."} Tab 키는 다음 항목으로 이동합니다. 어느 파일이든 수정하면 이전 제출 통과가 해제됩니다.`
-    : "본문만 편집할 수 있습니다. Tab 키는 다음 항목으로 이동합니다. 수정하면 이전 제출 통과가 해제됩니다.";
+    ? `${module.files.length}개 파일을 함께 실행·검사합니다. ${readOnly ? "이 파일은 읽기 전용입니다." : "선택한 파일 전체를 편집할 수 있습니다."} 자동완성이 열리면 Tab으로 선택하고 Esc로 닫습니다. 어느 파일이든 수정하면 이전 제출 통과가 해제됩니다.`
+    : "함수의 안쪽만 편집합니다. 자동완성이 열리면 Tab으로 선택하고 Esc로 닫습니다. 수정하면 이전 제출 통과가 해제됩니다.";
   const fileTabs = module ? `<div class="module-file-tabs" role="tablist" aria-label="과제 파일">${module.files.map((file, index) => `<button type="button" class="module-file-tab" role="tab" id="module-file-${index}" data-module-file="${escapeHtml(file.path)}" aria-controls="module-file-panel" aria-selected="${index === selectedIndex}" tabindex="${index === selectedIndex ? 0 : -1}"><span>${escapeHtml(file.path)}</span><small>${file.editable ? "편집 가능" : "읽기 전용"}${file.entry ? " · 시작 파일" : ""}</small></button>`).join("")}</div>` : "";
-  return `<section class="editor-section" id="code-workspace" aria-labelledby="editor-title"><div class="editor-toolbar"><div><h3 id="editor-title">${module ? "모듈 파일" : "함수 본문"}</h3><p>${escapeHtml(filename)}</p></div><div class="editor-actions"><button type="button" class="plain-button" id="copy-code">${module ? "현재 파일 복사" : "전체 코드 복사"}</button>${readOnly ? "" : `<button type="button" class="plain-button" data-reset-field="code">${module ? "현재 파일 초기화" : "초기화"}</button>`}</div></div>
-    <p class="editor-help" id="editor-help">${help}</p>${fileTabs}
-    <div class="body-editor${module ? " module-editor" : ""}"${module ? ` id="module-file-panel" role="tabpanel" aria-labelledby="module-file-${selectedIndex}"` : ""}>${module ? "" : `<pre class="editor-fixed syntax-code" aria-label="읽기 전용 함수 선언">${highlightCode(entry.editable.prefix)}</pre>`}<label class="sr-only" for="code-editor">${escapeHtml(module ? `${filename}${readOnly ? " 읽기 전용 코드" : " 코드"}` : `${entry.exercise.runner?.exportName || "과제"} 함수 본문`)}</label><div class="code-input"><pre class="code-mirror" aria-hidden="true"><code></code></pre><textarea id="code-editor" data-draft="code" data-language="${codeLanguage(filename)}" wrap="off"${module ? ` data-module-path="${escapeHtml(filename)}"` : ""}${readOnly ? " readonly" : ""} rows="12" maxlength="200000" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="editor-help code-save-status"></textarea></div>${module ? "" : `<pre class="editor-fixed syntax-code" aria-label="읽기 전용 함수 닫기">${highlightCode(entry.editable.suffix)}</pre>`}</div>
-    <p id="code-save-status" class="save-status" role="status"></p><button id="code-save-retry" type="button" class="plain-button" data-save-field="code" hidden>저장 다시 시도</button><p id="copy-status" class="save-status" role="status"></p></section>`;
+  const runner = exercise.runner || {};
+  const parameters = Array.isArray(runner.parameters) ? runner.parameters : [];
+  const signature = runner.exportName ? `${runner.exportName}(${parameters.join(", ")})` : filename;
+  const parameterGuide = runner.kind === "function-body"
+    ? `<div class="parameter-guide"><p><strong>함수 모양</strong><code>${escapeHtml(signature)}</code></p><p class="parameter-definition"><strong>매개변수</strong>는 함수를 부를 때 받은 값에 붙이는 이름표예요. 왼쪽부터 순서대로 값이 들어옵니다.</p>${parameters.length ? `<ol>${parameters.map((parameter, index) => `<li><code>${escapeHtml(parameter)}</code><span>${index + 1}번째로 받는 값</span></li>`).join("")}</ol>` : "<p>이 함수는 따로 받는 값이 없습니다.</p>"}</div>`
+    : `<div class="parameter-guide"><p><strong>이번 과제</strong><code>${escapeHtml(filename)}</code></p><p class="parameter-definition">함수 안쪽만 채우는 문제가 아니라 파일 전체의 코드 흐름을 완성합니다.</p></div>`;
+  const guide = runner.kind === "function-body"
+    ? functionGuide(entry.guide, runner.exportName, editable.prefix)
+    : readOnly ? null : sourceGuide(entry.guidesByFile?.[selected?.path] || "");
+  const guideProgress = guide ? guideStep(guide.lines, field("code", entry).value) : null;
+  const referencePane = guide
+    ? `<aside class="reference-code-pane" data-guide-index="${guideProgress.index}" aria-labelledby="reference-code-title"><div class="workbench-panel-heading"><strong id="reference-code-title">지금 따라 쓸 코드</strong><span id="line-guide-progress">${guideProgress.complete ? "완료" : `${guideProgress.index + 1} / ${guideProgress.total}`}</span></div><p>오른쪽에 이 코드 조각을 다 입력하면 다음 코드가 자동으로 나타납니다. 의미가 같은 공백과 따옴표 표기는 허용합니다.</p><pre tabindex="0"><code class="syntax-code" id="line-guide-target">${guideProgress.complete ? "따라쓰기 단계 완료" : highlightCode(guideProgress.line, codeLanguage(filename))}</code></pre><div class="line-meaning"><strong>구문 안내 · 의미 검수 전</strong><p id="line-guide-meaning">${guideProgress.complete ? "이제 코드를 실행하고 제출 검사로 확인해 보세요." : learningText(explainGuideLine(guideProgress.line))}</p></div><p class="line-guide-status" id="line-guide-status" role="status" aria-live="polite">${guideProgress.complete ? "따라쓰기 단계 완료" : "위 코드 조각을 입력해 보세요."}</p></aside>`
+    : `<aside class="reference-code-pane reference-code-unavailable"><strong>파일별 구문 안내</strong><p>이 파일에 연결된 안내 예시는 없습니다. 과제 조건을 참고해 직접 작성하세요.</p></aside>`;
+  return `<section class="editor-section" id="code-workspace" aria-labelledby="editor-title">
+    <div class="coding-stage"><div class="coding-stage-heading"><div><span>1</span><div><h3>함수 모양만 먼저 봐요</h3><p>선언과 매개변수는 이미 있으니 다시 칠 필요가 없습니다.</p></div></div></div>${parameterGuide}<details class="task-guide"><summary>제출 전에 조건 원문 보기</summary><p class="task-guide-note">지금 전부 읽지 않아도 됩니다. 한 줄 설명을 따라 작성한 뒤, 제출하기 전에 빠진 조건만 확인하세요.</p><ul class="reading-list">${exercise.instructions.map(text => `<li>${learningText(text)}</li>`).join("")}</ul></details></div>
+    <div class="coding-stage coding-editor-stage"><div class="editor-toolbar"><div class="coding-stage-heading"><div><span>2</span><div><h3 id="editor-title">한 줄씩 직접 써 봐요</h3><p>${escapeHtml(filename)} · ${module ? "파일 전체" : "함수 안쪽"}을 편집합니다</p></div></div></div><div class="editor-actions"><button type="button" class="plain-button" id="copy-code">${module ? "현재 파일 복사" : "전체 코드 복사"}</button>${readOnly ? "" : `<button type="button" class="plain-button" data-reset-field="code">${module ? "현재 파일 초기화" : "초기화"}</button>`}</div></div>
+    <p class="editor-help" id="editor-help">${help}</p><p class="editor-shortcuts"><strong>편집기 단축키</strong> <kbd>Ctrl/⌘ Space</kbd> 자동완성 · <kbd>Tab</kbd> 선택 · <kbd>Esc</kbd> 닫기 · <kbd>Ctrl/⌘ F</kbd> 코드 찾기 · <kbd>Ctrl/⌘ Enter</kbd> 실행 · <kbd>Ctrl/⌘ Z</kbd> 되돌리기</p>${fileTabs}
+    <div class="guided-workbench">${referencePane}<section class="learner-code-pane" aria-labelledby="learner-code-title"><div class="workbench-panel-heading"><strong id="learner-code-title">내가 직접 쓰는 곳</strong><span>편집 가능</span></div><p class="learner-pane-help">왼쪽의 같은 위치를 보며 직접 입력하세요. 자동완성과 Tab 선택도 사용할 수 있습니다.</p><div class="body-editor${module ? " module-editor" : ""}"${module ? ` id="module-file-panel" role="tabpanel" aria-labelledby="module-file-${selectedIndex}"` : ""}>${module ? "" : `<pre class="editor-fixed syntax-code" aria-label="읽기 전용 함수 선언">${highlightCode(entry.editable.prefix)}</pre>`}<label class="sr-only" for="code-editor">${escapeHtml(module ? `${filename}${readOnly ? " 읽기 전용 코드" : " 코드"}` : `${entry.exercise.runner?.exportName || "과제"} 함수 본문`)}</label><div class="code-input"><pre class="code-mirror" aria-hidden="true"><code></code></pre><textarea id="code-editor" data-draft="code" data-language="${codeLanguage(filename)}" wrap="off"${module ? ` data-module-path="${escapeHtml(filename)}"` : ""}${readOnly ? " readonly" : ""} rows="12" maxlength="200000" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="editor-help code-save-status"></textarea></div>${module ? "" : `<pre class="editor-fixed syntax-code" aria-label="읽기 전용 함수 닫기">${highlightCode(entry.editable.suffix)}</pre>`}</div></section></div>
+    <p id="code-save-status" class="save-status" role="status"></p><button id="code-save-retry" type="button" class="plain-button" data-save-field="code" hidden>저장 다시 시도</button><p id="copy-status" class="save-status" role="status"></p></div></section>`;
+}
+
+function editorAssistance(entry = currentEntry()) {
+  const runner = entry?.exercise?.runner;
+  if (!runner?.exportName) return {};
+  const parameters = Array.isArray(runner.parameters) ? runner.parameters : [];
+  return { entries: [{ label: runner.exportName, insert: runner.exportName, signature: `${runner.exportName}(${parameters.join(", ")})`, description: `이번 강의에서 완성할 함수입니다. 괄호 안에는 ${parameters.length ? parameters.join(", ") : "값을 넣지 않습니다"}.` }] };
+}
+
+function updateLineGuide(entry = currentEntry()) {
+  const target = byId("line-guide-target");
+  if (!target) return;
+  const pane = target.closest(".reference-code-pane");
+  const previousIndex = Number(pane?.dataset.guideIndex || 0);
+  const module = moduleWorkspace(entry);
+  const selected = module?.files.find(file => file.path === module.selectedPath());
+  const guide = entry.exercise.runner.kind === "function-body"
+    ? functionGuide(entry.guide, entry.exercise.runner.exportName, entry.editable.prefix)
+    : selected?.editable ? sourceGuide(entry.guidesByFile?.[selected?.path] || "") : null;
+  if (!guide) return;
+  const step = guideStep(guide.lines, field("code", entry).value);
+  const filename = selected?.path || entry.file.path;
+  target.innerHTML = step.complete
+    ? "따라쓰기 단계 완료"
+    : highlightCode(step.line, codeLanguage(filename));
+  byId("line-guide-progress").textContent = step.complete ? "완료" : `${step.index + 1} / ${step.total}`;
+  byId("line-guide-meaning").innerHTML = step.complete
+    ? "이제 코드를 실행하고 제출 검사로 확인해 보세요."
+    : learningText(explainGuideLine(step.line));
+  if (step.index !== previousIndex) byId("line-guide-status").textContent = step.complete
+    ? "따라쓰기 단계 완료"
+    : "다음 코드 조각으로 넘어갔습니다.";
+  if (pane) pane.dataset.guideIndex = String(step.index);
 }
 
 function ensureModuleTabVisible(tab) {
@@ -273,7 +364,7 @@ function selectModuleFile(path) {
     detachCodeEditor();
     byId("code-workspace").outerHTML = editorContent();
     byId("code-editor").value = field("code").value;
-    detachCodeEditor = attachCodeEditor(byId("code-editor"));
+    detachCodeEditor = attachCodeEditor(byId("code-editor"), editorAssistance());
     updateFieldStatus("code");
   }
   const tab = byId(`module-file-${module.files.findIndex(file => file.path === path)}`);
@@ -309,14 +400,19 @@ function relatedTerms(entry) {
   return glossary.filter(term => term.lessons.some(id => (conceptAliases[id] || id) === entry.id));
 }
 
-function readRoute() {
-  return normalizeRoute(new URL(location.href).searchParams, lessons, product.config.languageVersions);
+function readRoute({ restore = false } = {}) {
+  const params = new URL(location.href).searchParams;
+  if (restore && !["lesson", "step", "version", "track", "host", "path", "recoveryLesson", "recoveryVariant", "recoveryPhase"].some(field => params.has(field))) {
+    const saved = readLastRoute(browserStorage, product.config.name);
+    for (const [field, value] of Object.entries(saved || {})) params.set(field, value);
+  }
+  return normalizeRoute(params, lessons, product.config.languageVersions);
 }
 
 function writeRoute(next, { replace = false, termEntry = false } = {}) {
   const url = new URL(location.href);
   const requested = { ...route, ...next };
-  for (const key of ["lesson", "step", "version", "track", "host"]) {
+  for (const key of ["lesson", "step", "version", "track", "host", "path", "recoveryLesson", "recoveryVariant", "recoveryPhase"]) {
     if (requested[key]) url.searchParams.set(key, requested[key]);
     else url.searchParams.delete(key);
   }
@@ -327,6 +423,7 @@ function writeRoute(next, { replace = false, termEntry = false } = {}) {
   if (normalized.host) url.searchParams.set("host", normalized.host);
   else url.searchParams.delete("host");
   history[replace ? "replaceState" : "pushState"]({ jsEduWorkspace: true, jsEduWorkspaceTerm: termEntry }, "", url);
+  writeLastRoute(browserStorage, product.config.name, normalized);
   applyRoute(normalized);
 }
 
@@ -435,6 +532,7 @@ function renderHostSelection() {
 function renderPanel() {
   const entry = currentEntry();
   const currentIndex = steps.findIndex(item => item.id === route.step);
+  document.body.dataset.learningStep = route.step;
   elements.tabs.innerHTML = steps.map(item => `<button class="step-tab" type="button" role="tab" id="step-${item.id}" aria-controls="lesson-panel" aria-selected="${item.id === route.step}" tabindex="${item.id === route.step ? 0 : -1}" data-step="${item.id}">${item.name}</button>`).join("");
   elements.panel.setAttribute("aria-labelledby", `step-${route.step}`);
   detachCodeEditor();
@@ -443,7 +541,7 @@ function renderPanel() {
     input.value = field(input.dataset.draft).value;
     updateFieldStatus(input.dataset.draft);
   });
-  detachCodeEditor = attachCodeEditor(byId("code-editor"));
+  detachCodeEditor = attachCodeEditor(byId("code-editor"), editorAssistance(entry));
   const next = steps[(currentIndex + 1) % steps.length];
   const following = lessons[lessons.findIndex(item => item.id === entry.id) + 1];
   elements.footer.innerHTML = `<span>학습 단계 ${currentIndex + 1} / ${steps.length}</span>${currentIndex === steps.length - 1 && following ? `<button type="button" class="next-step" data-lesson="${escapeHtml(following.id)}">다음 강의<span aria-hidden="true">→</span></button>` : `<button type="button" class="next-step" data-step="${next.id}">${currentIndex === steps.length - 1 ? "이론으로 돌아가기" : `다음: ${next.name}`}<span aria-hidden="true">→</span></button>`}`;
@@ -703,7 +801,7 @@ function renderTerm(id) {
     setDialogMode("term");
     return;
   }
-  elements.termView.innerHTML = `<section class="term-detail"><p class="section-eyebrow">GLOSSARY / 용어 설명</p><h2 id="term-title" tabindex="-1">${escapeHtml(entry.name)}</h2><p class="term-english" lang="en">${escapeHtml(entry.english)}</p><p class="term-definition">${learningText(entry.definition)}</p><h3>짧은 코드로 읽기</h3><pre tabindex="0" aria-label="${escapeHtml(entry.name)} 설명용 코드"><code class="syntax-code">${highlightCode(entry.example)}</code></pre><p class="code-note">직접 작성한 설명용 예제 · 실행 결과 아님</p><h3>이렇게 오해하기 쉬워요</h3><p class="term-misconception">${learningText(entry.misconception)}</p><h3>연결된 개념으로 이동</h3><ul class="related-lessons">${entry.lessons.map(lessonId => {
+  elements.termView.innerHTML = `<section class="term-detail"><p class="section-eyebrow">GLOSSARY / 용어 설명</p><h2 id="term-title" tabindex="-1">${escapeHtml(entry.name)}</h2><p class="term-english" lang="en">${escapeHtml(entry.english)}</p><p class="term-easy"><strong>한눈에:</strong> ${learningText(entry.summary)}</p><p class="term-definition">${learningText(entry.definition)}</p><h3>이 글에서는 이렇게 읽어요</h3><pre tabindex="0" aria-label="${escapeHtml(entry.name)} 설명용 코드"><code class="syntax-code">${highlightCode(entry.example)}</code></pre><p class="code-note">뜻을 이해하기 위한 짧은 예시 · 실행 결과 아님</p><h3>이렇게 오해하기 쉬워요</h3><p class="term-misconception">${learningText(entry.misconception)}</p><h3>연결된 개념으로 이동</h3><ul class="related-lessons">${entry.lessons.map(lessonId => {
     const lesson = lessons.find(item => item.id === (conceptAliases[lessonId] || lessonId));
     return lesson ? `<li><button type="button" class="plain-button" data-lesson="${escapeHtml(lesson.id)}">${escapeHtml(lesson.name)} <span aria-hidden="true">↗</span></button></li>` : "";
   }).join("")}</ul><div class="term-source"><p>개념의 근거와 더 읽을 자료</p><a href="${escapeHtml(entry.source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.source.title)} ↗ <span class="sr-only">(새 탭)</span></a><p>이 설명은 원문을 그대로 옮긴 것이 아닌 학습용 요약입니다.</p></div></section>`;
@@ -796,6 +894,19 @@ function selectStep(id, { scroll = false } = {}) {
   if (scroll) elements.tabs.scrollIntoView({ block: "start", behavior: "instant" });
 }
 
+function openTypingPractice() {
+  const dialog = byId("typing-dialog");
+  if (elements.dialog.open) closeDialogNow({ restoreFocus: false });
+  renderTypingPractice({ focus: false });
+  document.body.classList.add("modal-open");
+  dialog.showModal();
+  byId("typing-input").focus();
+}
+
+function closeTypingPractice() {
+  if (byId("typing-dialog").open) byId("typing-dialog").close();
+}
+
 document.addEventListener("click", event => {
   if (!product) return;
   const target = event.target instanceof Element ? event.target : null;
@@ -868,6 +979,33 @@ elements.search.addEventListener("keydown", event => {
 byId("glossary-form").addEventListener("submit", event => event.preventDefault());
 elements.clear.addEventListener("click", clearSearch);
 byId("open-glossary").addEventListener("click", openGlossary);
+byId("open-coding").addEventListener("click", () => selectStep("lab", { scroll: true }));
+byId("open-typing").addEventListener("click", openTypingPractice);
+byId("open-recovery").addEventListener("click", () => recoveryView?.welcome());
+for (const eventName of ["paste", "drop"]) byId("typing-input").addEventListener(eventName, () => { typingMeasured = false; });
+byId("typing-close").addEventListener("click", closeTypingPractice);
+byId("typing-dialog").addEventListener("cancel", event => { event.preventDefault(); closeTypingPractice(); });
+byId("typing-dialog").addEventListener("close", () => {
+  if (!elements.dialog.open && !byId("reset-dialog").open) document.body.classList.remove("modal-open");
+  byId("open-typing").focus({ preventScroll: true });
+});
+byId("typing-input").addEventListener("input", event => {
+  if (typingStartedAt === null && event.target.value) typingStartedAt = performance.now();
+  if (!event.target.value) typingStartedAt = null;
+  renderTypingPractice();
+});
+byId("typing-reset").addEventListener("click", () => renderTypingPractice({ reset: true, focus: true }));
+byId("typing-next").addEventListener("click", () => {
+  typingIndex = nextTypingIndex(typingLevel, typingIndex);
+  renderTypingPractice({ reset: true, focus: true });
+});
+document.querySelector(".typing-levels").addEventListener("click", event => {
+  const button = event.target.closest("[data-typing-level]");
+  if (!button) return;
+  typingLevel = button.dataset.typingLevel;
+  typingIndex = 0;
+  renderTypingPractice({ reset: true, focus: true });
+});
 byId("open-toc").addEventListener("click", () => {
   modalOpener = byId("open-toc");
   returnToSearch = false;
@@ -916,7 +1054,13 @@ elements.dialog.addEventListener("pointerup", event => {
 });
 elements.dialog.addEventListener("pointercancel", () => { backdropPointer = null; });
 window.addEventListener("blur", () => { backdropPointer = null; });
-window.addEventListener("popstate", () => { if (product) applyRoute(readRoute()); });
+window.addEventListener("popstate", () => {
+  if (!product) return;
+  const next = readRoute();
+  applyRoute(next);
+  if (next.path === "recovery") recoveryView?.open();
+  else if (!byId("recovery-root").hidden) recoveryView?.exit();
+});
 window.addEventListener("resize", ensureActiveTabVisible);
 window.addEventListener("resize", () => queueNavigationLayout({ reveal: true }));
 window.addEventListener("scroll", queueNavigationLayout, { passive: true });
@@ -949,6 +1093,9 @@ if (typeof ResizeObserver === "function") {
   navigationResize.observe(byId("preference-notice"));
 }
 
+document.addEventListener("compositionstart", event => { if (event.target.id === "code-editor") codeComposing = true; });
+document.addEventListener("compositionend", event => { if (event.target.id === "code-editor") { codeComposing = false; updateLineGuide(); } });
+
 document.addEventListener("input", event => {
   const input = event.target;
   if (!(input instanceof HTMLTextAreaElement) || !input.dataset.draft || !product || input.readOnly) return;
@@ -962,6 +1109,7 @@ document.addEventListener("input", event => {
     progress.update(progressIdentity(currentEntry(), route.version), { submission: null });
     progressGeneration += 1;
     validCode = false;
+    if (!codeComposing && !event.isComposing) updateLineGuide();
   } else {
     progress.update(progressIdentity(currentEntry(), route.version), { rubric: [], reviewedNote: "" });
     document.querySelectorAll("[data-rubric]").forEach(control => { control.checked = false; control.disabled = !input.value.trim(); });
@@ -1103,7 +1251,10 @@ byId("reset-dialog").querySelector("form").addEventListener("submit", event => {
   }
   const input = byId(pendingReset === "code" ? "code-editor" : "lesson-note");
   if (input) input.value = result.record.value;
-  if (pendingReset === "code") syncCodeEditor(input);
+  if (pendingReset === "code") {
+    syncCodeEditor(input);
+    updateLineGuide();
+  }
   if (pendingReset === "code") {
     executionState.invalidate("처음 코드로 돌아왔습니다. 현재 코드의 제출 검사를 다시 실행해 주세요.");
     progress.update(progressIdentity(currentEntry(), route.version), { submission: null });
@@ -1137,7 +1288,7 @@ window.addEventListener("pagehide", () => { flushDrafts(); executionState?.inval
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushDrafts(); });
 window.addEventListener("beforeunload", event => {
   flushDrafts();
-  if (workspaceState?.records().some(record => record.dirty) || progress?.records().some(record => record.dirty)) {
+  if (workspaceState?.records().some(record => record.dirty) || progress?.records().some(record => record.dirty) || recoveryView?.hasUnsaved()) {
     event.preventDefault();
     event.returnValue = "";
   }
@@ -1185,7 +1336,25 @@ try {
   elements.search.disabled = false;
   byId("track-filter").disabled = false;
   byId("version-filter").disabled = false;
-  writeRoute(readRoute(), { replace: true });
+  const initialParams = new URL(location.href).searchParams;
+  const explicitLegacy = ["lesson", "step", "track"].some(field => initialParams.has(field)) && !initialParams.has("path");
+  const savedRoute = readLastRoute(browserStorage, product.config.name);
+  writeRoute(readRoute({ restore: true }), { replace: true });
+  recoveryView = await createRecoveryView({ root: byId("recovery-root"), storage: browserStorage,
+    namespace: product.config.name, onVisibility: active => {
+      document.querySelector(".workspace").hidden = active;
+      document.body.classList.toggle("recovery-active", active);
+    }, onRoute: fields => {
+      route = { ...route, ...fields };
+      const url = new URL(location.href);
+      for (const key of ["path", "recoveryLesson", "recoveryVariant", "recoveryPhase"]) {
+        if (fields[key]) url.searchParams.set(key, fields[key]); else url.searchParams.delete(key);
+      }
+      history.replaceState({ jsEduWorkspace: true }, "", url);
+      writeLastRoute(browserStorage, product.config.name, route);
+    } });
+  if (initialParams.get("path") === "recovery" || savedRoute?.path === "recovery" && !explicitLegacy) recoveryView.open();
+  else if (!explicitLegacy && !savedRoute?.path) recoveryView.welcome();
   byId("boot-note").remove();
 } catch (error) {
   product = null;

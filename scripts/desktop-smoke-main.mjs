@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { qualifyRecoveryInBrowser } from './recovery-browser-qualification.mjs';
 
 // Finish bootstrap during main-module evaluation. An unawaited async IIFE may
 // yield to Electron ready before setPath/enableSandbox run. The dynamic import
@@ -137,6 +138,31 @@ async function nodeQualification(exercises) {
   check('Packaged native Node API: all 11 exercises / 110 behavior checks / starter and incorrect rejected', result.passed && checks === 110, { exercises: result.exercises.length, checks });
 }
 
+async function recoveryQualification() {
+  const guides = JSON.parse(await readFile(path.join(appRoot, 'curriculum', 'exercises.json'), 'utf8')).exercises;
+  for (const exercise of guides) {
+    const response = await fetch(`${controller.origin}/curriculum/guides/${exercise.id}.mjs`);
+    const source = await response.text();
+    check(`Packaged public guide ${exercise.id}`, response.ok && source === await readFile(path.join(authorRoot, exercise.referenceFile), 'utf8'));
+  }
+  const result = await evaluate(`(${qualifyRecoveryInBrowser.toString()})()`);
+  await writeFile(path.join(output, 'recovery-qualification.json'), JSON.stringify(result, null, 2));
+  check('Packaged recovery runs 247 JavaScript variants and distinguishes 100 reference-typing activities', result.passed
+    && result.lessons === 32 && result.variants === 347 && result.executedVariants === 247 && result.referenceTypingVariants === 100,
+  { executedVariants: result.executedVariants, referenceChecks: result.referenceChecks, negatives: result.incorrectSources, alternatives: result.alternativeSources, failures: result.failures, durationMs: result.durationMs });
+  const lesson = JSON.parse(await readFile(path.join(appRoot, 'curriculum/recovery/lessons/recovery-values-and-const.json'), 'utf8'));
+  const variant = lesson.variants.find(item => item.id === 'transfer-a');
+  await controller.window.loadURL(`${controller.origin}/?path=recovery&recoveryLesson=${lesson.id}&recoveryVariant=${variant.id}`);
+  await waitFor('document.querySelector("#recovery-code") && !document.querySelector("#boot-note")');
+  await input('#recovery-code', variant.referenceSource);
+  await click('#recovery-check');
+  await waitFor('document.querySelector("#recovery-feedback")?.textContent.includes("검사 통과")');
+  check('Packaged recovery UI records actual independent execution', await evaluate('document.querySelector("#recovery-feedback").textContent.includes("도움 없이 해결")'));
+  await capture('desktop-recovery-independent');
+  await navigate('bindings-and-closures', 'lab');
+  check('Packaged original course has actual guided code, not an example fallback', await evaluate('Boolean(document.querySelector("#line-guide-target .token"))'));
+}
+
 try {
   check('Application security and profile bootstrap begins before Electron ready', !app.isReady());
   controller = await startDesktop({ userDataDirectory: path.join(output, 'user-data'), show: true, reportError: message => { report.errors ??= []; report.errors.push(message); persist(); } });
@@ -186,6 +212,7 @@ try {
       await capture('desktop-code-example-light');
       await browserQualification(exercises);
       await nodeQualification(exercises);
+      await recoveryQualification();
       await navigate(nodeExercise.lessonId);
       check('Native execution requires fresh explicit consent', await evaluate('!document.querySelector("#node-execution-consent").checked && document.querySelector("[data-execute=run]").disabled'));
       await execute('prepare', 'ready');

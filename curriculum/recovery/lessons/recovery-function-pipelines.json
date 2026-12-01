@@ -1,0 +1,1375 @@
+{
+  "id": "recovery-function-pipelines",
+  "revision": "1",
+  "title": "작은 함수를 연결하기",
+  "conceptIds": [
+    "function.compose"
+  ],
+  "prerequisites": [
+    "recovery-object-lists"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b",
+    "review-c"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "conceptIds": [
+        "function.compose"
+      ],
+      "prompt": "함수 반환값 이어 쓰기",
+      "source": "function addFee(price, fee) {\n  return price + fee;\n}\nexport function solve(price, fee) {\n  const charged = addFee(price, fee);\n  return charged * 2;\n}",
+      "initialSource": "",
+      "referenceSource": "function addFee(price, fee) {\n  return price + fee;\n}\nexport function solve(price, fee) {\n  const charged = addFee(price, fee);\n  return charged * 2;\n}",
+      "invocation": {
+        "signature": "solve(price, fee)",
+        "inputsDescription": "price: 가격 숫자 · fee: 수수료 숫자",
+        "call": "solve(100, 20)",
+        "expected": 240,
+        "observation": {
+          "probe": "observe(submission.solve(100, 20));",
+          "expected": 240
+        }
+      },
+      "examples": "solve(100, 20) → 240",
+      "blocks": [
+        {
+          "blockId": "predict-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "addFee가 120을 반환하고 solve가 그 값을 두 배로 만들어 240을 반환해요.",
+          "why": "함수 하나의 반환값은 다음 계산의 입력값이 될 수 있어요.",
+          "misconception": "addFee를 정의한 시점과 addFee(price,fee)를 호출한 시점은 달라요. 호출 결과가 charged에 들어가요.",
+          "prediction": {
+            "input": [
+              100,
+              20
+            ],
+            "question": "solve(100,20)에서 charged는 120이에요. 마지막 반환값은?",
+            "answer": 240,
+            "explanation": "addFee가 120을 반환하고 solve가 그 값을 두 배로 만들어 240을 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(100, 20));",
+              "expected": 240
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "함수 하나의 반환값은 다음 계산의 입력값이 될 수 있어요.",
+        "코드 모양을 한 부분만 살펴봐요: return price + fee;",
+        "function addFee(price, fee) {\n  return price + fee;\n}\nexport function solve(price, fee) {\n  const charged = addFee(price, fee);\n  return charged * 2;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-function-pipelines-predict-a",
+        "lessonId": "recovery-function-pipelines",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-predict-a-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.solve(100, 20));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-function-pipelines-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-predict-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "addFee가 120을 반환하고 solve가 그 값을 두 배로 만들어 240을 반환해요.",
+            "probe": "observe(submission.solve(100, 20));",
+            "expected": 240
+          }
+        ]
+      },
+      "incorrectSources": [
+        "function addFee(price,fee){return price+fee;}export function solve(price,fee){return addFee(price,fee);}"
+      ],
+      "alternativeSources": [
+        "function addFee(a,b){return b+a;}export function solve(price,fee){return 2*addFee(price,fee);}"
+      ],
+      "prediction": {
+        "question": "solve(100,20)에서 charged는 120이에요. 마지막 반환값은?",
+        "answer": "240",
+        "explanation": "addFee가 120을 반환하고 solve가 그 값을 두 배로 만들어 240을 반환해요.",
+        "observation": {
+          "probe": "observe(submission.solve(100, 20));",
+          "expected": 240
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "conceptIds": [
+        "function.compose"
+      ],
+      "prompt": "함수 값과 함수 호출",
+      "source": "function double(value) {\n  return value * 2;\n}\nexport function solve(value) {\n  const operation = double;\n  return operation(value);\n}",
+      "initialSource": "",
+      "referenceSource": "function double(value) {\n  return value * 2;\n}\nexport function solve(value) {\n  const operation = double;\n  return operation(value);\n}",
+      "invocation": {
+        "signature": "solve(value)",
+        "inputsDescription": "value: 숫자 하나",
+        "call": "solve(4)",
+        "expected": 8,
+        "observation": {
+          "probe": "observe(submission.solve(4));",
+          "expected": 8
+        }
+      },
+      "examples": "solve(4) → 8",
+      "blocks": [
+        {
+          "blockId": "predict-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "operation에 함수 값 double을 저장한 뒤 괄호를 붙여 4로 호출해요.",
+          "why": "함수를 다른 이름으로 가리킬 수 있다는 점을 알아 두면 다음 수업의 콜백을 읽을 수 있어요.",
+          "misconception": "const operation = double은 double을 실행하지 않아요. operation(value)에서 비로소 호출해요.",
+          "prediction": {
+            "input": [
+              4
+            ],
+            "question": "operation이 double 함수를 가리킬 때 operation(4)의 반환값은?",
+            "answer": 8,
+            "explanation": "operation에 함수 값 double을 저장한 뒤 괄호를 붙여 4로 호출해요.",
+            "observation": {
+              "probe": "observe(submission.solve(4));",
+              "expected": 8
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "함수를 다른 이름으로 가리킬 수 있다는 점을 알아 두면 다음 수업의 콜백을 읽을 수 있어요.",
+        "코드 모양을 한 부분만 살펴봐요: return value * 2;",
+        "function double(value) {\n  return value * 2;\n}\nexport function solve(value) {\n  const operation = double;\n  return operation(value);\n}"
+      ],
+      "exercise": {
+        "id": "recovery-function-pipelines-predict-b",
+        "lessonId": "recovery-function-pipelines",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-predict-b-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.solve(4));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-function-pipelines-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-predict-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "operation에 함수 값 double을 저장한 뒤 괄호를 붙여 4로 호출해요.",
+            "probe": "observe(submission.solve(4));",
+            "expected": 8
+          }
+        ]
+      },
+      "incorrectSources": [
+        "function double(value){return value*2;}export function solve(value){return value;}"
+      ],
+      "alternativeSources": [
+        "function double(value){return value+value;}export function solve(value){const operation=double;return operation(value);}"
+      ],
+      "prediction": {
+        "question": "operation이 double 함수를 가리킬 때 operation(4)의 반환값은?",
+        "answer": "8",
+        "explanation": "operation에 함수 값 double을 저장한 뒤 괄호를 붙여 4로 호출해요.",
+        "observation": {
+          "probe": "observe(submission.solve(4));",
+          "expected": 8
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "conceptIds": [
+        "function.compose"
+      ],
+      "prompt": "addFee가 돌려준 숫자를 받아 두 배로 만드는 solve를 작성하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "function addFee(price, fee) {\n  return price + fee;\n}\nexport function solve(price, fee) {\n  const charged = addFee(price, fee);\n  return charged * 2;\n}",
+      "invocation": {
+        "signature": "solve(price, fee)",
+        "inputsDescription": "price: 가격 숫자 · fee: 수수료 숫자",
+        "call": "solve(100, 20)",
+        "expected": 240,
+        "observation": {
+          "probe": "observe(submission.solve(100, 20));",
+          "expected": 240
+        }
+      },
+      "examples": "solve(100, 20) → 240\nsolve(0, 5) → 10",
+      "blocks": [
+        {
+          "blockId": "guided-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "가격과 수수료를 받는 보조 함수 addFee를 정의해요.",
+          "why": "수수료 더하기 규칙을 따로 호출할 수 있도록 함수로 나눠요.",
+          "misconception": "함수 정의만 적었다고 수수료 계산을 지금 실행한 것은 아니에요.",
+          "prediction": {
+            "input": [
+              100,
+              20
+            ],
+            "question": "solve(100, 20)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": 240,
+            "explanation": "수수료 더하기와 두 배 계산을 함수 두 개의 단계로 나누어요.",
+            "observation": {
+              "probe": "observe(submission.solve(100, 20));",
+              "expected": 240
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "이 return은 addFee에서 합계를 반환해요.",
+          "why": "호출한 solve가 합계 숫자를 사용할 수 있도록 값을 돌려줘요.",
+          "misconception": "price + fee를 계산만 하고 return하지 않으면 그 숫자가 호출 결과로 전달되지 않아요.",
+          "prediction": {
+            "input": [
+              100,
+              20
+            ],
+            "question": "solve(100, 20)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": 240,
+            "explanation": "수수료 더하기와 두 배 계산을 함수 두 개의 단계로 나누어요.",
+            "observation": {
+              "probe": "observe(submission.solve(100, 20));",
+              "expected": 240
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "addFee 정의를 닫아요.",
+          "why": "addFee의 본문 범위를 마쳐 다음 함수를 별도로 정의해요.",
+          "misconception": "이 닫는 괄호가 addFee를 호출하는 코드는 아니에요.",
+          "prediction": {
+            "input": [
+              100,
+              20
+            ],
+            "question": "solve(100, 20)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": 240,
+            "explanation": "수수료 더하기와 두 배 계산을 함수 두 개의 단계로 나누어요.",
+            "observation": {
+              "probe": "observe(submission.solve(100, 20));",
+              "expected": 240
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "외부에서 호출할 solve를 정의해요.",
+          "why": "브라우저 검사기가 호출할 시작 함수를 공개해요.",
+          "misconception": "addFee와 solve는 서로 다른 함수이며 각각 자기 매개변수 이름이 있어요.",
+          "prediction": {
+            "input": [
+              100,
+              20
+            ],
+            "question": "solve(100, 20)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": 240,
+            "explanation": "수수료 더하기와 두 배 계산을 함수 두 개의 단계로 나누어요.",
+            "observation": {
+              "probe": "observe(submission.solve(100, 20));",
+              "expected": 240
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "addFee를 실제로 호출하고 반환된 숫자를 charged에 담아요.",
+          "why": "addFee의 반환값을 다음 계산에서 읽을 수 있게 이름을 붙여요.",
+          "misconception": "const charged = addFee처럼 함수 이름만 적으면 숫자가 아니라 함수가 담겨요.",
+          "prediction": {
+            "input": [
+              100,
+              20
+            ],
+            "question": "solve(100, 20)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": 240,
+            "explanation": "수수료 더하기와 두 배 계산을 함수 두 개의 단계로 나누어요.",
+            "observation": {
+              "probe": "observe(submission.solve(100, 20));",
+              "expected": 240
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "이 return은 solve에서 charged의 두 배를 반환해요.",
+          "why": "수수료 포함 금액에 두 배 계산을 적용한 최종 결과를 보내요.",
+          "misconception": "이 return은 addFee가 아니라 solve를 끝내요.",
+          "prediction": {
+            "input": [
+              100,
+              20
+            ],
+            "question": "solve(100, 20)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": 240,
+            "explanation": "수수료 더하기와 두 배 계산을 함수 두 개의 단계로 나누어요.",
+            "observation": {
+              "probe": "observe(submission.solve(100, 20));",
+              "expected": 240
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-7",
+          "sourceRange": {
+            "startLine": 7,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "solve 정의를 닫아요.",
+          "why": "외부에서 호출할 solve의 정의를 마쳐요.",
+          "misconception": "함수 정의가 끝나도 실제 계산은 solve를 호출할 때 시작해요.",
+          "prediction": {
+            "input": [
+              100,
+              20
+            ],
+            "question": "solve(100, 20)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": 240,
+            "explanation": "수수료 더하기와 두 배 계산을 함수 두 개의 단계로 나누어요.",
+            "observation": {
+              "probe": "observe(submission.solve(100, 20));",
+              "expected": 240
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "각 함수가 입력으로 받고 반환하는 값을 작게 나누면 중간 결과를 따로 확인할 수 있어요.",
+        "코드 모양을 한 부분만 살펴봐요: return price + fee;",
+        "function addFee(price, fee) {\n  return price + fee;\n}\nexport function solve(price, fee) {\n  const charged = addFee(price, fee);\n  return charged * 2;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-function-pipelines-guided-a",
+        "lessonId": "recovery-function-pipelines",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-guided-a-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.solve(100, 20));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-function-pipelines-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-guided-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "수수료 더하기와 두 배 계산을 함수 두 개의 단계로 나누어요.",
+            "probe": "observe(submission.solve(100, 20));",
+            "expected": 240
+          },
+          {
+            "id": "case-2",
+            "label": "수수료 더하기와 두 배 계산을 함수 두 개의 단계로 나누어요.",
+            "probe": "observe(submission.solve(0, 5));",
+            "expected": 10
+          }
+        ]
+      },
+      "incorrectSources": [
+        "function addFee(price,fee){price+fee;}export function solve(price,fee){return addFee(price,fee)*2;}"
+      ],
+      "alternativeSources": [
+        "function addFee(price,fee){const total=price+fee;return total;}export function solve(price,fee){const charged=addFee(price,fee);return 2*charged;}"
+      ]
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "conceptIds": [
+        "function.compose"
+      ],
+      "prompt": "addFee가 계산 결과를 반환하도록 빠진 단어를 고치세요.",
+      "source": "function addFee(price, fee) {\n  price + fee;\n}\nexport function solve(price, fee) {\n  return addFee(price, fee);\n}",
+      "initialSource": "function addFee(price, fee) {\n  price + fee;\n}\nexport function solve(price, fee) {\n  return addFee(price, fee);\n}",
+      "referenceSource": "function addFee(price, fee) {\n  return price + fee;\n}\nexport function solve(price, fee) {\n  return addFee(price, fee);\n}",
+      "invocation": {
+        "signature": "solve(price, fee)",
+        "inputsDescription": "price: 가격 숫자 · fee: 수수료 숫자",
+        "call": "solve(8, 2)",
+        "expected": 10,
+        "observation": {
+          "probe": "observe(submission.solve(8, 2));",
+          "expected": 10
+        }
+      },
+      "examples": "solve(8, 2) → 10\nsolve(0, 4) → 4",
+      "blocks": [
+        {
+          "blockId": "repair-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "보조 함수의 return이 있어야 호출 결과가 숫자로 전달돼요.",
+          "why": "계산을 다른 함수로 분리해도 결과를 바깥으로 반환하는 연결은 직접 써야 해요.",
+          "misconception": "함수 본문에 price + fee만 쓰면 계산은 해도 호출한 곳에 그 값을 돌려주지 않아요.",
+          "prediction": {
+            "input": [
+              8,
+              2
+            ],
+            "question": "solve(8, 2)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": 10,
+            "explanation": "보조 함수의 return이 있어야 호출 결과가 숫자로 전달돼요.",
+            "observation": {
+              "probe": "observe(submission.solve(8, 2));",
+              "expected": 10
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "계산을 다른 함수로 분리해도 결과를 바깥으로 반환하는 연결은 직접 써야 해요.",
+        "코드 모양을 한 부분만 살펴봐요: return price + fee;",
+        "function addFee(price, fee) {\n  return price + fee;\n}\nexport function solve(price, fee) {\n  return addFee(price, fee);\n}"
+      ],
+      "exercise": {
+        "id": "recovery-function-pipelines-repair-a",
+        "lessonId": "recovery-function-pipelines",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-repair-a-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.solve(8, 2));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": "function addFee(price, fee) {\n  price + fee;\n}\nexport function solve(price, fee) {\n  return addFee(price, fee);\n}"
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-function-pipelines-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-repair-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "보조 함수의 return이 있어야 호출 결과가 숫자로 전달돼요.",
+            "probe": "observe(submission.solve(8, 2));",
+            "expected": 10
+          },
+          {
+            "id": "case-2",
+            "label": "보조 함수의 return이 있어야 호출 결과가 숫자로 전달돼요.",
+            "probe": "observe(submission.solve(0, 4));",
+            "expected": 4
+          }
+        ]
+      },
+      "incorrectSources": [
+        "function addFee(price,fee){price+fee;}export function solve(price,fee){return addFee(price,fee);}"
+      ],
+      "alternativeSources": [
+        "function addFee(a,b){return b+a;}export function solve(price,fee){return addFee(price,fee);}"
+      ]
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "conceptIds": [
+        "function.compose"
+      ],
+      "prompt": "함수 자체가 아니라 호출한 숫자 결과가 반환되도록 고치세요.",
+      "source": "function double(value) {\n  return value * 2;\n}\nexport function solve(value) {\n  const result = double;\n  return result;\n}",
+      "initialSource": "function double(value) {\n  return value * 2;\n}\nexport function solve(value) {\n  const result = double;\n  return result;\n}",
+      "referenceSource": "function double(value) {\n  return value * 2;\n}\nexport function solve(value) {\n  const result = double(value);\n  return result;\n}",
+      "invocation": {
+        "signature": "solve(value)",
+        "inputsDescription": "value: 숫자 하나",
+        "call": "solve(3)",
+        "expected": 6,
+        "observation": {
+          "probe": "observe(submission.solve(3));",
+          "expected": 6
+        }
+      },
+      "examples": "solve(3) → 6\nsolve(0) → 0",
+      "blocks": [
+        {
+          "blockId": "repair-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "double(value)를 호출한 결과 숫자를 result에 담아 반환해요.",
+          "why": "입력값이 바뀔 때마다 보조 함수에 그 값을 전달해야 맞는 결과가 나와요.",
+          "misconception": "const result = double은 함수를 담아요. 숫자가 필요하면 이름 뒤에 괄호와 입력을 붙여요.",
+          "prediction": {
+            "input": [
+              3
+            ],
+            "question": "solve(3)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "double(value)를 호출한 결과 숫자를 result에 담아 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(3));",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "입력값이 바뀔 때마다 보조 함수에 그 값을 전달해야 맞는 결과가 나와요.",
+        "코드 모양을 한 부분만 살펴봐요: return value * 2;",
+        "function double(value) {\n  return value * 2;\n}\nexport function solve(value) {\n  const result = double(value);\n  return result;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-function-pipelines-repair-b",
+        "lessonId": "recovery-function-pipelines",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-repair-b-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.solve(3));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": "function double(value) {\n  return value * 2;\n}\nexport function solve(value) {\n  const result = double;\n  return result;\n}"
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-function-pipelines-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-repair-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "double(value)를 호출한 결과 숫자를 result에 담아 반환해요.",
+            "probe": "observe(submission.solve(3));",
+            "expected": 6
+          },
+          {
+            "id": "case-2",
+            "label": "double(value)를 호출한 결과 숫자를 result에 담아 반환해요.",
+            "probe": "observe(submission.solve(0));",
+            "expected": 0
+          }
+        ]
+      },
+      "incorrectSources": [
+        "function double(value){return value*2;}export function solve(value){return double;}"
+      ],
+      "alternativeSources": [
+        "function double(value){return value+value;}export function solve(value){return double(value);}"
+      ]
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "conceptIds": [
+        "function.compose"
+      ],
+      "prompt": "lineTotal(price,quantity)는 상품 금액을 반환하게 만드세요. solve는 lineTotal을 호출한 결과에 fee를 한 번 더해 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "function lineTotal(price, quantity) {\n  return price * quantity;\n}\nexport function solve(price, quantity, fee) {\n  return lineTotal(price, quantity) + fee;\n}",
+      "invocation": {
+        "signature": "solve(price, quantity, fee)",
+        "inputsDescription": "price: 한 개 가격 숫자 · quantity: 수량 숫자 · fee: 배송비 숫자",
+        "call": "solve(100, 3, 20)",
+        "expected": 320,
+        "observation": {
+          "probe": "observe(submission.solve(100, 3, 20));",
+          "expected": 320
+        }
+      },
+      "examples": "solve(100, 3, 20) → 320\nsolve(100, 0, 20) → 20",
+      "blocks": [
+        {
+          "blockId": "transfer-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "상품 금액을 보조 함수에서 계산하고 배송비는 solve에서 한 번만 더해요.",
+          "why": "배송비는 상품 개수마다 붙는 가격이 아니라 주문 전체에 한 번 붙는 금액이에요.",
+          "misconception": "(price + fee) * quantity는 배송비까지 수량만큼 더하므로 다른 계산이에요.",
+          "prediction": {
+            "input": [
+              100,
+              3,
+              20
+            ],
+            "question": "solve(100, 3, 20)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": 320,
+            "explanation": "상품 금액을 보조 함수에서 계산하고 배송비는 solve에서 한 번만 더해요.",
+            "observation": {
+              "probe": "observe(submission.solve(100, 3, 20));",
+              "expected": 320
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "배송비는 상품 개수마다 붙는 가격이 아니라 주문 전체에 한 번 붙는 금액이에요.",
+        "코드 모양을 한 부분만 살펴봐요: return price * quantity;",
+        "function lineTotal(price, quantity) {\n  return price * quantity;\n}\nexport function solve(price, quantity, fee) {\n  return lineTotal(price, quantity) + fee;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-function-pipelines-transfer-a",
+        "lessonId": "recovery-function-pipelines",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-transfer-a-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.solve(100, 3, 20));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-function-pipelines-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-transfer-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "상품 금액을 보조 함수에서 계산하고 배송비는 solve에서 한 번만 더해요.",
+            "probe": "observe(submission.solve(100, 3, 20));",
+            "expected": 320
+          },
+          {
+            "id": "case-2",
+            "label": "상품 금액을 보조 함수에서 계산하고 배송비는 solve에서 한 번만 더해요.",
+            "probe": "observe(submission.solve(100, 0, 20));",
+            "expected": 20
+          },
+          {
+            "id": "case-3",
+            "label": "상품 금액을 보조 함수에서 계산하고 배송비는 solve에서 한 번만 더해요.",
+            "probe": "observe(submission.solve(5, 2, 0));",
+            "expected": 10
+          }
+        ]
+      },
+      "incorrectSources": [
+        "function lineTotal(price,quantity){return price*quantity;}export function solve(price,quantity,fee){return (price+fee)*quantity;}",
+        "export function solve() { return 320; }"
+      ],
+      "alternativeSources": [
+        "function lineTotal(p,q){return q*p;}export function solve(price,quantity,fee){const subtotal=lineTotal(price,quantity);return fee+subtotal;}"
+      ],
+      "structure": {
+        "requiredFunctionNames": [
+          "lineTotal",
+          "solve"
+        ],
+        "requiredCalls": [
+          "lineTotal"
+        ]
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "conceptIds": [
+        "function.compose"
+      ],
+      "prompt": "cap(value,limit)는 value가 limit보다 크면 limit, 아니면 value를 반환하게 만드세요. solve는 cap의 결과를 두 배로 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "function cap(value, limit) {\n  if (value > limit) return limit;\n  return value;\n}\nexport function solve(value, limit) {\n  return cap(value, limit) * 2;\n}",
+      "invocation": {
+        "signature": "solve(value, limit)",
+        "inputsDescription": "value: 입력 숫자 · limit: 최대 허용 숫자",
+        "call": "solve(8, 5)",
+        "expected": 10,
+        "observation": {
+          "probe": "observe(submission.solve(8, 5));",
+          "expected": 10
+        }
+      },
+      "examples": "solve(8, 5) → 10\nsolve(3, 5) → 6",
+      "blocks": [
+        {
+          "blockId": "transfer-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "보조 함수가 상한을 적용한 결과를 solve가 두 배로 만들어요.",
+          "why": "한 번의 호출 안에서도 조건으로 값을 고르는 단계와 그 뒤 계산을 분리할 수 있어요.",
+          "misconception": "먼저 두 배를 만든 뒤 limit과 비교하면 상한 적용 순서가 달라져요.",
+          "prediction": {
+            "input": [
+              8,
+              5
+            ],
+            "question": "solve(8, 5)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": 10,
+            "explanation": "보조 함수가 상한을 적용한 결과를 solve가 두 배로 만들어요.",
+            "observation": {
+              "probe": "observe(submission.solve(8, 5));",
+              "expected": 10
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "한 번의 호출 안에서도 조건으로 값을 고르는 단계와 그 뒤 계산을 분리할 수 있어요.",
+        "코드 모양을 한 부분만 살펴봐요: return value;",
+        "function cap(value, limit) {\n  if (value > limit) return limit;\n  return value;\n}\nexport function solve(value, limit) {\n  return cap(value, limit) * 2;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-function-pipelines-transfer-b",
+        "lessonId": "recovery-function-pipelines",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-transfer-b-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.solve(8, 5));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-function-pipelines-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-transfer-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "보조 함수가 상한을 적용한 결과를 solve가 두 배로 만들어요.",
+            "probe": "observe(submission.solve(8, 5));",
+            "expected": 10
+          },
+          {
+            "id": "case-2",
+            "label": "보조 함수가 상한을 적용한 결과를 solve가 두 배로 만들어요.",
+            "probe": "observe(submission.solve(3, 5));",
+            "expected": 6
+          },
+          {
+            "id": "case-3",
+            "label": "보조 함수가 상한을 적용한 결과를 solve가 두 배로 만들어요.",
+            "probe": "observe(submission.solve(5, 5));",
+            "expected": 10
+          }
+        ]
+      },
+      "incorrectSources": [
+        "function cap(value,limit){if(value>limit)return limit;return value;}export function solve(value,limit){return cap(value*2,limit);}",
+        "export function solve() { return 10; }"
+      ],
+      "alternativeSources": [
+        "function cap(v,l){if(v<=l)return v;return l;}export function solve(value,limit){const capped=cap(value,limit);return 2*capped;}"
+      ],
+      "structure": {
+        "requiredFunctionNames": [
+          "cap",
+          "solve"
+        ],
+        "requiredCalls": [
+          "cap"
+        ]
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "conceptIds": [
+        "function.compose"
+      ],
+      "prompt": "discounted(price,discount)는 할인한 한 개 가격을 반환하게 만드세요. solve는 그 함수를 호출해 quantity개 금액을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "function discounted(price, discount) {\n  return price - discount;\n}\nexport function solve(price, discount, quantity) {\n  return discounted(price, discount) * quantity;\n}",
+      "invocation": {
+        "signature": "solve(price, discount, quantity)",
+        "inputsDescription": "price: 가격 숫자 · discount: 할인 금액 숫자 · quantity: 수량 숫자",
+        "call": "solve(100, 10, 3)",
+        "expected": 270,
+        "observation": {
+          "probe": "observe(submission.solve(100, 10, 3));",
+          "expected": 270
+        }
+      },
+      "examples": "solve(100, 10, 3) → 270\nsolve(50, 50, 2) → 0",
+      "blocks": [
+        {
+          "blockId": "review-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "한 개 가격에서 할인한 다음 수량을 곱해요.",
+          "why": "할인이 한 개마다 적용된다는 조건을 함수 호출 순서에 반영해요.",
+          "misconception": "전체 금액에서 discount를 한 번만 빼는 것은 각 물건에서 빼는 것과 달라요.",
+          "prediction": {
+            "input": [
+              100,
+              10,
+              3
+            ],
+            "question": "solve(100, 10, 3)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": 270,
+            "explanation": "한 개 가격에서 할인한 다음 수량을 곱해요.",
+            "observation": {
+              "probe": "observe(submission.solve(100, 10, 3));",
+              "expected": 270
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "할인이 한 개마다 적용된다는 조건을 함수 호출 순서에 반영해요.",
+        "코드 모양을 한 부분만 살펴봐요: return price - discount;",
+        "function discounted(price, discount) {\n  return price - discount;\n}\nexport function solve(price, discount, quantity) {\n  return discounted(price, discount) * quantity;\n}"
+      ],
+      "exercise": {
+        "id": "recovery-function-pipelines-review-a",
+        "lessonId": "recovery-function-pipelines",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-review-a-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.solve(100, 10, 3));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-function-pipelines-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-review-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "한 개 가격에서 할인한 다음 수량을 곱해요.",
+            "probe": "observe(submission.solve(100, 10, 3));",
+            "expected": 270
+          },
+          {
+            "id": "case-2",
+            "label": "한 개 가격에서 할인한 다음 수량을 곱해요.",
+            "probe": "observe(submission.solve(50, 50, 2));",
+            "expected": 0
+          }
+        ]
+      },
+      "incorrectSources": [
+        "function discounted(p,d){return p-d;}export function solve(price,discount,quantity){return discounted(price*quantity,discount);}",
+        "export function solve() { return 270; }"
+      ],
+      "alternativeSources": [
+        "function discounted(p,d){const price=p-d;return price;}export function solve(price,discount,quantity){return quantity*discounted(price,discount);}"
+      ],
+      "structure": {
+        "requiredFunctionNames": [
+          "discounted",
+          "solve"
+        ],
+        "requiredCalls": [
+          "discounted"
+        ]
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "conceptIds": [
+        "function.compose"
+      ],
+      "prompt": "next(value)는 1 큰 수를 반환하게 만드세요. solve는 next를 두 번 이어 호출해 2 큰 수를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "function next(value) {\n  return value + 1;\n}\nexport function solve(value) {\n  const first = next(value);\n  return next(first);\n}",
+      "invocation": {
+        "signature": "solve(value)",
+        "inputsDescription": "value: 숫자 하나",
+        "call": "solve(4)",
+        "expected": 6,
+        "observation": {
+          "probe": "observe(submission.solve(4));",
+          "expected": 6
+        }
+      },
+      "examples": "solve(4) → 6\nsolve(-2) → 0",
+      "blocks": [
+        {
+          "blockId": "review-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "첫 호출이 반환한 값을 두 번째 next의 입력으로 전달해요.",
+          "why": "같은 함수를 이어 쓸 때도 직전 결과를 다음 호출에 넘겨야 값이 차례로 바뀌어요.",
+          "misconception": "next(value)를 두 번 따로 실행하고 첫 결과를 쓰지 않으면 둘 다 같은 입력에서 1만 더해요.",
+          "prediction": {
+            "input": [
+              4
+            ],
+            "question": "solve(4)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": 6,
+            "explanation": "첫 호출이 반환한 값을 두 번째 next의 입력으로 전달해요.",
+            "observation": {
+              "probe": "observe(submission.solve(4));",
+              "expected": 6
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "같은 함수를 이어 쓸 때도 직전 결과를 다음 호출에 넘겨야 값이 차례로 바뀌어요.",
+        "코드 모양을 한 부분만 살펴봐요: return value + 1;",
+        "function next(value) {\n  return value + 1;\n}\nexport function solve(value) {\n  const first = next(value);\n  return next(first);\n}"
+      ],
+      "exercise": {
+        "id": "recovery-function-pipelines-review-b",
+        "lessonId": "recovery-function-pipelines",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-review-b-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.solve(4));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-function-pipelines-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-review-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "첫 호출이 반환한 값을 두 번째 next의 입력으로 전달해요.",
+            "probe": "observe(submission.solve(4));",
+            "expected": 6
+          },
+          {
+            "id": "case-2",
+            "label": "첫 호출이 반환한 값을 두 번째 next의 입력으로 전달해요.",
+            "probe": "observe(submission.solve(-2));",
+            "expected": 0
+          }
+        ]
+      },
+      "incorrectSources": [
+        "function next(v){return v+1;}export function solve(value){next(value);return next(value);}",
+        "export function solve() { return 6; }"
+      ],
+      "alternativeSources": [
+        "function next(v){return 1+v;}export function solve(value){return next(next(value));}"
+      ],
+      "structure": {
+        "requiredFunctionNames": [
+          "next",
+          "solve"
+        ],
+        "requiredCalls": [
+          "next"
+        ]
+      }
+    },
+    {
+      "id": "review-c",
+      "kind": "review",
+      "conceptIds": [
+        "function.compose"
+      ],
+      "prompt": "isLarge(value)는 10 이상인지 반환하게 만드세요. solve는 그 함수를 호출해 참이면 large, 거짓이면 small을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "function isLarge(value) {\n  return value >= 10;\n}\nexport function solve(value) {\n  if (isLarge(value)) return \"large\";\n  return \"small\";\n}",
+      "invocation": {
+        "signature": "solve(value)",
+        "inputsDescription": "value: 숫자 하나",
+        "call": "solve(9)",
+        "expected": "small",
+        "observation": {
+          "probe": "observe(submission.solve(9));",
+          "expected": "small"
+        }
+      },
+      "examples": "solve(9) → \"small\"\nsolve(10) → \"large\"",
+      "blocks": [
+        {
+          "blockId": "review-c-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "function.compose"
+          ],
+          "meaning": "보조 함수가 반환한 true 또는 false를 solve의 if 조건으로 사용해요.",
+          "why": "함수의 반환값은 숫자뿐 아니라 조건식이 읽을 불리언도 될 수 있어요.",
+          "misconception": "if (isLarge)는 함수 값 자체를 조건에 넣어요. 판단 결과가 필요하면 isLarge(value)를 호출해야 해요.",
+          "prediction": {
+            "input": [
+              9
+            ],
+            "question": "solve(9)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": "small",
+            "explanation": "보조 함수가 반환한 true 또는 false를 solve의 if 조건으로 사용해요.",
+            "observation": {
+              "probe": "observe(submission.solve(9));",
+              "expected": "small"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "함수의 반환값은 숫자뿐 아니라 조건식이 읽을 불리언도 될 수 있어요.",
+        "코드 모양을 한 부분만 살펴봐요: return value >= 10;",
+        "function isLarge(value) {\n  return value >= 10;\n}\nexport function solve(value) {\n  if (isLarge(value)) return \"large\";\n  return \"small\";\n}"
+      ],
+      "exercise": {
+        "id": "recovery-function-pipelines-review-c",
+        "lessonId": "recovery-function-pipelines",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-review-c-checks-1",
+        "profileId": "browser-esm",
+        "profileByVersion": {
+          "ES2026": "browser-esm"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "module-files",
+          "entry": "main.mjs",
+          "runProbe": "observe(submission.solve(9));"
+        },
+        "workspace": {
+          "entry": "main.mjs",
+          "files": [
+            {
+              "path": "main.mjs",
+              "editable": true,
+              "source": ""
+            }
+          ]
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-function-pipelines-review-c",
+        "contentRevision": "1",
+        "graderRevision": "recovery-function-pipelines-review-c-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "보조 함수가 반환한 true 또는 false를 solve의 if 조건으로 사용해요.",
+            "probe": "observe(submission.solve(9));",
+            "expected": "small"
+          },
+          {
+            "id": "case-2",
+            "label": "보조 함수가 반환한 true 또는 false를 solve의 if 조건으로 사용해요.",
+            "probe": "observe(submission.solve(10));",
+            "expected": "large"
+          },
+          {
+            "id": "case-3",
+            "label": "보조 함수가 반환한 true 또는 false를 solve의 if 조건으로 사용해요.",
+            "probe": "observe(submission.solve(11));",
+            "expected": "large"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "function isLarge(v){return v>=10;}export function solve(value){if(isLarge)return \"large\";return \"small\";}",
+        "export function solve() { return \"small\"; }"
+      ],
+      "alternativeSources": [
+        "function isLarge(v){if(v<10)return false;return true;}export function solve(value){const large=isLarge(value);if(large)return \"large\";return \"small\";}"
+      ],
+      "structure": {
+        "requiredFunctionNames": [
+          "isLarge",
+          "solve"
+        ],
+        "requiredCalls": [
+          "isLarge"
+        ]
+      }
+    }
+  ]
+}

@@ -205,10 +205,11 @@ export async function verifyArchive(filename, vendor) {
 
 export function selectPackageSource(entries, { folder, trackedPaths, allowDirty = false, candidatePaths = new Set() }) {
   const extensions = new Set(['.mjs', '.cjs', '.js', '.json', '.html', '.css', '.md', '.svg', '.png', '.woff2']);
+  const licensedResources = new Set(['web/vendor/acorn/LICENSE']);
   const files = entries.filter(item => item.type === 'file');
   for (const item of files) {
     const relative = `${folder}/${item.path}`;
-    if (!extensions.has(path.posix.extname(item.path)) || item.path.split('/').some(part => part.startsWith('.'))) throw new Error(`Unapproved package source file: ${relative}`);
+    if ((!extensions.has(path.posix.extname(item.path)) && !licensedResources.has(relative)) || item.path.split('/').some(part => part.startsWith('.'))) throw new Error(`Unapproved package source file: ${relative}`);
     if (!trackedPaths.has(relative) && !(allowDirty && candidatePaths.has(relative))) throw new Error(`Untracked or ignored package source file: ${relative}`);
   }
   const present = new Set(files.map(item => `${folder}/${item.path}`));

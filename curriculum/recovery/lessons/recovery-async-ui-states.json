@@ -1,0 +1,2741 @@
+{
+  "id": "recovery-async-ui-states",
+  "revision": "1",
+  "title": "로딩·성공·실패 다루기",
+  "conceptIds": [
+    "async.ui-states"
+  ],
+  "prerequisites": [
+    "recovery-fetch-json"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "conceptIds": [
+        "async.ui-states"
+      ],
+      "prompt": "로딩 상태 문구 정하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 로딩 상태 문구 정하기 코드를 완성하세요.",
+      "source": "if (status === \"loading\") return \"불러오는 중\";\nreturn \"대기 중\";",
+      "initialSource": "",
+      "referenceSource": "if (status === \"loading\") return \"불러오는 중\";\nreturn \"대기 중\";",
+      "invocation": {
+        "signature": "solve(status)",
+        "inputsDescription": "status 입력값",
+        "call": "solve(\"loading\")",
+        "expected": "불러오는 중",
+        "observation": {
+          "probe": "observe(await submission.solve(\"loading\"));",
+          "expected": "불러오는 중"
+        }
+      },
+      "examples": "async function solve(status) {\nif (status === \"loading\") return \"불러오는 중\";\nreturn \"대기 중\";\n}\nsolve(\"loading\") → \"불러오는 중\"",
+      "blocks": [
+        {
+          "blockId": "predict-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "로딩 상태 문구 정하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "로딩 상태 문구 정하기",
+            "answer": "\"불러오는 중\"",
+            "explanation": "로딩 상태 문구 정하기",
+            "observation": {
+              "probe": "observe(await submission.solve(\"loading\"));",
+              "expected": "불러오는 중"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "로딩 상태 문구 정하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "로딩 상태 문구 정하기",
+            "answer": "\"불러오는 중\"",
+            "explanation": "로딩 상태 문구 정하기",
+            "observation": {
+              "probe": "observe(await submission.solve(\"loading\"));",
+              "expected": "불러오는 중"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "로딩 상태 문구 정하기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "if (status === \"loading\") return \"불러오는 중\";\nreturn \"대기 중\";"
+      ],
+      "exercise": {
+        "id": "recovery-async-ui-states-predict-a",
+        "lessonId": "recovery-async-ui-states",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-predict-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "status"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(\"loading\"));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-async-ui-states-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-predict-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "로딩 상태 문구 정하기",
+            "probe": "observe(await submission.solve(\"loading\"));",
+            "expected": "불러오는 중"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "로딩 상태 문구 정하기",
+        "answer": "\"불러오는 중\"",
+        "explanation": "로딩 상태 문구 정하기",
+        "observation": {
+          "probe": "observe(await submission.solve(\"loading\"));",
+          "expected": "불러오는 중"
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "conceptIds": [
+        "async.ui-states"
+      ],
+      "prompt": "성공 상태 문구 정하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 성공 상태 문구 정하기 코드를 완성하세요.",
+      "source": "if (status === \"success\") return \"완료\";\nreturn \"대기 중\";",
+      "initialSource": "",
+      "referenceSource": "if (status === \"success\") return \"완료\";\nreturn \"대기 중\";",
+      "invocation": {
+        "signature": "solve(status)",
+        "inputsDescription": "status 입력값",
+        "call": "solve(\"success\")",
+        "expected": "완료",
+        "observation": {
+          "probe": "observe(await submission.solve(\"success\"));",
+          "expected": "완료"
+        }
+      },
+      "examples": "async function solve(status) {\nif (status === \"success\") return \"완료\";\nreturn \"대기 중\";\n}\nsolve(\"success\") → \"완료\"",
+      "blocks": [
+        {
+          "blockId": "predict-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "성공 상태 문구 정하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "성공 상태 문구 정하기",
+            "answer": "\"완료\"",
+            "explanation": "성공 상태 문구 정하기",
+            "observation": {
+              "probe": "observe(await submission.solve(\"success\"));",
+              "expected": "완료"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "성공 상태 문구 정하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "성공 상태 문구 정하기",
+            "answer": "\"완료\"",
+            "explanation": "성공 상태 문구 정하기",
+            "observation": {
+              "probe": "observe(await submission.solve(\"success\"));",
+              "expected": "완료"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "성공 상태 문구 정하기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "if (status === \"success\") return \"완료\";\nreturn \"대기 중\";"
+      ],
+      "exercise": {
+        "id": "recovery-async-ui-states-predict-b",
+        "lessonId": "recovery-async-ui-states",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-predict-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "status"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(\"success\"));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-async-ui-states-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-predict-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "성공 상태 문구 정하기",
+            "probe": "observe(await submission.solve(\"success\"));",
+            "expected": "완료"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "성공 상태 문구 정하기",
+        "answer": "\"완료\"",
+        "explanation": "성공 상태 문구 정하기",
+        "observation": {
+          "probe": "observe(await submission.solve(\"success\"));",
+          "expected": "완료"
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "conceptIds": [
+        "async.ui-states"
+      ],
+      "prompt": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+      "instructions": "예시처럼 실패가 생긴 위치마다 다른 안내를 보여 주세요. 각 호출 예시는 로컬 실습 주소만 사용합니다.",
+      "source": "show(\"불러오는 중\");\nlet response;\ntry {\n  response = await fetch(url);\n} catch {\n  show(\"연결 오류\");\n  return \"network-error\";\n}\nif (!response.ok) {\n  show(\"HTTP 오류\");\n  return \"http-error\";\n}\ntry {\n  await response.json();\n  show(\"완료\");\n  return \"success\";\n} catch {\n  show(\"JSON 오류\");\n  return \"json-error\";\n}",
+      "initialSource": "",
+      "referenceSource": "show(\"불러오는 중\");\nlet response;\ntry {\n  response = await fetch(url);\n} catch {\n  show(\"연결 오류\");\n  return \"network-error\";\n}\nif (!response.ok) {\n  show(\"HTTP 오류\");\n  return \"http-error\";\n}\ntry {\n  await response.json();\n  show(\"완료\");\n  return \"success\";\n} catch {\n  show(\"JSON 오류\");\n  return \"json-error\";\n}",
+      "invocation": {
+        "signature": "solve(url, show)",
+        "inputsDescription": "url: 고정 로컬 실습 주소, show: 화면 상태를 받는 함수",
+        "call": "(()=>{const shown=[];return solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value)).then(status=>({status,shown}));})()",
+        "expected": "json-error",
+        "observation": {
+          "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+          "expected": {
+            "status": "json-error",
+            "shown": [
+              "불러오는 중",
+              "JSON 오류"
+            ]
+          }
+        }
+      },
+      "examples": "async function solve(url, show) {\nshow(\"불러오는 중\");\nlet response;\ntry {\n  response = await fetch(url);\n} catch {\n  show(\"연결 오류\");\n  return \"network-error\";\n}\nif (!response.ok) {\n  show(\"HTTP 오류\");\n  return \"http-error\";\n}\ntry {\n  await response.json();\n  show(\"완료\");\n  return \"success\";\n} catch {\n  show(\"JSON 오류\");\n  return \"json-error\";\n}\n}\n\n(()=>{const shown=[];return solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value)).then(status=>({status,shown}));})() → {\"status\":\"json-error\",\"shown\":[\"불러오는 중\",\"JSON 오류\"]}",
+      "blocks": [
+        {
+          "blockId": "guided-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "지금 사용자에게 보일 상태 문구를 갱신합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "실행할 오류 처리 범위를 정합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "실행할 오류 처리 범위를 정합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "네트워크에 요청하고 응답을 기다립니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "이 단계에서 발생한 실패를 처리합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "지금 사용자에게 보일 상태 문구를 갱신합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-7",
+          "sourceRange": {
+            "startLine": 7,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "완료 상태를 호출한 곳에 돌려줍니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-8",
+          "sourceRange": {
+            "startLine": 8,
+            "endLine": 8
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "실행할 오류 처리 범위를 정합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-9",
+          "sourceRange": {
+            "startLine": 9,
+            "endLine": 9
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "HTTP 응답이 성공인지 판단합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-10",
+          "sourceRange": {
+            "startLine": 10,
+            "endLine": 10
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "지금 사용자에게 보일 상태 문구를 갱신합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-11",
+          "sourceRange": {
+            "startLine": 11,
+            "endLine": 11
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "완료 상태를 호출한 곳에 돌려줍니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-12",
+          "sourceRange": {
+            "startLine": 12,
+            "endLine": 12
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "실행할 오류 처리 범위를 정합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-13",
+          "sourceRange": {
+            "startLine": 13,
+            "endLine": 13
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "실행할 오류 처리 범위를 정합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-14",
+          "sourceRange": {
+            "startLine": 14,
+            "endLine": 14
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "응답 본문을 JSON으로 읽습니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-15",
+          "sourceRange": {
+            "startLine": 15,
+            "endLine": 15
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "지금 사용자에게 보일 상태 문구를 갱신합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-16",
+          "sourceRange": {
+            "startLine": 16,
+            "endLine": 16
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "완료 상태를 호출한 곳에 돌려줍니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-17",
+          "sourceRange": {
+            "startLine": 17,
+            "endLine": 17
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "이 단계에서 발생한 실패를 처리합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-18",
+          "sourceRange": {
+            "startLine": 18,
+            "endLine": 18
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "지금 사용자에게 보일 상태 문구를 갱신합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-19",
+          "sourceRange": {
+            "startLine": 19,
+            "endLine": 19
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "완료 상태를 호출한 곳에 돌려줍니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-20",
+          "sourceRange": {
+            "startLine": 20,
+            "endLine": 20
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "실행할 오류 처리 범위를 정합니다.",
+          "why": "실패 지점에 따라 사용자에게 다른 안내를 보여줘요.",
+          "misconception": "HTTP 실패는 fetch가 reject되는 것과 다릅니다. JSON 읽기 실패도 별도로 발생할 수 있어요.",
+          "prediction": {
+            "input": [],
+            "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+            "answer": "\"json-error\"",
+            "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계예요.",
+            "observation": {
+              "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+              "expected": {
+                "status": "json-error",
+                "shown": [
+                  "불러오는 중",
+                  "JSON 오류"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "실패가 나는 줄을 네트워크 요청과 응답 읽기로 나눠요.",
+        "HTTP 오류는 response.ok, 네트워크 오류는 fetch, JSON 오류는 response.json에서 생겨요.",
+        "show(\"불러오는 중\");\nlet response;\ntry {\n  response = await fetch(url);\n} catch {\n  show(\"연결 오류\");\n  return \"network-error\";\n}\nif (!response.ok) {\n  show(\"HTTP 오류\");\n  return \"http-error\";\n}\ntry {\n  await response.json();\n  show(\"완료\");\n  return \"success\";\n} catch {\n  show(\"JSON 오류\");\n  return \"json-error\";\n}"
+      ],
+      "exercise": {
+        "id": "recovery-async-ui-states-guided-a",
+        "lessonId": "recovery-async-ui-states",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-guided-a-checks-1-failure-layers",
+        "profileId": "browser-dom",
+        "profileByVersion": {
+          "ES2026": "browser-dom"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "url",
+            "show"
+          ],
+          "async": true,
+          "runProbe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});"
+        },
+        "hostRequirements": [
+          "browser-dom"
+        ],
+        "requiredFeatures": [
+          "fetch"
+        ]
+      },
+      "grader": {
+        "exerciseId": "recovery-async-ui-states-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-guided-a-checks-1-failure-layers",
+        "cases": [
+          {
+            "id": "case-http",
+            "label": "HTTP 상태 실패",
+            "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/not-found\",value=>shown.push(value));observe({status,shown});",
+            "expected": {
+              "status": "http-error",
+              "shown": [
+                "불러오는 중",
+                "HTTP 오류"
+              ]
+            }
+          },
+          {
+            "id": "case-network",
+            "label": "네트워크 연결 실패",
+            "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/network-error\",value=>shown.push(value));observe({status,shown});",
+            "expected": {
+              "status": "network-error",
+              "shown": [
+                "불러오는 중",
+                "연결 오류"
+              ]
+            }
+          },
+          {
+            "id": "case-json",
+            "label": "JSON 읽기 실패",
+            "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+            "expected": {
+              "status": "json-error",
+              "shown": [
+                "불러오는 중",
+                "JSON 오류"
+              ]
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "show(\"불러오는 중\");\ntry {\n  const response = await fetch(url);\n  return await response.json();\n} catch {\n  show(\"실패\");\n  return \"error\";\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "네트워크·HTTP·JSON 실패를 각각 안내하기",
+        "answer": "\"json-error\"",
+        "explanation": "요청·HTTP 상태·JSON 읽기는 서로 다른 단계라 안내도 구분할 수 있어요.",
+        "observation": {
+          "probe": "const shown=[];const status=await submission.solve(\"/_fixtures/http/invalid-json\",value=>shown.push(value));observe({status,shown});",
+          "expected": {
+            "status": "json-error",
+            "shown": [
+              "불러오는 중",
+              "JSON 오류"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "conceptIds": [
+        "async.ui-states"
+      ],
+      "prompt": "상태와 오류 설명 함께 보여 주기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 상태와 오류 설명 함께 보여 주기 코드를 완성하세요.",
+      "source": "if (status === \"error\") return \"오류: \" + message;\nreturn status;",
+      "initialSource": "",
+      "referenceSource": "if (status === \"error\") return \"오류: \" + message;\nreturn status;",
+      "invocation": {
+        "signature": "solve(status, message)",
+        "inputsDescription": "status, message 입력값",
+        "call": "solve(\"error\", \"연결 안 됨\")",
+        "expected": "오류: 연결 안 됨",
+        "observation": {
+          "probe": "observe(await submission.solve(\"error\", \"연결 안 됨\"));",
+          "expected": "오류: 연결 안 됨"
+        }
+      },
+      "examples": "async function solve(status, message) {\nif (status === \"error\") return \"오류: \" + message;\nreturn status;\n}\nsolve(\"error\", \"연결 안 됨\") → \"오류: 연결 안 됨\"",
+      "blocks": [
+        {
+          "blockId": "guided-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "상태와 오류 설명 함께 보여 주기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "상태와 오류 설명 함께 보여 주기",
+            "answer": "\"오류: 연결 안 됨\"",
+            "explanation": "상태와 오류 설명 함께 보여 주기",
+            "observation": {
+              "probe": "observe(await submission.solve(\"error\", \"연결 안 됨\"));",
+              "expected": "오류: 연결 안 됨"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "상태와 오류 설명 함께 보여 주기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "상태와 오류 설명 함께 보여 주기",
+            "answer": "\"오류: 연결 안 됨\"",
+            "explanation": "상태와 오류 설명 함께 보여 주기",
+            "observation": {
+              "probe": "observe(await submission.solve(\"error\", \"연결 안 됨\"));",
+              "expected": "오류: 연결 안 됨"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "상태와 오류 설명 함께 보여 주기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "if (status === \"error\") return \"오류: \" + message;\nreturn status;"
+      ],
+      "exercise": {
+        "id": "recovery-async-ui-states-guided-b",
+        "lessonId": "recovery-async-ui-states",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-guided-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "status",
+            "message"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(\"error\", \"연결 안 됨\"));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-async-ui-states-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-guided-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "상태와 오류 설명 함께 보여 주기",
+            "probe": "observe(await submission.solve(\"error\", \"연결 안 됨\"));",
+            "expected": "오류: 연결 안 됨"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "상태와 오류 설명 함께 보여 주기",
+        "answer": "\"오류: 연결 안 됨\"",
+        "explanation": "상태와 오류 설명 함께 보여 주기",
+        "observation": {
+          "probe": "observe(await submission.solve(\"error\", \"연결 안 됨\"));",
+          "expected": "오류: 연결 안 됨"
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "conceptIds": [
+        "async.ui-states"
+      ],
+      "prompt": "성공하면 값 반환, 실패하면 안내하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 성공하면 값 반환, 실패하면 안내하기 코드를 완성하세요.",
+      "source": "try {\n  return await load();\n} catch {\n  return \"다시 시도해 주세요\";\n}",
+      "initialSource": "return Promise.resolve(null);",
+      "referenceSource": "try {\n  return await load();\n} catch {\n  return \"다시 시도해 주세요\";\n}",
+      "invocation": {
+        "signature": "solve(load)",
+        "inputsDescription": "load 입력값",
+        "call": "solve(() => Promise.resolve(\"자료\"))",
+        "expected": "자료",
+        "observation": {
+          "probe": "observe(await submission.solve(() => Promise.resolve(\"자료\")));",
+          "expected": "자료"
+        }
+      },
+      "examples": "async function solve(load) {\ntry {\n  return await load();\n} catch {\n  return \"다시 시도해 주세요\";\n}\n}\nsolve(() => Promise.resolve(\"자료\")) → \"자료\"",
+      "blocks": [
+        {
+          "blockId": "repair-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "실패할 수 있는 코드 범위를 감쌉니다.",
+          "why": "성공하면 값 반환, 실패하면 안내하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "성공하면 값 반환, 실패하면 안내하기",
+            "answer": "\"자료\"",
+            "explanation": "성공하면 값 반환, 실패하면 안내하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.resolve(\"자료\")));",
+              "expected": "자료"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "성공하면 값 반환, 실패하면 안내하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "성공하면 값 반환, 실패하면 안내하기",
+            "answer": "\"자료\"",
+            "explanation": "성공하면 값 반환, 실패하면 안내하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.resolve(\"자료\")));",
+              "expected": "자료"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "앞에서 발생한 실패를 받아 처리합니다.",
+          "why": "성공하면 값 반환, 실패하면 안내하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "성공하면 값 반환, 실패하면 안내하기",
+            "answer": "\"자료\"",
+            "explanation": "성공하면 값 반환, 실패하면 안내하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.resolve(\"자료\")));",
+              "expected": "자료"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "성공하면 값 반환, 실패하면 안내하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "성공하면 값 반환, 실패하면 안내하기",
+            "answer": "\"자료\"",
+            "explanation": "성공하면 값 반환, 실패하면 안내하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.resolve(\"자료\")));",
+              "expected": "자료"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "비동기 화면 상태에 필요한 동작을 합니다.",
+          "why": "성공하면 값 반환, 실패하면 안내하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "성공하면 값 반환, 실패하면 안내하기",
+            "answer": "\"자료\"",
+            "explanation": "성공하면 값 반환, 실패하면 안내하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.resolve(\"자료\")));",
+              "expected": "자료"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "성공하면 값 반환, 실패하면 안내하기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "try {\n  return await load();\n} catch {\n  return \"다시 시도해 주세요\";\n}"
+      ],
+      "exercise": {
+        "id": "recovery-async-ui-states-repair-a",
+        "lessonId": "recovery-async-ui-states",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-repair-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "load"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(() => Promise.resolve(\"자료\")));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-async-ui-states-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-repair-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "성공하면 값 반환, 실패하면 안내하기",
+            "probe": "observe(await submission.solve(() => Promise.resolve(\"자료\")));",
+            "expected": "자료"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "성공하면 값 반환, 실패하면 안내하기",
+        "answer": "\"자료\"",
+        "explanation": "성공하면 값 반환, 실패하면 안내하기",
+        "observation": {
+          "probe": "observe(await submission.solve(() => Promise.resolve(\"자료\")));",
+          "expected": "자료"
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "conceptIds": [
+        "async.ui-states"
+      ],
+      "prompt": "실패한 Promise에서 안내 문구 반환하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 실패한 Promise에서 안내 문구 반환하기 코드를 완성하세요.",
+      "source": "try {\n  return await load();\n} catch {\n  return \"다시 시도해 주세요\";\n}",
+      "initialSource": "return await load();",
+      "referenceSource": "try {\n  return await load();\n} catch {\n  return \"다시 시도해 주세요\";\n}",
+      "invocation": {
+        "signature": "solve(load)",
+        "inputsDescription": "load 입력값",
+        "call": "solve(() => Promise.reject(new Error(\"offline\")))",
+        "expected": "다시 시도해 주세요",
+        "observation": {
+          "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"offline\"))));",
+          "expected": "다시 시도해 주세요"
+        }
+      },
+      "examples": "async function solve(load) {\ntry {\n  return await load();\n} catch {\n  return \"다시 시도해 주세요\";\n}\n}\nsolve(() => Promise.reject(new Error(\"offline\"))) → \"다시 시도해 주세요\"",
+      "blocks": [
+        {
+          "blockId": "repair-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "실패할 수 있는 코드 범위를 감쌉니다.",
+          "why": "실패한 Promise에서 안내 문구 반환하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "실패한 Promise에서 안내 문구 반환하기",
+            "answer": "\"다시 시도해 주세요\"",
+            "explanation": "실패한 Promise에서 안내 문구 반환하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"offline\"))));",
+              "expected": "다시 시도해 주세요"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "실패한 Promise에서 안내 문구 반환하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "실패한 Promise에서 안내 문구 반환하기",
+            "answer": "\"다시 시도해 주세요\"",
+            "explanation": "실패한 Promise에서 안내 문구 반환하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"offline\"))));",
+              "expected": "다시 시도해 주세요"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "앞에서 발생한 실패를 받아 처리합니다.",
+          "why": "실패한 Promise에서 안내 문구 반환하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "실패한 Promise에서 안내 문구 반환하기",
+            "answer": "\"다시 시도해 주세요\"",
+            "explanation": "실패한 Promise에서 안내 문구 반환하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"offline\"))));",
+              "expected": "다시 시도해 주세요"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "실패한 Promise에서 안내 문구 반환하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "실패한 Promise에서 안내 문구 반환하기",
+            "answer": "\"다시 시도해 주세요\"",
+            "explanation": "실패한 Promise에서 안내 문구 반환하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"offline\"))));",
+              "expected": "다시 시도해 주세요"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "비동기 화면 상태에 필요한 동작을 합니다.",
+          "why": "실패한 Promise에서 안내 문구 반환하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "실패한 Promise에서 안내 문구 반환하기",
+            "answer": "\"다시 시도해 주세요\"",
+            "explanation": "실패한 Promise에서 안내 문구 반환하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"offline\"))));",
+              "expected": "다시 시도해 주세요"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "실패한 Promise에서 안내 문구 반환하기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "try {\n  return await load();\n} catch {\n  return \"다시 시도해 주세요\";\n}"
+      ],
+      "exercise": {
+        "id": "recovery-async-ui-states-repair-b",
+        "lessonId": "recovery-async-ui-states",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-repair-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "load"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(() => Promise.reject(new Error(\"offline\"))));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-async-ui-states-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-repair-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "실패한 Promise에서 안내 문구 반환하기",
+            "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"offline\"))));",
+            "expected": "다시 시도해 주세요"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return await load();"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "실패한 Promise에서 안내 문구 반환하기",
+        "answer": "\"다시 시도해 주세요\"",
+        "explanation": "실패한 Promise에서 안내 문구 반환하기",
+        "observation": {
+          "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"offline\"))));",
+          "expected": "다시 시도해 주세요"
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "conceptIds": [
+        "async.ui-states"
+      ],
+      "prompt": "기다리는 중과 결과 화면 나누기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 기다리는 중과 결과 화면 나누기 코드를 완성하세요.",
+      "source": "show(\"불러오는 중\");\ntry {\n  const value = await load();\n  show(value);\n  return \"success\";\n} catch {\n  show(\"실패\");\n  return \"error\";\n}",
+      "initialSource": "",
+      "referenceSource": "show(\"불러오는 중\");\ntry {\n  const value = await load();\n  show(value);\n  return \"success\";\n} catch {\n  show(\"실패\");\n  return \"error\";\n}",
+      "invocation": {
+        "signature": "solve(load, show)",
+        "inputsDescription": "load, show 입력값",
+        "call": "(()=>{const shown=[];return solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value)).then(state=>({state,shown}));})()",
+        "expected": {
+          "state": "success",
+          "shown": [
+            "불러오는 중",
+            "완료"
+          ]
+        },
+        "observation": {
+          "probe": "const shown=[];const state=await submission.solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value));observe({state,shown});",
+          "expected": {
+            "state": "success",
+            "shown": [
+              "불러오는 중",
+              "완료"
+            ]
+          }
+        }
+      },
+      "examples": "async function solve(load, show) {\nshow(\"불러오는 중\");\ntry {\n  const value = await load();\n  show(value);\n  return \"success\";\n} catch {\n  show(\"실패\");\n  return \"error\";\n}\n}\n(()=>{const shown=[];return solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value)).then(state=>({state,shown}));})() → {\"state\":\"success\",\"shown\":[\"불러오는 중\",\"완료\"]}",
+      "blocks": [
+        {
+          "blockId": "transfer-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "비동기 화면 상태에 필요한 동작을 합니다.",
+          "why": "기다리는 중과 결과 화면 나누기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다리는 중과 결과 화면 나누기",
+            "answer": "{\"state\":\"success\",\"shown\":[\"불러오는 중\",\"완료\"]}",
+            "explanation": "기다리는 중과 결과 화면 나누기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "success",
+                "shown": [
+                  "불러오는 중",
+                  "완료"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "실패할 수 있는 코드 범위를 감쌉니다.",
+          "why": "기다리는 중과 결과 화면 나누기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다리는 중과 결과 화면 나누기",
+            "answer": "{\"state\":\"success\",\"shown\":[\"불러오는 중\",\"완료\"]}",
+            "explanation": "기다리는 중과 결과 화면 나누기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "success",
+                "shown": [
+                  "불러오는 중",
+                  "완료"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "기다리는 중과 결과 화면 나누기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다리는 중과 결과 화면 나누기",
+            "answer": "{\"state\":\"success\",\"shown\":[\"불러오는 중\",\"완료\"]}",
+            "explanation": "기다리는 중과 결과 화면 나누기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "success",
+                "shown": [
+                  "불러오는 중",
+                  "완료"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "비동기 화면 상태에 필요한 동작을 합니다.",
+          "why": "기다리는 중과 결과 화면 나누기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다리는 중과 결과 화면 나누기",
+            "answer": "{\"state\":\"success\",\"shown\":[\"불러오는 중\",\"완료\"]}",
+            "explanation": "기다리는 중과 결과 화면 나누기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "success",
+                "shown": [
+                  "불러오는 중",
+                  "완료"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "기다리는 중과 결과 화면 나누기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다리는 중과 결과 화면 나누기",
+            "answer": "{\"state\":\"success\",\"shown\":[\"불러오는 중\",\"완료\"]}",
+            "explanation": "기다리는 중과 결과 화면 나누기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "success",
+                "shown": [
+                  "불러오는 중",
+                  "완료"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "앞에서 발생한 실패를 받아 처리합니다.",
+          "why": "기다리는 중과 결과 화면 나누기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다리는 중과 결과 화면 나누기",
+            "answer": "{\"state\":\"success\",\"shown\":[\"불러오는 중\",\"완료\"]}",
+            "explanation": "기다리는 중과 결과 화면 나누기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "success",
+                "shown": [
+                  "불러오는 중",
+                  "완료"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-7",
+          "sourceRange": {
+            "startLine": 7,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "비동기 화면 상태에 필요한 동작을 합니다.",
+          "why": "기다리는 중과 결과 화면 나누기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다리는 중과 결과 화면 나누기",
+            "answer": "{\"state\":\"success\",\"shown\":[\"불러오는 중\",\"완료\"]}",
+            "explanation": "기다리는 중과 결과 화면 나누기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "success",
+                "shown": [
+                  "불러오는 중",
+                  "완료"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-8",
+          "sourceRange": {
+            "startLine": 8,
+            "endLine": 8
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "기다리는 중과 결과 화면 나누기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다리는 중과 결과 화면 나누기",
+            "answer": "{\"state\":\"success\",\"shown\":[\"불러오는 중\",\"완료\"]}",
+            "explanation": "기다리는 중과 결과 화면 나누기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "success",
+                "shown": [
+                  "불러오는 중",
+                  "완료"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-block-9",
+          "sourceRange": {
+            "startLine": 9,
+            "endLine": 9
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "비동기 화면 상태에 필요한 동작을 합니다.",
+          "why": "기다리는 중과 결과 화면 나누기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "기다리는 중과 결과 화면 나누기",
+            "answer": "{\"state\":\"success\",\"shown\":[\"불러오는 중\",\"완료\"]}",
+            "explanation": "기다리는 중과 결과 화면 나누기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "success",
+                "shown": [
+                  "불러오는 중",
+                  "완료"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "기다리는 중과 결과 화면 나누기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "show(\"불러오는 중\");\ntry {\n  const value = await load();\n  show(value);\n  return \"success\";\n} catch {\n  show(\"실패\");\n  return \"error\";\n}"
+      ],
+      "exercise": {
+        "id": "recovery-async-ui-states-transfer-a",
+        "lessonId": "recovery-async-ui-states",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-transfer-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "load",
+            "show"
+          ],
+          "async": true,
+          "runProbe": "const shown=[];const state=await submission.solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value));observe({state,shown});"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-async-ui-states-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-transfer-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "기다리는 중과 결과 화면 나누기",
+            "probe": "const shown=[];const state=await submission.solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value));observe({state,shown});",
+            "expected": {
+              "state": "success",
+              "shown": [
+                "불러오는 중",
+                "완료"
+              ]
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "기다리는 중과 결과 화면 나누기",
+        "answer": "{\"state\":\"success\",\"shown\":[\"불러오는 중\",\"완료\"]}",
+        "explanation": "기다리는 중과 결과 화면 나누기",
+        "observation": {
+          "probe": "const shown=[];const state=await submission.solve(()=>Promise.resolve(\"완료\"),value=>shown.push(value));observe({state,shown});",
+          "expected": {
+            "state": "success",
+            "shown": [
+              "불러오는 중",
+              "완료"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "conceptIds": [
+        "async.ui-states"
+      ],
+      "prompt": "요청 실패 때 오류 상태로 바꾸기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 요청 실패 때 오류 상태로 바꾸기 코드를 완성하세요.",
+      "source": "show(\"불러오는 중\");\ntry {\n  show(await load());\n  return \"success\";\n} catch {\n  show(\"불러오지 못했어요\");\n  return \"error\";\n}",
+      "initialSource": "",
+      "referenceSource": "show(\"불러오는 중\");\ntry {\n  show(await load());\n  return \"success\";\n} catch {\n  show(\"불러오지 못했어요\");\n  return \"error\";\n}",
+      "invocation": {
+        "signature": "solve(load, show)",
+        "inputsDescription": "load, show 입력값",
+        "call": "(()=>{const shown=[];return solve(()=>Promise.reject(new Error()),value=>shown.push(value)).then(state=>({state,shown}));})()",
+        "expected": {
+          "state": "error",
+          "shown": [
+            "불러오는 중",
+            "불러오지 못했어요"
+          ]
+        },
+        "observation": {
+          "probe": "const shown=[];const state=await submission.solve(()=>Promise.reject(new Error()),value=>shown.push(value));observe({state,shown});",
+          "expected": {
+            "state": "error",
+            "shown": [
+              "불러오는 중",
+              "불러오지 못했어요"
+            ]
+          }
+        }
+      },
+      "examples": "async function solve(load, show) {\nshow(\"불러오는 중\");\ntry {\n  show(await load());\n  return \"success\";\n} catch {\n  show(\"불러오지 못했어요\");\n  return \"error\";\n}\n}\n(()=>{const shown=[];return solve(()=>Promise.reject(new Error()),value=>shown.push(value)).then(state=>({state,shown}));})() → {\"state\":\"error\",\"shown\":[\"불러오는 중\",\"불러오지 못했어요\"]}",
+      "blocks": [
+        {
+          "blockId": "transfer-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "비동기 화면 상태에 필요한 동작을 합니다.",
+          "why": "요청 실패 때 오류 상태로 바꾸기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "요청 실패 때 오류 상태로 바꾸기",
+            "answer": "{\"state\":\"error\",\"shown\":[\"불러오는 중\",\"불러오지 못했어요\"]}",
+            "explanation": "요청 실패 때 오류 상태로 바꾸기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.reject(new Error()),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "error",
+                "shown": [
+                  "불러오는 중",
+                  "불러오지 못했어요"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "실패할 수 있는 코드 범위를 감쌉니다.",
+          "why": "요청 실패 때 오류 상태로 바꾸기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "요청 실패 때 오류 상태로 바꾸기",
+            "answer": "{\"state\":\"error\",\"shown\":[\"불러오는 중\",\"불러오지 못했어요\"]}",
+            "explanation": "요청 실패 때 오류 상태로 바꾸기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.reject(new Error()),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "error",
+                "shown": [
+                  "불러오는 중",
+                  "불러오지 못했어요"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "요청 실패 때 오류 상태로 바꾸기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "요청 실패 때 오류 상태로 바꾸기",
+            "answer": "{\"state\":\"error\",\"shown\":[\"불러오는 중\",\"불러오지 못했어요\"]}",
+            "explanation": "요청 실패 때 오류 상태로 바꾸기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.reject(new Error()),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "error",
+                "shown": [
+                  "불러오는 중",
+                  "불러오지 못했어요"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "요청 실패 때 오류 상태로 바꾸기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "요청 실패 때 오류 상태로 바꾸기",
+            "answer": "{\"state\":\"error\",\"shown\":[\"불러오는 중\",\"불러오지 못했어요\"]}",
+            "explanation": "요청 실패 때 오류 상태로 바꾸기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.reject(new Error()),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "error",
+                "shown": [
+                  "불러오는 중",
+                  "불러오지 못했어요"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "앞에서 발생한 실패를 받아 처리합니다.",
+          "why": "요청 실패 때 오류 상태로 바꾸기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "요청 실패 때 오류 상태로 바꾸기",
+            "answer": "{\"state\":\"error\",\"shown\":[\"불러오는 중\",\"불러오지 못했어요\"]}",
+            "explanation": "요청 실패 때 오류 상태로 바꾸기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.reject(new Error()),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "error",
+                "shown": [
+                  "불러오는 중",
+                  "불러오지 못했어요"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "비동기 화면 상태에 필요한 동작을 합니다.",
+          "why": "요청 실패 때 오류 상태로 바꾸기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "요청 실패 때 오류 상태로 바꾸기",
+            "answer": "{\"state\":\"error\",\"shown\":[\"불러오는 중\",\"불러오지 못했어요\"]}",
+            "explanation": "요청 실패 때 오류 상태로 바꾸기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.reject(new Error()),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "error",
+                "shown": [
+                  "불러오는 중",
+                  "불러오지 못했어요"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-7",
+          "sourceRange": {
+            "startLine": 7,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "요청 실패 때 오류 상태로 바꾸기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "요청 실패 때 오류 상태로 바꾸기",
+            "answer": "{\"state\":\"error\",\"shown\":[\"불러오는 중\",\"불러오지 못했어요\"]}",
+            "explanation": "요청 실패 때 오류 상태로 바꾸기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.reject(new Error()),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "error",
+                "shown": [
+                  "불러오는 중",
+                  "불러오지 못했어요"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-block-8",
+          "sourceRange": {
+            "startLine": 8,
+            "endLine": 8
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "비동기 화면 상태에 필요한 동작을 합니다.",
+          "why": "요청 실패 때 오류 상태로 바꾸기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "요청 실패 때 오류 상태로 바꾸기",
+            "answer": "{\"state\":\"error\",\"shown\":[\"불러오는 중\",\"불러오지 못했어요\"]}",
+            "explanation": "요청 실패 때 오류 상태로 바꾸기",
+            "observation": {
+              "probe": "const shown=[];const state=await submission.solve(()=>Promise.reject(new Error()),value=>shown.push(value));observe({state,shown});",
+              "expected": {
+                "state": "error",
+                "shown": [
+                  "불러오는 중",
+                  "불러오지 못했어요"
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "요청 실패 때 오류 상태로 바꾸기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "show(\"불러오는 중\");\ntry {\n  show(await load());\n  return \"success\";\n} catch {\n  show(\"불러오지 못했어요\");\n  return \"error\";\n}"
+      ],
+      "exercise": {
+        "id": "recovery-async-ui-states-transfer-b",
+        "lessonId": "recovery-async-ui-states",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-transfer-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "load",
+            "show"
+          ],
+          "async": true,
+          "runProbe": "const shown=[];const state=await submission.solve(()=>Promise.reject(new Error()),value=>shown.push(value));observe({state,shown});"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-async-ui-states-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-transfer-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "요청 실패 때 오류 상태로 바꾸기",
+            "probe": "const shown=[];const state=await submission.solve(()=>Promise.reject(new Error()),value=>shown.push(value));observe({state,shown});",
+            "expected": {
+              "state": "error",
+              "shown": [
+                "불러오는 중",
+                "불러오지 못했어요"
+              ]
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "요청 실패 때 오류 상태로 바꾸기",
+        "answer": "{\"state\":\"error\",\"shown\":[\"불러오는 중\",\"불러오지 못했어요\"]}",
+        "explanation": "요청 실패 때 오류 상태로 바꾸기",
+        "observation": {
+          "probe": "const shown=[];const state=await submission.solve(()=>Promise.reject(new Error()),value=>shown.push(value));observe({state,shown});",
+          "expected": {
+            "state": "error",
+            "shown": [
+              "불러오는 중",
+              "불러오지 못했어요"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "conceptIds": [
+        "async.ui-states"
+      ],
+      "prompt": "복습: 실패와 빈 결과를 구분하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 복습: 실패와 빈 결과를 구분하기 코드를 완성하세요.",
+      "source": "try {\n  const value = await load();\n  return value ?? \"자료 없음\";\n} catch {\n  return \"요청 실패\";\n}",
+      "initialSource": "",
+      "referenceSource": "try {\n  const value = await load();\n  return value ?? \"자료 없음\";\n} catch {\n  return \"요청 실패\";\n}",
+      "invocation": {
+        "signature": "solve(load)",
+        "inputsDescription": "load 입력값",
+        "call": "solve(() => Promise.resolve(null))",
+        "expected": "자료 없음",
+        "observation": {
+          "probe": "observe(await submission.solve(() => Promise.resolve(null)));",
+          "expected": "자료 없음"
+        }
+      },
+      "examples": "async function solve(load) {\ntry {\n  const value = await load();\n  return value ?? \"자료 없음\";\n} catch {\n  return \"요청 실패\";\n}\n}\nsolve(() => Promise.resolve(null)) → \"자료 없음\"",
+      "blocks": [
+        {
+          "blockId": "review-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "실패할 수 있는 코드 범위를 감쌉니다.",
+          "why": "복습: 실패와 빈 결과를 구분하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 실패와 빈 결과를 구분하기",
+            "answer": "\"자료 없음\"",
+            "explanation": "복습: 실패와 빈 결과를 구분하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.resolve(null)));",
+              "expected": "자료 없음"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "복습: 실패와 빈 결과를 구분하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 실패와 빈 결과를 구분하기",
+            "answer": "\"자료 없음\"",
+            "explanation": "복습: 실패와 빈 결과를 구분하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.resolve(null)));",
+              "expected": "자료 없음"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "복습: 실패와 빈 결과를 구분하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 실패와 빈 결과를 구분하기",
+            "answer": "\"자료 없음\"",
+            "explanation": "복습: 실패와 빈 결과를 구분하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.resolve(null)));",
+              "expected": "자료 없음"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "앞에서 발생한 실패를 받아 처리합니다.",
+          "why": "복습: 실패와 빈 결과를 구분하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 실패와 빈 결과를 구분하기",
+            "answer": "\"자료 없음\"",
+            "explanation": "복습: 실패와 빈 결과를 구분하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.resolve(null)));",
+              "expected": "자료 없음"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "복습: 실패와 빈 결과를 구분하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 실패와 빈 결과를 구분하기",
+            "answer": "\"자료 없음\"",
+            "explanation": "복습: 실패와 빈 결과를 구분하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.resolve(null)));",
+              "expected": "자료 없음"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "비동기 화면 상태에 필요한 동작을 합니다.",
+          "why": "복습: 실패와 빈 결과를 구분하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 실패와 빈 결과를 구분하기",
+            "answer": "\"자료 없음\"",
+            "explanation": "복습: 실패와 빈 결과를 구분하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.resolve(null)));",
+              "expected": "자료 없음"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "복습: 실패와 빈 결과를 구분하기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "try {\n  const value = await load();\n  return value ?? \"자료 없음\";\n} catch {\n  return \"요청 실패\";\n}"
+      ],
+      "exercise": {
+        "id": "recovery-async-ui-states-review-a",
+        "lessonId": "recovery-async-ui-states",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-review-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "load"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(() => Promise.resolve(null)));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-async-ui-states-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-review-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "복습: 실패와 빈 결과를 구분하기",
+            "probe": "observe(await submission.solve(() => Promise.resolve(null)));",
+            "expected": "자료 없음"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 실패와 빈 결과를 구분하기",
+        "answer": "\"자료 없음\"",
+        "explanation": "복습: 실패와 빈 결과를 구분하기",
+        "observation": {
+          "probe": "observe(await submission.solve(() => Promise.resolve(null)));",
+          "expected": "자료 없음"
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "conceptIds": [
+        "async.ui-states"
+      ],
+      "prompt": "복습: 오류 이름 대신 사용자 안내 반환하기",
+      "instructions": "예시 호출과 예상 결과를 먼저 보고, 복습: 오류 이름 대신 사용자 안내 반환하기 코드를 완성하세요.",
+      "source": "try {\n  return await load();\n} catch {\n  return \"잠시 후 다시 해 주세요\";\n}",
+      "initialSource": "",
+      "referenceSource": "try {\n  return await load();\n} catch {\n  return \"잠시 후 다시 해 주세요\";\n}",
+      "invocation": {
+        "signature": "solve(load)",
+        "inputsDescription": "load 입력값",
+        "call": "solve(() => Promise.reject(new Error(\"secret detail\")))",
+        "expected": "잠시 후 다시 해 주세요",
+        "observation": {
+          "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"secret detail\"))));",
+          "expected": "잠시 후 다시 해 주세요"
+        }
+      },
+      "examples": "async function solve(load) {\ntry {\n  return await load();\n} catch {\n  return \"잠시 후 다시 해 주세요\";\n}\n}\nsolve(() => Promise.reject(new Error(\"secret detail\"))) → \"잠시 후 다시 해 주세요\"",
+      "blocks": [
+        {
+          "blockId": "review-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "실패할 수 있는 코드 범위를 감쌉니다.",
+          "why": "복습: 오류 이름 대신 사용자 안내 반환하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 오류 이름 대신 사용자 안내 반환하기",
+            "answer": "\"잠시 후 다시 해 주세요\"",
+            "explanation": "복습: 오류 이름 대신 사용자 안내 반환하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"secret detail\"))));",
+              "expected": "잠시 후 다시 해 주세요"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "Promise가 끝날 때까지 기다리고 다음 줄로 갑니다.",
+          "why": "복습: 오류 이름 대신 사용자 안내 반환하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 오류 이름 대신 사용자 안내 반환하기",
+            "answer": "\"잠시 후 다시 해 주세요\"",
+            "explanation": "복습: 오류 이름 대신 사용자 안내 반환하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"secret detail\"))));",
+              "expected": "잠시 후 다시 해 주세요"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "앞에서 발생한 실패를 받아 처리합니다.",
+          "why": "복습: 오류 이름 대신 사용자 안내 반환하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 오류 이름 대신 사용자 안내 반환하기",
+            "answer": "\"잠시 후 다시 해 주세요\"",
+            "explanation": "복습: 오류 이름 대신 사용자 안내 반환하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"secret detail\"))));",
+              "expected": "잠시 후 다시 해 주세요"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "결과를 호출한 곳으로 돌려줍니다.",
+          "why": "복습: 오류 이름 대신 사용자 안내 반환하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 오류 이름 대신 사용자 안내 반환하기",
+            "answer": "\"잠시 후 다시 해 주세요\"",
+            "explanation": "복습: 오류 이름 대신 사용자 안내 반환하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"secret detail\"))));",
+              "expected": "잠시 후 다시 해 주세요"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "async.ui-states"
+          ],
+          "meaning": "비동기 화면 상태에 필요한 동작을 합니다.",
+          "why": "복습: 오류 이름 대신 사용자 안내 반환하기",
+          "misconception": "함수 호출의 결과와 중간 계산은 구분해요.",
+          "prediction": {
+            "input": [],
+            "question": "복습: 오류 이름 대신 사용자 안내 반환하기",
+            "answer": "\"잠시 후 다시 해 주세요\"",
+            "explanation": "복습: 오류 이름 대신 사용자 안내 반환하기",
+            "observation": {
+              "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"secret detail\"))));",
+              "expected": "잠시 후 다시 해 주세요"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "복습: 오류 이름 대신 사용자 안내 반환하기",
+        "입력값이 각 줄을 지나 반환되는 순서를 따라가요.",
+        "try {\n  return await load();\n} catch {\n  return \"잠시 후 다시 해 주세요\";\n}"
+      ],
+      "exercise": {
+        "id": "recovery-async-ui-states-review-b",
+        "lessonId": "recovery-async-ui-states",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-review-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "load"
+          ],
+          "async": true,
+          "runProbe": "observe(await submission.solve(() => Promise.reject(new Error(\"secret detail\"))));"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-async-ui-states-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-async-ui-states-review-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "복습: 오류 이름 대신 사용자 안내 반환하기",
+            "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"secret detail\"))));",
+            "expected": "잠시 후 다시 해 주세요"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return Promise.resolve(null);"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "복습: 오류 이름 대신 사용자 안내 반환하기",
+        "answer": "\"잠시 후 다시 해 주세요\"",
+        "explanation": "복습: 오류 이름 대신 사용자 안내 반환하기",
+        "observation": {
+          "probe": "observe(await submission.solve(() => Promise.reject(new Error(\"secret detail\"))));",
+          "expected": "잠시 후 다시 해 주세요"
+        }
+      }
+    }
+  ]
+}

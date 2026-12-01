@@ -1,0 +1,1363 @@
+{
+  "id": "recovery-typescript-functions",
+  "track": "typescript",
+  "revision": "1",
+  "title": "함수 매개변수와 반환 타입",
+  "conceptIds": [
+    "typescript.functions"
+  ],
+  "prerequisites": [
+    "recovery-cart-summary"
+  ],
+  "officialSource": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+  "stages": [
+    {
+      "id": "stage-1",
+      "kind": "predict",
+      "variantId": "predict-a",
+      "title": "결과 먼저 생각하기"
+    },
+    {
+      "id": "stage-2",
+      "kind": "predict",
+      "variantId": "predict-b",
+      "title": "다른 예로 확인하기"
+    },
+    {
+      "id": "stage-3",
+      "kind": "guided",
+      "variantId": "guided-a",
+      "title": "예제 따라 쓰기"
+    },
+    {
+      "id": "stage-4",
+      "kind": "guided",
+      "variantId": "guided-b",
+      "title": "코드 연결하기"
+    },
+    {
+      "id": "stage-5",
+      "kind": "repair",
+      "variantId": "repair-a",
+      "title": "잘못된 타입 고치기"
+    },
+    {
+      "id": "stage-6",
+      "kind": "repair",
+      "variantId": "repair-b",
+      "title": "다시 고쳐 보기"
+    },
+    {
+      "id": "stage-7",
+      "kind": "independent",
+      "variantId": "independent-a",
+      "title": "새 문제 적용하기"
+    },
+    {
+      "id": "stage-8",
+      "kind": "independent",
+      "variantId": "independent-b",
+      "title": "혼자 다시 써 보기"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "prompt": "숫자를 받아 두 배 반환하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function double(value: number): number {\n  return value * 2;\n}",
+      "initialSource": "",
+      "referenceSource": "function double(value: number): number {\n  return value * 2;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "숫자를 받아 두 배 반환하기",
+        "expected": "number"
+      },
+      "examples": "function double(value: number): number {\n  return value * 2;\n}",
+      "blocks": [
+        {
+          "blockId": "predict-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "숫자를 받아 두 배 반환하기",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "숫자를 받아 두 배 반환하기",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "predict-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "숫자를 받아 두 배 반환하기",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 함수 매개변수와 반환 타입이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function double(value: number): number {\n  return value * 2;\n}"
+      ],
+      "exampleSource": "function double(value: number): number {\n  return value * 2;\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-functions-predict-a",
+        "lessonId": "recovery-typescript-functions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-predict-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function double(value: number): number {\n  return value * 2;\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-functions-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-predict-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "숫자를 받아 두 배 반환하기",
+        "answer": "number",
+        "explanation": "함수 매개변수와 반환 타입 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "prompt": "매개변수와 반환 타입이 있는 화살표 함수",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "const addOne = (value: number): number => value + 1;",
+      "initialSource": "",
+      "referenceSource": "const addOne = (value: number): number => value + 1;",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "매개변수와 반환 타입이 있는 화살표 함수",
+        "expected": "number"
+      },
+      "examples": "const addOne = (value: number): number => value + 1;",
+      "blocks": [
+        {
+          "blockId": "predict-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "매개변수와 반환 타입이 있는 화살표 함수",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 함수 매개변수와 반환 타입이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "const addOne = (value: number): number => value + 1;"
+      ],
+      "exampleSource": "const addOne = (value: number): number => value + 1;",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-functions-predict-b",
+        "lessonId": "recovery-typescript-functions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-predict-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "const addOne = (value: number): number => value + 1;",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-functions-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-predict-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "매개변수와 반환 타입이 있는 화살표 함수",
+        "answer": "number",
+        "explanation": "함수 매개변수와 반환 타입 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "prompt": "선택적으로 받을 매개변수",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function greet(name: string, title?: string): string {\n  return title ? `${title} ${name}` : name;\n}",
+      "initialSource": "",
+      "referenceSource": "function greet(name: string, title?: string): string {\n  return title ? `${title} ${name}` : name;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "선택적으로 받을 매개변수",
+        "expected": "string"
+      },
+      "examples": "function greet(name: string, title?: string): string {\n  return title ? `${title} ${name}` : name;\n}",
+      "blocks": [
+        {
+          "blockId": "guided-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택적으로 받을 매개변수",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택적으로 받을 매개변수",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "선택적으로 받을 매개변수",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 함수 매개변수와 반환 타입이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function greet(name: string, title?: string): string {\n  return title ? `${title} ${name}` : name;\n}"
+      ],
+      "exampleSource": "function greet(name: string, title?: string): string {\n  return title ? `${title} ${name}` : name;\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-functions-guided-a",
+        "lessonId": "recovery-typescript-functions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-guided-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function greet(name: string, title?: string): string {\n  return title ? `${title} ${name}` : name;\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-functions-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-guided-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "선택적으로 받을 매개변수",
+        "answer": "string",
+        "explanation": "함수 매개변수와 반환 타입 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "prompt": "기본값이 있는 매개변수",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function greet(name: string, greeting = \"안녕\"): string {\n  return `${greeting}, ${name}`;\n}",
+      "initialSource": "",
+      "referenceSource": "function greet(name: string, greeting = \"안녕\"): string {\n  return `${greeting}, ${name}`;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "기본값이 있는 매개변수",
+        "expected": "string"
+      },
+      "examples": "function greet(name: string, greeting = \"안녕\"): string {\n  return `${greeting}, ${name}`;\n}",
+      "blocks": [
+        {
+          "blockId": "guided-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "기본값이 있는 매개변수",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "기본값이 있는 매개변수",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "guided-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "기본값이 있는 매개변수",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 함수 매개변수와 반환 타입이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function greet(name: string, greeting = \"안녕\"): string {\n  return `${greeting}, ${name}`;\n}"
+      ],
+      "exampleSource": "function greet(name: string, greeting = \"안녕\"): string {\n  return `${greeting}, ${name}`;\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-functions-guided-b",
+        "lessonId": "recovery-typescript-functions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-guided-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function greet(name: string, greeting = \"안녕\"): string {\n  return `${greeting}, ${name}`;\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-functions-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-guided-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "기본값이 있는 매개변수",
+        "answer": "string",
+        "explanation": "함수 매개변수와 반환 타입 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "prompt": "결과를 돌려주지 않는 함수",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function logMessage(message: string): void {\n  console.log(message);\n}",
+      "initialSource": "function logMessage(message: string): void {\n  console.log(message);\n}",
+      "referenceSource": "function logMessage(message: string): void {\n  console.log(message);\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "결과를 돌려주지 않는 함수",
+        "expected": "void"
+      },
+      "examples": "function logMessage(message: string): void {\n  console.log(message);\n}",
+      "blocks": [
+        {
+          "blockId": "repair-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "결과를 돌려주지 않는 함수",
+            "answer": "void",
+            "explanation": "void처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "앞에서 정한 타입 규칙에 맞는 값을 사용합니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "결과를 돌려주지 않는 함수",
+            "answer": "void",
+            "explanation": "void처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "결과를 돌려주지 않는 함수",
+            "answer": "void",
+            "explanation": "void처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 함수 매개변수와 반환 타입이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function logMessage(message: string): void {\n  console.log(message);\n}"
+      ],
+      "exampleSource": "function logMessage(message: string): void {\n  console.log(message);\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-functions-repair-a",
+        "lessonId": "recovery-typescript-functions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-repair-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function logMessage(message: string): void {\n  console.log(message);\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        },
+        "editable": {
+          "initialBody": "function logMessage(message: string): void {\n  console.log(message);\n}"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-functions-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-repair-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "function logMessage(message: string): void {\n  console.log(message);\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "결과를 돌려주지 않는 함수",
+        "answer": "void",
+        "explanation": "함수 매개변수와 반환 타입 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "prompt": "문자열을 받아 글자 수 반환하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function countLetters(text: string): number {\n  return text.length;\n}",
+      "initialSource": "function countLetters(text: string): any {\n  return text.length;\n}",
+      "referenceSource": "function countLetters(text: string): number {\n  return text.length;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "문자열을 받아 글자 수 반환하기",
+        "expected": "number"
+      },
+      "examples": "function countLetters(text: string): number {\n  return text.length;\n}",
+      "blocks": [
+        {
+          "blockId": "repair-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "문자열을 받아 글자 수 반환하기",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "문자열을 받아 글자 수 반환하기",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "문자열을 받아 글자 수 반환하기",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 함수 매개변수와 반환 타입이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function countLetters(text: string): number {\n  return text.length;\n}"
+      ],
+      "exampleSource": "function countLetters(text: string): number {\n  return text.length;\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-functions-repair-b",
+        "lessonId": "recovery-typescript-functions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-repair-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function countLetters(text: string): number {\n  return text.length;\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        },
+        "editable": {
+          "initialBody": "function countLetters(text: string): any {\n  return text.length;\n}"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-functions-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-repair-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "function countLetters(text: string): any {\n  return text.length;\n}"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "문자열을 받아 글자 수 반환하기",
+        "answer": "number",
+        "explanation": "함수 매개변수와 반환 타입 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "independent-a",
+      "kind": "independent",
+      "prompt": "숫자 여러 개를 받는 나머지 매개변수",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function sum(...values: number[]): number {\n  return values.reduce((total, value) => total + value, 0);\n}",
+      "initialSource": "",
+      "referenceSource": "function sum(...values: number[]): number {\n  return values.reduce((total, value) => total + value, 0);\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "숫자 여러 개를 받는 나머지 매개변수",
+        "expected": "number"
+      },
+      "examples": "function sum(...values: number[]): number {\n  return values.reduce((total, value) => total + value, 0);\n}",
+      "blocks": [
+        {
+          "blockId": "independent-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "숫자 여러 개를 받는 나머지 매개변수",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "숫자 여러 개를 받는 나머지 매개변수",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "숫자 여러 개를 받는 나머지 매개변수",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 함수 매개변수와 반환 타입이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function sum(...values: number[]): number {\n  return values.reduce((total, value) => total + value, 0);\n}"
+      ],
+      "exampleSource": "function sum(...values: number[]): number {\n  return values.reduce((total, value) => total + value, 0);\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-functions-independent-a",
+        "lessonId": "recovery-typescript-functions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-independent-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function sum(...values: number[]): number {\n  return values.reduce((total, value) => total + value, 0);\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-functions-independent-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-independent-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "숫자 여러 개를 받는 나머지 매개변수",
+        "answer": "number",
+        "explanation": "함수 매개변수와 반환 타입 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "independent-b",
+      "kind": "independent",
+      "prompt": "콜백 함수의 모양 적기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function transform(value: string, convert: (text: string) => string): string {\n  return convert(value);\n}",
+      "initialSource": "",
+      "referenceSource": "function transform(value: string, convert: (text: string) => string): string {\n  return convert(value);\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "콜백 함수의 모양 적기",
+        "expected": "string"
+      },
+      "examples": "function transform(value: string, convert: (text: string) => string): string {\n  return convert(value);\n}",
+      "blocks": [
+        {
+          "blockId": "independent-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "콜백 함수의 모양 적기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "콜백 함수의 모양 적기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "콜백 함수의 모양 적기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 함수 매개변수와 반환 타입이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function transform(value: string, convert: (text: string) => string): string {\n  return convert(value);\n}"
+      ],
+      "exampleSource": "function transform(value: string, convert: (text: string) => string): string {\n  return convert(value);\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-functions-independent-b",
+        "lessonId": "recovery-typescript-functions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-independent-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function transform(value: string, convert: (text: string) => string): string {\n  return convert(value);\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-functions-independent-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-independent-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "콜백 함수의 모양 적기",
+        "answer": "string",
+        "explanation": "함수 매개변수와 반환 타입 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "prompt": "조건에 따라 숫자나 문자열 반환하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function label(value: number): string | number {\n  return value > 0 ? value : \"없음\";\n}",
+      "initialSource": "",
+      "referenceSource": "function label(value: number): string | number {\n  return value > 0 ? value : \"없음\";\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "조건에 따라 숫자나 문자열 반환하기",
+        "expected": "string | number"
+      },
+      "examples": "function label(value: number): string | number {\n  return value > 0 ? value : \"없음\";\n}",
+      "blocks": [
+        {
+          "blockId": "review-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "조건에 따라 숫자나 문자열 반환하기",
+            "answer": "string | number",
+            "explanation": "string | number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "조건에 따라 숫자나 문자열 반환하기",
+            "answer": "string | number",
+            "explanation": "string | number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-a-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "조건에 따라 숫자나 문자열 반환하기",
+            "answer": "string | number",
+            "explanation": "string | number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 함수 매개변수와 반환 타입이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function label(value: number): string | number {\n  return value > 0 ? value : \"없음\";\n}"
+      ],
+      "exampleSource": "function label(value: number): string | number {\n  return value > 0 ? value : \"없음\";\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-functions-review-a",
+        "lessonId": "recovery-typescript-functions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-review-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function label(value: number): string | number {\n  return value > 0 ? value : \"없음\";\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-functions-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-review-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "조건에 따라 숫자나 문자열 반환하기",
+        "answer": "string | number",
+        "explanation": "함수 매개변수와 반환 타입 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "prompt": "매개변수 객체의 필요한 속성 표시하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "function showName(user: { name: string }): string {\n  return user.name;\n}",
+      "initialSource": "",
+      "referenceSource": "function showName(user: { name: string }): string {\n  return user.name;\n}",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "매개변수 객체의 필요한 속성 표시하기",
+        "expected": "string"
+      },
+      "examples": "function showName(user: { name: string }): string {\n  return user.name;\n}",
+      "blocks": [
+        {
+          "blockId": "review-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수 이름을 만들고, 입력값의 타입과 실행할 내용을 적습니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "매개변수 객체의 필요한 속성 표시하기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "함수의 결과 또는 화면에 표시할 JSX를 돌려줍니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "매개변수 객체의 필요한 속성 표시하기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "review-b-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "typescript.functions"
+          ],
+          "meaning": "앞에서 연 함수나 JSX 요소를 마칩니다.",
+          "why": "함수 매개변수와 반환 타입에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "매개변수 객체의 필요한 속성 표시하기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 함수 매개변수와 반환 타입이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "function showName(user: { name: string }): string {\n  return user.name;\n}"
+      ],
+      "exampleSource": "function showName(user: { name: string }): string {\n  return user.name;\n}",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-functions-review-b",
+        "lessonId": "recovery-typescript-functions",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-review-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "function showName(user: { name: string }): string {\n  return user.name;\n}",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-functions-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-functions-review-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "매개변수 객체의 필요한 속성 표시하기",
+        "answer": "string",
+        "explanation": "함수 매개변수와 반환 타입 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    }
+  ]
+}

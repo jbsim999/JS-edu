@@ -1,0 +1,2494 @@
+{
+  "id": "recovery-cart-summary",
+  "revision": "1",
+  "title": "장바구니 데이터 다루기",
+  "conceptIds": [
+    "cart.aggregate"
+  ],
+  "prerequisites": [
+    "recovery-callbacks-and-collections"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b",
+    "review-c"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "conceptIds": [
+        "cart.aggregate"
+      ],
+      "prompt": "상품 금액과 수량",
+      "source": "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity;\n}\nreturn total;",
+      "initialSource": "",
+      "referenceSource": "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity;\n}\nreturn total;",
+      "invocation": {
+        "signature": "solve(cart)",
+        "inputsDescription": "cart: name은 문자열, price와 quantity는 0 이상 숫자인 상품 객체 배열",
+        "call": "solve([{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}])",
+        "expected": 1100,
+        "observation": {
+          "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+          "expected": {
+            "result": 1100,
+            "after": [
+              {
+                "name": "pen",
+                "price": 300,
+                "quantity": 2
+              },
+              {
+                "name": "cup",
+                "price": 500,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        "afterCall": {
+          "after": [
+            {
+              "name": "pen",
+              "price": 300,
+              "quantity": 2
+            },
+            {
+              "name": "cup",
+              "price": 500,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "examples": "solve([{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]) → 1100",
+      "blocks": [
+        {
+          "blockId": "predict-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "펜은 600, 컵은 500이므로 전체 상품 금액은 1100이에요.",
+          "why": "상품 줄마다 가격과 수량을 먼저 곱한 다음 주문 전체 금액을 더해요.",
+          "misconception": "배열 길이 2는 물건 수나 상품 금액이 아니에요. 어떤 숫자를 구하는지 먼저 정해야 해요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            ],
+            "question": "펜 300원 2개와 컵 500원 1개의 총 상품 금액은?",
+            "answer": {
+              "result": 1100,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            },
+            "explanation": "펜은 600, 컵은 500이므로 전체 상품 금액은 1100이에요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": 1100,
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 300,
+                    "quantity": 2
+                  },
+                  {
+                    "name": "cup",
+                    "price": 500,
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "상품 줄마다 가격과 수량을 먼저 곱한 다음 주문 전체 금액을 더해요.",
+        "코드 모양을 한 부분만 살펴봐요: total = total + item.price * item.quantity;",
+        "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity;\n}\nreturn total;"
+      ],
+      "exercise": {
+        "id": "recovery-cart-summary-predict-a",
+        "lessonId": "recovery-cart-summary",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-predict-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "cart"
+          ],
+          "async": false,
+          "runProbe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(cart) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-cart-summary-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-predict-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "펜은 600, 컵은 500이므로 전체 상품 금액은 1100이에요.",
+            "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": 1100,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return cart.length;"
+      ],
+      "alternativeSources": [
+        "let amount=0;for(const row of cart)amount+=row.quantity*row.price;return amount;"
+      ],
+      "prediction": {
+        "question": "펜 300원 2개와 컵 500원 1개의 총 상품 금액은?",
+        "answer": "1100",
+        "explanation": "펜은 600, 컵은 500이므로 전체 상품 금액은 1100이에요.",
+        "observation": {
+          "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+          "expected": {
+            "result": 1100,
+            "after": [
+              {
+                "name": "pen",
+                "price": 300,
+                "quantity": 2
+              },
+              {
+                "name": "cup",
+                "price": 500,
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "conceptIds": [
+        "cart.aggregate"
+      ],
+      "prompt": "장바구니 요약 값",
+      "source": "let quantity = 0;\nfor (const item of cart) {\n  quantity = quantity + item.quantity;\n}\nreturn { lines: cart.length, quantity: quantity };",
+      "initialSource": "",
+      "referenceSource": "let quantity = 0;\nfor (const item of cart) {\n  quantity = quantity + item.quantity;\n}\nreturn { lines: cart.length, quantity: quantity };",
+      "invocation": {
+        "signature": "solve(cart)",
+        "inputsDescription": "cart: name은 문자열, price와 quantity는 0 이상 숫자인 상품 객체 배열",
+        "call": "solve([{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}])",
+        "expected": {
+          "lines": 2,
+          "quantity": 3
+        },
+        "observation": {
+          "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+          "expected": {
+            "result": {
+              "lines": 2,
+              "quantity": 3
+            },
+            "after": [
+              {
+                "name": "pen",
+                "price": 300,
+                "quantity": 2
+              },
+              {
+                "name": "cup",
+                "price": 500,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        "afterCall": {
+          "after": [
+            {
+              "name": "pen",
+              "price": 300,
+              "quantity": 2
+            },
+            {
+              "name": "cup",
+              "price": 500,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "examples": "solve([{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]) → {\"lines\":2,\"quantity\":3}",
+      "blocks": [
+        {
+          "blockId": "predict-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "lines는 상품 줄 2개이고 quantity는 실제 물건 수 3개예요.",
+          "why": "한 가지 이름으로 뭉개지 않고 서로 다른 요약 값을 별도 속성으로 반환해요.",
+          "misconception": "같은 장바구니라도 cart.length와 quantity 합은 다를 수 있어요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            ],
+            "question": "solve의 반환 객체에서 lines와 quantity는 각각 얼마일까요? JSON 객체로 답해요.",
+            "answer": {
+              "result": {
+                "lines": 2,
+                "quantity": 3
+              },
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            },
+            "explanation": "lines는 상품 줄 2개이고 quantity는 실제 물건 수 3개예요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": {
+                  "lines": 2,
+                  "quantity": 3
+                },
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 300,
+                    "quantity": 2
+                  },
+                  {
+                    "name": "cup",
+                    "price": 500,
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "한 가지 이름으로 뭉개지 않고 서로 다른 요약 값을 별도 속성으로 반환해요.",
+        "코드 모양을 한 부분만 살펴봐요: quantity = quantity + item.quantity;",
+        "let quantity = 0;\nfor (const item of cart) {\n  quantity = quantity + item.quantity;\n}\nreturn { lines: cart.length, quantity: quantity };"
+      ],
+      "exercise": {
+        "id": "recovery-cart-summary-predict-b",
+        "lessonId": "recovery-cart-summary",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-predict-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "cart"
+          ],
+          "async": false,
+          "runProbe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(cart) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-cart-summary-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-predict-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "lines는 상품 줄 2개이고 quantity는 실제 물건 수 3개예요.",
+            "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": {
+                "lines": 2,
+                "quantity": 3
+              },
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return {lines:cart.length,quantity:cart.length};"
+      ],
+      "alternativeSources": [
+        "let count=0;for(const row of cart)count+=row.quantity;return {quantity:count,lines:cart.length};"
+      ],
+      "prediction": {
+        "question": "solve의 반환 객체에서 lines와 quantity는 각각 얼마일까요? JSON 객체로 답해요.",
+        "answer": "{\"lines\":2,\"quantity\":3}",
+        "explanation": "lines는 상품 줄 2개이고 quantity는 실제 물건 수 3개예요.",
+        "observation": {
+          "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+          "expected": {
+            "result": {
+              "lines": 2,
+              "quantity": 3
+            },
+            "after": [
+              {
+                "name": "pen",
+                "price": 300,
+                "quantity": 2
+              },
+              {
+                "name": "cup",
+                "price": 500,
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "conceptIds": [
+        "cart.aggregate"
+      ],
+      "prompt": "장바구니의 물건 수 quantity와 전체 금액 total을 객체로 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "let quantity = 0;\nlet total = 0;\nfor (const item of cart) {\n  quantity = quantity + item.quantity;\n  total = total + item.price * item.quantity;\n}\nreturn { quantity: quantity, total: total };",
+      "invocation": {
+        "signature": "solve(cart)",
+        "inputsDescription": "cart: name은 문자열, price와 quantity는 0 이상 숫자인 상품 객체 배열",
+        "call": "solve([{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}])",
+        "expected": {
+          "quantity": 3,
+          "total": 1100
+        },
+        "observation": {
+          "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+          "expected": {
+            "result": {
+              "quantity": 3,
+              "total": 1100
+            },
+            "after": [
+              {
+                "name": "pen",
+                "price": 300,
+                "quantity": 2
+              },
+              {
+                "name": "cup",
+                "price": 500,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        "afterCall": {
+          "after": [
+            {
+              "name": "pen",
+              "price": 300,
+              "quantity": 2
+            },
+            {
+              "name": "cup",
+              "price": 500,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "examples": "solve([{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]) → {\"quantity\":3,\"total\":1100}\nsolve([]) → {\"quantity\":0,\"total\":0}",
+      "blocks": [
+        {
+          "blockId": "guided-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "물건 개수를 모을 quantity를 0으로 시작해요.",
+          "why": "빈 장바구니에서 물건 수 0을 반환하도록 시작해요.",
+          "misconception": "quantity는 상품 줄의 개수가 아니라 모든 상품의 수량을 더할 이름이에요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}])을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": {
+                "quantity": 3,
+                "total": 1100
+              },
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            },
+            "explanation": "같은 상품을 한 번 읽으면서 수량 합과 금액 합을 따로 누적해요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": {
+                  "quantity": 3,
+                  "total": 1100
+                },
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 300,
+                    "quantity": 2
+                  },
+                  {
+                    "name": "cup",
+                    "price": 500,
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "가격 합계를 모을 total을 별도로 0으로 시작해요.",
+          "why": "수량 합과 섞이지 않게 금액을 별도 이름에 모아요.",
+          "misconception": "물건 수와 금액을 하나의 누적값에 더하면 결과의 단위를 구분할 수 없어요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}])을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": {
+                "quantity": 3,
+                "total": 1100
+              },
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            },
+            "explanation": "같은 상품을 한 번 읽으면서 수량 합과 금액 합을 따로 누적해요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": {
+                  "quantity": 3,
+                  "total": 1100
+                },
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 300,
+                    "quantity": 2
+                  },
+                  {
+                    "name": "cup",
+                    "price": 500,
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "장바구니에서 상품 객체 하나씩 읽어요.",
+          "why": "한 상품의 이름·가격·수량을 함께 읽기 위해 객체를 하나씩 꺼내요.",
+          "misconception": "cart 전체의 price를 읽는 것이 아니라 이번 item의 price를 읽어요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}])을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": {
+                "quantity": 3,
+                "total": 1100
+              },
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            },
+            "explanation": "같은 상품을 한 번 읽으면서 수량 합과 금액 합을 따로 누적해요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": {
+                  "quantity": 3,
+                  "total": 1100
+                },
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 300,
+                    "quantity": 2
+                  },
+                  {
+                    "name": "cup",
+                    "price": 500,
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "이번 상품의 수량을 물건 개수 합계에 더해요.",
+          "why": "이번 상품을 몇 개 샀는지 전체 물건 수에 반영해요.",
+          "misconception": "한 줄마다 1만 더하면 물건 수 대신 상품 종류 수를 세게 돼요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}])을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": {
+                "quantity": 3,
+                "total": 1100
+              },
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            },
+            "explanation": "같은 상품을 한 번 읽으면서 수량 합과 금액 합을 따로 누적해요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": {
+                  "quantity": 3,
+                  "total": 1100
+                },
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 300,
+                    "quantity": 2
+                  },
+                  {
+                    "name": "cup",
+                    "price": 500,
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-5",
+          "sourceRange": {
+            "startLine": 5,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "이번 상품의 가격 곱하기 수량을 금액 합계에 더해요.",
+          "why": "이번 상품의 수량만큼 생기는 금액을 주문 전체에 반영해요.",
+          "misconception": "가격만 한 번 더하면 여러 개 담은 상품의 금액을 덜 계산해요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}])을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": {
+                "quantity": 3,
+                "total": 1100
+              },
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            },
+            "explanation": "같은 상품을 한 번 읽으면서 수량 합과 금액 합을 따로 누적해요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": {
+                  "quantity": 3,
+                  "total": 1100
+                },
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 300,
+                    "quantity": 2
+                  },
+                  {
+                    "name": "cup",
+                    "price": 500,
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-6",
+          "sourceRange": {
+            "startLine": 6,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "상품 하나의 처리를 마쳐요.",
+          "why": "같은 상품의 수량·금액 계산을 마치고 다음 상품으로 가요.",
+          "misconception": "여기서 return하면 뒤 상품의 수량과 금액을 반영하지 못해요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}])을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": {
+                "quantity": 3,
+                "total": 1100
+              },
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            },
+            "explanation": "같은 상품을 한 번 읽으면서 수량 합과 금액 합을 따로 누적해요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": {
+                  "quantity": 3,
+                  "total": 1100
+                },
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 300,
+                    "quantity": 2
+                  },
+                  {
+                    "name": "cup",
+                    "price": 500,
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-7",
+          "sourceRange": {
+            "startLine": 7,
+            "endLine": 7
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "두 합계를 quantity와 total이라는 이름의 속성으로 묶어 반환해요.",
+          "why": "두 결과가 어느 값인지 속성 이름을 붙여 함께 돌려줘요.",
+          "misconception": "quantity: quantity에서 왼쪽은 결과 객체의 속성 이름이고 오른쪽은 모아 둔 숫자를 읽는 이름이에요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}])을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": {
+                "quantity": 3,
+                "total": 1100
+              },
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            },
+            "explanation": "같은 상품을 한 번 읽으면서 수량 합과 금액 합을 따로 누적해요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": {
+                  "quantity": 3,
+                  "total": 1100
+                },
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 300,
+                    "quantity": 2
+                  },
+                  {
+                    "name": "cup",
+                    "price": 500,
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "두 요약 결과가 모두 필요하므로 독립된 이름으로 모은 뒤 객체로 묶어 반환해요.",
+        "코드 모양을 한 부분만 살펴봐요: quantity = quantity + item.quantity;",
+        "let quantity = 0;\nlet total = 0;\nfor (const item of cart) {\n  quantity = quantity + item.quantity;\n  total = total + item.price * item.quantity;\n}\nreturn { quantity: quantity, total: total };"
+      ],
+      "exercise": {
+        "id": "recovery-cart-summary-guided-a",
+        "lessonId": "recovery-cart-summary",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-guided-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "cart"
+          ],
+          "async": false,
+          "runProbe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(cart) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-cart-summary-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-guided-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "같은 상품을 한 번 읽으면서 수량 합과 금액 합을 따로 누적해요.",
+            "probe": "const input=[{\"name\":\"pen\",\"price\":300,\"quantity\":2},{\"name\":\"cup\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": {
+                "quantity": 3,
+                "total": 1100
+              },
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 300,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "같은 상품을 한 번 읽으면서 수량 합과 금액 합을 따로 누적해요.",
+            "probe": "const input=[]; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": {
+                "quantity": 0,
+                "total": 0
+              },
+              "after": []
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "let quantity=0;let total=0;for(const item of cart){quantity+=1;total+=item.price;}return {quantity,total};"
+      ],
+      "alternativeSources": [
+        "let quantity=0,total=0;for(const row of cart){quantity+=row.quantity;total+=row.quantity*row.price;}return {total:total,quantity:quantity};"
+      ]
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "conceptIds": [
+        "cart.aggregate"
+      ],
+      "prompt": "수량이 2 이상인 상품도 정확한 금액이 되도록 금액 계산을 고치세요.",
+      "source": "let total = 0;\nfor (const item of cart) {\n  total = total + item.price;\n}\nreturn total;",
+      "initialSource": "let total = 0;\nfor (const item of cart) {\n  total = total + item.price;\n}\nreturn total;",
+      "referenceSource": "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity;\n}\nreturn total;",
+      "invocation": {
+        "signature": "solve(cart)",
+        "inputsDescription": "cart: name은 문자열, price와 quantity는 0 이상 숫자인 상품 객체 배열",
+        "call": "solve([{\"name\":\"pen\",\"price\":200,\"quantity\":3}])",
+        "expected": 600,
+        "observation": {
+          "probe": "const input=[{\"name\":\"pen\",\"price\":200,\"quantity\":3}]; const result=submission.solve(input); observe({result,after:input});",
+          "expected": {
+            "result": 600,
+            "after": [
+              {
+                "name": "pen",
+                "price": 200,
+                "quantity": 3
+              }
+            ]
+          }
+        },
+        "afterCall": {
+          "after": [
+            {
+              "name": "pen",
+              "price": 200,
+              "quantity": 3
+            }
+          ]
+        }
+      },
+      "examples": "solve([{\"name\":\"pen\",\"price\":200,\"quantity\":3}]) → 600\nsolve([]) → 0",
+      "blocks": [
+        {
+          "blockId": "repair-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "상품 가격에 수량을 곱한 한 줄 금액을 total에 더해요.",
+          "why": "같은 상품을 여러 개 담으면 그 개수만큼 비용이 생겨요.",
+          "misconception": "price만 더하면 수량이 몇 개여도 한 개 가격만 계산해요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 200,
+                  "quantity": 3
+                }
+              ]
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":200,\"quantity\":3}])을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": 600,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 200,
+                  "quantity": 3
+                }
+              ]
+            },
+            "explanation": "상품 가격에 수량을 곱한 한 줄 금액을 total에 더해요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":200,\"quantity\":3}]; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": 600,
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 200,
+                    "quantity": 3
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "같은 상품을 여러 개 담으면 그 개수만큼 비용이 생겨요.",
+        "코드 모양을 한 부분만 살펴봐요: total = total + item.price * item.quantity;",
+        "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity;\n}\nreturn total;"
+      ],
+      "exercise": {
+        "id": "recovery-cart-summary-repair-a",
+        "lessonId": "recovery-cart-summary",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-repair-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "cart"
+          ],
+          "async": false,
+          "runProbe": "const input=[{\"name\":\"pen\",\"price\":200,\"quantity\":3}]; const result=submission.solve(input); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(cart) {\n",
+          "suffix": "\n}\n",
+          "initialBody": "let total = 0;\nfor (const item of cart) {\n  total = total + item.price;\n}\nreturn total;"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-cart-summary-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-repair-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "상품 가격에 수량을 곱한 한 줄 금액을 total에 더해요.",
+            "probe": "const input=[{\"name\":\"pen\",\"price\":200,\"quantity\":3}]; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": 600,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 200,
+                  "quantity": 3
+                }
+              ]
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "상품 가격에 수량을 곱한 한 줄 금액을 total에 더해요.",
+            "probe": "const input=[]; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": 0,
+              "after": []
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "let t=0;for(const item of cart)t+=item.price;return t;"
+      ],
+      "alternativeSources": [
+        "let sum=0;for(const item of cart){const cost=item.quantity*item.price;sum+=cost;}return sum;"
+      ]
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "conceptIds": [
+        "cart.aggregate"
+      ],
+      "prompt": "배송비가 상품마다 붙지 않도록 고쳐 주문 전체에 한 번만 더하세요.",
+      "source": "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity + fee;\n}\nreturn total;",
+      "initialSource": "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity + fee;\n}\nreturn total;",
+      "referenceSource": "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity;\n}\nreturn total + fee;",
+      "invocation": {
+        "signature": "solve(cart, fee)",
+        "inputsDescription": "cart: name은 문자열, price와 quantity는 0 이상 숫자인 상품 객체 배열 · fee: 배송비 숫자",
+        "call": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":1},{\"name\":\"cup\",\"price\":200,\"quantity\":1}], 30)",
+        "expected": 330,
+        "observation": {
+          "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":1},{\"name\":\"cup\",\"price\":200,\"quantity\":1}]; const result=submission.solve(input, 30); observe({result,after:input});",
+          "expected": {
+            "result": 330,
+            "after": [
+              {
+                "name": "pen",
+                "price": 100,
+                "quantity": 1
+              },
+              {
+                "name": "cup",
+                "price": 200,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        "afterCall": {
+          "after": [
+            {
+              "name": "pen",
+              "price": 100,
+              "quantity": 1
+            },
+            {
+              "name": "cup",
+              "price": 200,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "examples": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":1},{\"name\":\"cup\",\"price\":200,\"quantity\":1}], 30) → 330\nsolve([], 30) → 30",
+      "blocks": [
+        {
+          "blockId": "repair-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "반복에서는 상품 금액만 모으고 마지막에 배송비를 한 번 더해요.",
+          "why": "배송비의 적용 단위가 상품 하나가 아니라 주문 전체라는 요구를 코드 위치로 옮겨요.",
+          "misconception": "반복 안에서 fee를 더하면 상품 줄 수만큼 배송비가 중복돼요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 1
+                },
+                {
+                  "name": "cup",
+                  "price": 200,
+                  "quantity": 1
+                }
+              ],
+              30
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":1},{\"name\":\"cup\",\"price\":200,\"quantity\":1}], 30)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": 330,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 1
+                },
+                {
+                  "name": "cup",
+                  "price": 200,
+                  "quantity": 1
+                }
+              ]
+            },
+            "explanation": "반복에서는 상품 금액만 모으고 마지막에 배송비를 한 번 더해요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":1},{\"name\":\"cup\",\"price\":200,\"quantity\":1}]; const result=submission.solve(input, 30); observe({result,after:input});",
+              "expected": {
+                "result": 330,
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 100,
+                    "quantity": 1
+                  },
+                  {
+                    "name": "cup",
+                    "price": 200,
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "배송비의 적용 단위가 상품 하나가 아니라 주문 전체라는 요구를 코드 위치로 옮겨요.",
+        "코드 모양을 한 부분만 살펴봐요: total = total + item.price * item.quantity;",
+        "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity;\n}\nreturn total + fee;"
+      ],
+      "exercise": {
+        "id": "recovery-cart-summary-repair-b",
+        "lessonId": "recovery-cart-summary",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-repair-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "cart",
+            "fee"
+          ],
+          "async": false,
+          "runProbe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":1},{\"name\":\"cup\",\"price\":200,\"quantity\":1}]; const result=submission.solve(input, 30); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(cart, fee) {\n",
+          "suffix": "\n}\n",
+          "initialBody": "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity + fee;\n}\nreturn total;"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-cart-summary-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-repair-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "반복에서는 상품 금액만 모으고 마지막에 배송비를 한 번 더해요.",
+            "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":1},{\"name\":\"cup\",\"price\":200,\"quantity\":1}]; const result=submission.solve(input, 30); observe({result,after:input});",
+            "expected": {
+              "result": 330,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 1
+                },
+                {
+                  "name": "cup",
+                  "price": 200,
+                  "quantity": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "반복에서는 상품 금액만 모으고 마지막에 배송비를 한 번 더해요.",
+            "probe": "const input=[]; const result=submission.solve(input, 30); observe({result,after:input});",
+            "expected": {
+              "result": 30,
+              "after": []
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "let total=0;for(const item of cart)total+=item.price*item.quantity+fee;return total;"
+      ],
+      "alternativeSources": [
+        "let total=fee;for(const item of cart)total+=item.quantity*item.price;return total;"
+      ]
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "conceptIds": [
+        "cart.aggregate"
+      ],
+      "prompt": "상품 금액 합계가 limit 이상이면 배송비 없이, 미만이면 fee를 한 번 더한 결제 금액을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity;\n}\nif (total >= limit) return total;\nreturn total + fee;",
+      "invocation": {
+        "signature": "solve(cart, limit, fee)",
+        "inputsDescription": "cart: name은 문자열, price와 quantity는 0 이상 숫자인 상품 객체 배열 · limit: 무료 배송 기준 상품 금액 · fee: 기준 미만일 때 붙는 배송비 숫자",
+        "call": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":2}], 200, 30)",
+        "expected": 200,
+        "observation": {
+          "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2}]; const result=submission.solve(input, 200, 30); observe({result,after:input});",
+          "expected": {
+            "result": 200,
+            "after": [
+              {
+                "name": "pen",
+                "price": 100,
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        "afterCall": {
+          "after": [
+            {
+              "name": "pen",
+              "price": 100,
+              "quantity": 2
+            }
+          ]
+        }
+      },
+      "examples": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":2}], 200, 30) → 200\nsolve([{\"name\":\"pen\",\"price\":100,\"quantity\":1}], 200, 30) → 130",
+      "blocks": [
+        {
+          "blockId": "transfer-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 6
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "전체 상품 금액을 먼저 구한 뒤 주문 한 번에 대한 배송 조건을 판단해요.",
+          "why": "무료 배송 경계는 상품 하나의 가격이 아니라 주문 전체 상품 금액에 적용돼요.",
+          "misconception": "total이 limit와 같을 때도 무료예요. >만 쓰면 정확히 기준인 주문에 배송비가 붙어요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 2
+                }
+              ],
+              200,
+              30
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":2}], 200, 30)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": 200,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 2
+                }
+              ]
+            },
+            "explanation": "전체 상품 금액을 먼저 구한 뒤 주문 한 번에 대한 배송 조건을 판단해요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2}]; const result=submission.solve(input, 200, 30); observe({result,after:input});",
+              "expected": {
+                "result": 200,
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 100,
+                    "quantity": 2
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "무료 배송 경계는 상품 하나의 가격이 아니라 주문 전체 상품 금액에 적용돼요.",
+        "코드 모양을 한 부분만 살펴봐요: total = total + item.price * item.quantity;",
+        "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity;\n}\nif (total >= limit) return total;\nreturn total + fee;"
+      ],
+      "exercise": {
+        "id": "recovery-cart-summary-transfer-a",
+        "lessonId": "recovery-cart-summary",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-transfer-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "cart",
+            "limit",
+            "fee"
+          ],
+          "async": false,
+          "runProbe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2}]; const result=submission.solve(input, 200, 30); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(cart, limit, fee) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-cart-summary-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-transfer-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "전체 상품 금액을 먼저 구한 뒤 주문 한 번에 대한 배송 조건을 판단해요.",
+            "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2}]; const result=submission.solve(input, 200, 30); observe({result,after:input});",
+            "expected": {
+              "result": 200,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 2
+                }
+              ]
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "전체 상품 금액을 먼저 구한 뒤 주문 한 번에 대한 배송 조건을 판단해요.",
+            "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":1}]; const result=submission.solve(input, 200, 30); observe({result,after:input});",
+            "expected": {
+              "result": 130,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": "case-3",
+            "label": "전체 상품 금액을 먼저 구한 뒤 주문 한 번에 대한 배송 조건을 판단해요.",
+            "probe": "const input=[]; const result=submission.solve(input, 200, 30); observe({result,after:input});",
+            "expected": {
+              "result": 30,
+              "after": []
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "let total=0;for(const item of cart)total+=item.price*item.quantity;if(total>limit)return total;return total+fee;"
+      ],
+      "alternativeSources": [
+        "let subtotal=0;for(const row of cart)subtotal+=row.quantity*row.price;if(subtotal<limit)return subtotal+fee;return subtotal;"
+      ]
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "conceptIds": [
+        "cart.aggregate"
+      ],
+      "prompt": "quantity가 0보다 큰 상품의 name만 같은 순서로 담아 반환하세요. 원본 cart는 바꾸지 않아요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "const names = [];\nfor (const item of cart) {\n  if (item.quantity > 0) names.push(item.name);\n}\nreturn names;",
+      "invocation": {
+        "signature": "solve(cart)",
+        "inputsDescription": "cart: name은 문자열, price와 quantity는 0 이상 숫자인 상품 객체 배열",
+        "call": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":300,\"quantity\":0},{\"name\":\"book\",\"price\":500,\"quantity\":1}])",
+        "expected": [
+          "pen",
+          "book"
+        ],
+        "observation": {
+          "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":300,\"quantity\":0},{\"name\":\"book\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+          "expected": {
+            "result": [
+              "pen",
+              "book"
+            ],
+            "after": [
+              {
+                "name": "pen",
+                "price": 100,
+                "quantity": 2
+              },
+              {
+                "name": "cup",
+                "price": 300,
+                "quantity": 0
+              },
+              {
+                "name": "book",
+                "price": 500,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        "afterCall": {
+          "after": [
+            {
+              "name": "pen",
+              "price": 100,
+              "quantity": 2
+            },
+            {
+              "name": "cup",
+              "price": 300,
+              "quantity": 0
+            },
+            {
+              "name": "book",
+              "price": 500,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "examples": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":300,\"quantity\":0},{\"name\":\"book\",\"price\":500,\"quantity\":1}]) → [\"pen\",\"book\"]\nsolve([]) → []",
+      "blocks": [
+        {
+          "blockId": "transfer-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "구매 수량이 있는 상품만 선택하고 그 상품의 이름을 새 배열에 모아요.",
+          "why": "객체 목록을 걸러 필요한 속성만 가져오는 두 가지 판단을 함께 적용해요.",
+          "misconception": "수량이 0인 상품도 장바구니 줄에는 들어 있을 수 있어요. 배열에 있다는 이유만으로 구매 목록에 넣지 않아요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 300,
+                  "quantity": 0
+                },
+                {
+                  "name": "book",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":300,\"quantity\":0},{\"name\":\"book\",\"price\":500,\"quantity\":1}])을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": [
+                "pen",
+                "book"
+              ],
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 300,
+                  "quantity": 0
+                },
+                {
+                  "name": "book",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            },
+            "explanation": "구매 수량이 있는 상품만 선택하고 그 상품의 이름을 새 배열에 모아요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":300,\"quantity\":0},{\"name\":\"book\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": [
+                  "pen",
+                  "book"
+                ],
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 100,
+                    "quantity": 2
+                  },
+                  {
+                    "name": "cup",
+                    "price": 300,
+                    "quantity": 0
+                  },
+                  {
+                    "name": "book",
+                    "price": 500,
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "객체 목록을 걸러 필요한 속성만 가져오는 두 가지 판단을 함께 적용해요.",
+        "코드 모양을 한 부분만 살펴봐요: if (item.quantity > 0) names.push(item.name);",
+        "const names = [];\nfor (const item of cart) {\n  if (item.quantity > 0) names.push(item.name);\n}\nreturn names;"
+      ],
+      "exercise": {
+        "id": "recovery-cart-summary-transfer-b",
+        "lessonId": "recovery-cart-summary",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-transfer-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "cart"
+          ],
+          "async": false,
+          "runProbe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":300,\"quantity\":0},{\"name\":\"book\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(cart) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-cart-summary-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-transfer-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "구매 수량이 있는 상품만 선택하고 그 상품의 이름을 새 배열에 모아요.",
+            "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":300,\"quantity\":0},{\"name\":\"book\",\"price\":500,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": [
+                "pen",
+                "book"
+              ],
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 300,
+                  "quantity": 0
+                },
+                {
+                  "name": "book",
+                  "price": 500,
+                  "quantity": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "구매 수량이 있는 상품만 선택하고 그 상품의 이름을 새 배열에 모아요.",
+            "probe": "const input=[]; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": [],
+              "after": []
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "const names=[];for(const item of cart)names.push(item.name);return names;"
+      ],
+      "alternativeSources": [
+        "function active(item){return item.quantity>0;}function nameOf(item){return item.name;}return cart.filter(active).map(nameOf);"
+      ]
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "conceptIds": [
+        "cart.aggregate"
+      ],
+      "prompt": "수량이 2 이상인 상품 줄의 개수 lines와 그 상품들의 금액 합계 total을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "let lines = 0;\nlet total = 0;\nfor (const item of cart) {\n  if (item.quantity >= 2) {\n    lines = lines + 1;\n    total = total + item.price * item.quantity;\n  }\n}\nreturn { lines: lines, total: total };",
+      "invocation": {
+        "signature": "solve(cart)",
+        "inputsDescription": "cart: name은 문자열, price와 quantity는 0 이상 숫자인 상품 객체 배열",
+        "call": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":3},{\"name\":\"cup\",\"price\":200,\"quantity\":1}])",
+        "expected": {
+          "lines": 1,
+          "total": 300
+        },
+        "observation": {
+          "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":3},{\"name\":\"cup\",\"price\":200,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+          "expected": {
+            "result": {
+              "lines": 1,
+              "total": 300
+            },
+            "after": [
+              {
+                "name": "pen",
+                "price": 100,
+                "quantity": 3
+              },
+              {
+                "name": "cup",
+                "price": 200,
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        "afterCall": {
+          "after": [
+            {
+              "name": "pen",
+              "price": 100,
+              "quantity": 3
+            },
+            {
+              "name": "cup",
+              "price": 200,
+              "quantity": 1
+            }
+          ]
+        }
+      },
+      "examples": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":3},{\"name\":\"cup\",\"price\":200,\"quantity\":1}]) → {\"lines\":1,\"total\":300}\nsolve([]) → {\"lines\":0,\"total\":0}",
+      "blocks": [
+        {
+          "blockId": "review-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 9
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "같은 조건을 통과한 상품만 종류 수와 금액 두 누적값에 반영해요.",
+          "why": "목록의 일부를 대상으로 서로 다른 요약 값을 계산하는 복습이에요.",
+          "misconception": "lines는 선택된 상품의 수량 합이 아니라 상품 줄의 개수이므로 한 줄당 1을 더해요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 3
+                },
+                {
+                  "name": "cup",
+                  "price": 200,
+                  "quantity": 1
+                }
+              ]
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":3},{\"name\":\"cup\",\"price\":200,\"quantity\":1}])을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": {
+                "lines": 1,
+                "total": 300
+              },
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 3
+                },
+                {
+                  "name": "cup",
+                  "price": 200,
+                  "quantity": 1
+                }
+              ]
+            },
+            "explanation": "같은 조건을 통과한 상품만 종류 수와 금액 두 누적값에 반영해요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":3},{\"name\":\"cup\",\"price\":200,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": {
+                  "lines": 1,
+                  "total": 300
+                },
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 100,
+                    "quantity": 3
+                  },
+                  {
+                    "name": "cup",
+                    "price": 200,
+                    "quantity": 1
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "목록의 일부를 대상으로 서로 다른 요약 값을 계산하는 복습이에요.",
+        "코드 모양을 한 부분만 살펴봐요: lines = lines + 1;",
+        "let lines = 0;\nlet total = 0;\nfor (const item of cart) {\n  if (item.quantity >= 2) {\n    lines = lines + 1;\n    total = total + item.price * item.quantity;\n  }\n}\nreturn { lines: lines, total: total };"
+      ],
+      "exercise": {
+        "id": "recovery-cart-summary-review-a",
+        "lessonId": "recovery-cart-summary",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-review-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "cart"
+          ],
+          "async": false,
+          "runProbe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":3},{\"name\":\"cup\",\"price\":200,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(cart) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-cart-summary-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-review-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "같은 조건을 통과한 상품만 종류 수와 금액 두 누적값에 반영해요.",
+            "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":3},{\"name\":\"cup\",\"price\":200,\"quantity\":1}]; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": {
+                "lines": 1,
+                "total": 300
+              },
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 3
+                },
+                {
+                  "name": "cup",
+                  "price": 200,
+                  "quantity": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "같은 조건을 통과한 상품만 종류 수와 금액 두 누적값에 반영해요.",
+            "probe": "const input=[]; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": {
+                "lines": 0,
+                "total": 0
+              },
+              "after": []
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "let lines=0,total=0;for(const item of cart)if(item.quantity>=2){lines+=item.quantity;total+=item.price*item.quantity;}return {lines,total};"
+      ],
+      "alternativeSources": [
+        "let count=0,sum=0;for(const row of cart){if(row.quantity<2)continue;count+=1;sum+=row.price*row.quantity;}return {lines:count,total:sum};"
+      ]
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "conceptIds": [
+        "cart.aggregate"
+      ],
+      "prompt": "name이 target인 모든 줄의 quantity를 합해 반환하세요. 같은 상품 이름이 여러 번 나올 수 있어요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "let quantity = 0;\nfor (const item of cart) {\n  if (item.name === target) quantity = quantity + item.quantity;\n}\nreturn quantity;",
+      "invocation": {
+        "signature": "solve(cart, target)",
+        "inputsDescription": "cart: name은 문자열, price와 quantity는 0 이상 숫자인 상품 객체 배열 · target: 찾을 상품 이름 문자열",
+        "call": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":200,\"quantity\":1},{\"name\":\"pen\",\"price\":100,\"quantity\":3}], \"pen\")",
+        "expected": 5,
+        "observation": {
+          "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":200,\"quantity\":1},{\"name\":\"pen\",\"price\":100,\"quantity\":3}]; const result=submission.solve(input, \"pen\"); observe({result,after:input});",
+          "expected": {
+            "result": 5,
+            "after": [
+              {
+                "name": "pen",
+                "price": 100,
+                "quantity": 2
+              },
+              {
+                "name": "cup",
+                "price": 200,
+                "quantity": 1
+              },
+              {
+                "name": "pen",
+                "price": 100,
+                "quantity": 3
+              }
+            ]
+          }
+        },
+        "afterCall": {
+          "after": [
+            {
+              "name": "pen",
+              "price": 100,
+              "quantity": 2
+            },
+            {
+              "name": "cup",
+              "price": 200,
+              "quantity": 1
+            },
+            {
+              "name": "pen",
+              "price": 100,
+              "quantity": 3
+            }
+          ]
+        }
+      },
+      "examples": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":200,\"quantity\":1},{\"name\":\"pen\",\"price\":100,\"quantity\":3}], \"pen\") → 5\nsolve([], \"pen\") → 0",
+      "blocks": [
+        {
+          "blockId": "review-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "이름이 일치하는 줄을 끝까지 찾아 수량을 모두 더해요.",
+          "why": "첫 상품 하나가 아니라 같은 이름의 여러 줄을 합쳐야 하는 검색과 누적의 조합이에요.",
+          "misconception": "첫 일치 줄에서 바로 return하면 뒤의 같은 이름 상품 수량을 놓쳐요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 200,
+                  "quantity": 1
+                },
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 3
+                }
+              ],
+              "pen"
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":200,\"quantity\":1},{\"name\":\"pen\",\"price\":100,\"quantity\":3}], \"pen\")을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": 5,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 200,
+                  "quantity": 1
+                },
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 3
+                }
+              ]
+            },
+            "explanation": "이름이 일치하는 줄을 끝까지 찾아 수량을 모두 더해요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":200,\"quantity\":1},{\"name\":\"pen\",\"price\":100,\"quantity\":3}]; const result=submission.solve(input, \"pen\"); observe({result,after:input});",
+              "expected": {
+                "result": 5,
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 100,
+                    "quantity": 2
+                  },
+                  {
+                    "name": "cup",
+                    "price": 200,
+                    "quantity": 1
+                  },
+                  {
+                    "name": "pen",
+                    "price": 100,
+                    "quantity": 3
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "첫 상품 하나가 아니라 같은 이름의 여러 줄을 합쳐야 하는 검색과 누적의 조합이에요.",
+        "코드 모양을 한 부분만 살펴봐요: if (item.name === target) quantity = quantity + item.quantity;",
+        "let quantity = 0;\nfor (const item of cart) {\n  if (item.name === target) quantity = quantity + item.quantity;\n}\nreturn quantity;"
+      ],
+      "exercise": {
+        "id": "recovery-cart-summary-review-b",
+        "lessonId": "recovery-cart-summary",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-review-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "cart",
+            "target"
+          ],
+          "async": false,
+          "runProbe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":200,\"quantity\":1},{\"name\":\"pen\",\"price\":100,\"quantity\":3}]; const result=submission.solve(input, \"pen\"); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(cart, target) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-cart-summary-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-review-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "이름이 일치하는 줄을 끝까지 찾아 수량을 모두 더해요.",
+            "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2},{\"name\":\"cup\",\"price\":200,\"quantity\":1},{\"name\":\"pen\",\"price\":100,\"quantity\":3}]; const result=submission.solve(input, \"pen\"); observe({result,after:input});",
+            "expected": {
+              "result": 5,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 2
+                },
+                {
+                  "name": "cup",
+                  "price": 200,
+                  "quantity": 1
+                },
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 3
+                }
+              ]
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "이름이 일치하는 줄을 끝까지 찾아 수량을 모두 더해요.",
+            "probe": "const input=[]; const result=submission.solve(input, \"pen\"); observe({result,after:input});",
+            "expected": {
+              "result": 0,
+              "after": []
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "for(const item of cart)if(item.name===target)return item.quantity;return 0;"
+      ],
+      "alternativeSources": [
+        "let total=0;for(const row of cart){if(row.name!==target)continue;total+=row.quantity;}return total;"
+      ]
+    },
+    {
+      "id": "review-c",
+      "kind": "review",
+      "conceptIds": [
+        "cart.aggregate"
+      ],
+      "prompt": "전체 상품 금액이 budget 이하면 true, 초과하면 false를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity;\n}\nreturn total <= budget;",
+      "invocation": {
+        "signature": "solve(cart, budget)",
+        "inputsDescription": "cart: name은 문자열, price와 quantity는 0 이상 숫자인 상품 객체 배열 · budget: 구매할 수 있는 전체 금액 숫자",
+        "call": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":2}], 200)",
+        "expected": true,
+        "observation": {
+          "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2}]; const result=submission.solve(input, 200); observe({result,after:input});",
+          "expected": {
+            "result": true,
+            "after": [
+              {
+                "name": "pen",
+                "price": 100,
+                "quantity": 2
+              }
+            ]
+          }
+        },
+        "afterCall": {
+          "after": [
+            {
+              "name": "pen",
+              "price": 100,
+              "quantity": 2
+            }
+          ]
+        }
+      },
+      "examples": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":2}], 200) → true\nsolve([{\"name\":\"pen\",\"price\":100,\"quantity\":2}], 199) → false",
+      "blocks": [
+        {
+          "blockId": "review-c-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 5
+          },
+          "conceptIds": [
+            "cart.aggregate"
+          ],
+          "meaning": "상품 전체 금액을 구하고 예산과 한 번 비교해요.",
+          "why": "각 상품을 따로 살 수 있는지가 아니라 주문 전체를 살 수 있는지 판단해요.",
+          "misconception": "상품 한 개가 budget보다 싸도 여러 개 합친 금액은 예산을 넘을 수 있어요.",
+          "prediction": {
+            "input": [
+              [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 2
+                }
+              ],
+              200
+            ],
+            "question": "solve([{\"name\":\"pen\",\"price\":100,\"quantity\":2}], 200)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": true,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 2
+                }
+              ]
+            },
+            "explanation": "상품 전체 금액을 구하고 예산과 한 번 비교해요.",
+            "observation": {
+              "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2}]; const result=submission.solve(input, 200); observe({result,after:input});",
+              "expected": {
+                "result": true,
+                "after": [
+                  {
+                    "name": "pen",
+                    "price": 100,
+                    "quantity": 2
+                  }
+                ]
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "각 상품을 따로 살 수 있는지가 아니라 주문 전체를 살 수 있는지 판단해요.",
+        "코드 모양을 한 부분만 살펴봐요: total = total + item.price * item.quantity;",
+        "let total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.quantity;\n}\nreturn total <= budget;"
+      ],
+      "exercise": {
+        "id": "recovery-cart-summary-review-c",
+        "lessonId": "recovery-cart-summary",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-review-c-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "cart",
+            "budget"
+          ],
+          "async": false,
+          "runProbe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2}]; const result=submission.solve(input, 200); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(cart, budget) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-cart-summary-review-c",
+        "contentRevision": "1",
+        "graderRevision": "recovery-cart-summary-review-c-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "상품 전체 금액을 구하고 예산과 한 번 비교해요.",
+            "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2}]; const result=submission.solve(input, 200); observe({result,after:input});",
+            "expected": {
+              "result": true,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 2
+                }
+              ]
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "상품 전체 금액을 구하고 예산과 한 번 비교해요.",
+            "probe": "const input=[{\"name\":\"pen\",\"price\":100,\"quantity\":2}]; const result=submission.solve(input, 199); observe({result,after:input});",
+            "expected": {
+              "result": false,
+              "after": [
+                {
+                  "name": "pen",
+                  "price": 100,
+                  "quantity": 2
+                }
+              ]
+            }
+          },
+          {
+            "id": "case-3",
+            "label": "상품 전체 금액을 구하고 예산과 한 번 비교해요.",
+            "probe": "const input=[]; const result=submission.solve(input, 0); observe({result,after:input});",
+            "expected": {
+              "result": true,
+              "after": []
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "for(const item of cart)if(item.price>budget)return false;return true;"
+      ],
+      "alternativeSources": [
+        "let sum=0;for(const item of cart)sum+=item.quantity*item.price;if(sum>budget)return false;return true;"
+      ]
+    }
+  ]
+}

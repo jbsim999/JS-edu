@@ -4,12 +4,13 @@ import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { createModuleWorkspace } from './server/module-workspace.mjs';
 import { createBrowserHostServer } from './server/browser-host.mjs';
+import { validateRecoveryCatalog } from './features/recovery-catalog.mjs';
 import { createNodeExecution } from './server/node-execution.mjs';
 
 const projectRoot = new URL('../', import.meta.url);
 const routes = new Map([
   ['/', ['web/index.html', 'text/html; charset=utf-8']],
-  ...['index.html', 'styles.css', 'code-theme.css', 'app.mjs', 'vendor/prism/prism.mjs', 'features/code-theme.mjs', 'features/inline-code.mjs', 'glossary-data.mjs', 'glossary-expanded.mjs', 'adapters/storage.mjs', 'adapters/runner.mjs', 'features/workspace-state.mjs',
+  ...['index.html', 'styles.css', 'code-theme.css', 'app.mjs', 'vendor/prism/prism.mjs', 'features/code-theme.mjs', 'features/inline-code.mjs', 'features/typing-practice.mjs', 'features/developer-english.mjs', 'features/guided-coding.mjs', 'features/code-analysis.mjs', 'features/recovery-analysis.mjs', 'features/recovery-progress.mjs', 'features/recovery-session.mjs', 'features/recovery-view.mjs', 'features/recovery-catalog.mjs', 'vendor/acorn/acorn.mjs', 'glossary-data.mjs', 'glossary-expanded.mjs', 'adapters/storage.mjs', 'adapters/runner.mjs', 'features/workspace-state.mjs',
     'features/learning-data.mjs', 'features/execution-state.mjs', 'features/learning-progress.mjs',
     'features/module-workspace-state.mjs', 'execution/module-runner.mjs', 'execution/dom-runner.mjs', 'execution/node-runner.mjs',
     'execution/browser-runner.mjs', 'execution/protocol.mjs', 'execution/worker.js'].map(file => [
@@ -33,6 +34,15 @@ const securityHeaders = {
 const workerPolicy = "default-src 'none'; script-src 'unsafe-eval'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 
 async function addLearningRoutes(publicRoutes, qualification) {
+  const recovery = JSON.parse(await readFile(new URL('curriculum/recovery/catalog.json', projectRoot), 'utf8'));
+  publicRoutes.set('/curriculum/recovery/catalog.json', ['curriculum/recovery/catalog.json', 'application/json; charset=utf-8']);
+  validateRecoveryCatalog(recovery);
+  for (const lesson of recovery.lessons) {
+    if (!/^recovery-[a-z-]+$/u.test(lesson.id) || lesson.file !== `curriculum/recovery/lessons/${lesson.id}.json`) throw new Error('Invalid recovery lesson path');
+    publicRoutes.set(`/${lesson.file}`, [lesson.file, 'application/json; charset=utf-8']);
+  }
+  publicRoutes.set('/vendor/acorn/LICENSE', ['web/vendor/acorn/LICENSE', 'text/plain; charset=utf-8']);
+  publicRoutes.set('/vendor/acorn/NOTICE.json', ['web/vendor/acorn/NOTICE.json', 'application/json; charset=utf-8']);
   const [catalog, exercises] = await Promise.all(['curriculum/catalog.json', 'curriculum/exercises.json'].map(async file => JSON.parse(await readFile(new URL(file, projectRoot), 'utf8'))));
   if (!Array.isArray(catalog.lessons) || !Array.isArray(exercises.exercises)) throw new Error('Invalid learning index');
   const add = (file, group, extension) => {
@@ -46,6 +56,13 @@ async function addLearningRoutes(publicRoutes, qualification) {
   for (const exercise of exercises.exercises) {
     if (exercise.graderFile && exercise.profileId !== 'node-native') add(exercise.graderFile, 'curriculum/checks', 'json');
     if (exercise.exampleFile) add(exercise.exampleFile, 'curriculum/examples', 'mjs');
+    if (exercise.referenceFile) {
+      if (!/^[a-z][a-z0-9-]*$/u.test(exercise.id)) throw new Error('Invalid guide identity');
+      // Public teaching examples are committed product files. Author-only
+      // references remain outside the application package and public routes.
+      const guide = `curriculum/guides/${exercise.id}.mjs`;
+      publicRoutes.set(`/${guide}`, [guide, 'text/javascript; charset=utf-8']);
+    }
     for (const source of exercise.files ?? []) {
       if (source.editable === true) add(source.path, 'starter', 'mjs');
     }

@@ -39,7 +39,7 @@
     "example": "125에 10% 내림 정책을 쓰면 할인 12·합계 113이다. 최대 20 정책으로 교체해도 결과 객체의 amount/discount/total 계약은 같으며 합계는 105다. 다른 `checkout`을 만든 뒤에도 기존 `checkout`의 정책은 유지된다. `null` 교체는 `TypeError`이며 기존 정책을 잃지 않는다. 마지막은 `quote`를 구조 분해해도 해당 인스턴스의 클로저 상태를 사용함을 확인한다.",
     "quiz": "합성을 선택할 조건과 정책을 인수로 받더라도 남을 수 있는 전역 공유 상태를 살펴본다. 정책의 반환값을 어떻게 검증하고, 오류와 부수 효과를 어떻게 처리할지도 판단한다. 도메인 계약은 코드 조직 형태와 독립적으로 행동 검사로 확인한다.",
     "practice": "교육용 할인 계산에서 정책을 교체하기 쉽다는 이유로 호출 결과를 무조건 믿으면 할인액 초과·문자열·`Promise`가 잘못된 합계로 이어진다. 도메인 경계에서 결과를 검증하고 정책 실패를 0원 할인 성공으로 숨기지 않는다. 실제 결제·재시도·외부 가격 조회는 별도 서비스 계약이며 이 동기 함수 과제의 범위가 아니다. 메모에는 클래스/클로저 팩터리/명시적 상태 객체 중 선택 이유, 정책 주입의 테스트 이점, 실패를 복구할 호출자와 재시도 부수 효과를 적는다.",
-    "lab": "`createCheckout(initialPolicy)`는 독립 상태의 `{quote,setPolicy}`를 반환한다. 생성하거나 교체할 정책이 함수가 아니면 `TypeError`를 던진다. `quote(amount)`에 전달한 금액이 0 이상의 안전 정수가 아니면, 정책을 호출하기 전에 `RangeError`를 던진다. 선택한 정책을 receiver 없이 한 번 호출한다. 결과가 `number`가 아니면 `TypeError`, 안전 정수가 아니거나 0 미만/amount 초과면 `RangeError`다. 성공은 새 `{amount,discount,total:amount-discount}`다. 정책의 `throw`는 그대로 전파한다. 메서드를 분리 호출해도 동작하고, 잘못된 `setPolicy`는 기존 정책을 유지하며, 계산 중 교체는 다음 `quote`부터 반영한다."
+    "lab": "`createCheckout(initialPolicy)`는 독립 상태의 `{quote,setPolicy}`를 반환한다. 생성하거나 교체할 정책이 함수가 아니면 `TypeError`를 던진다. `quote(amount)`에 전달한 금액이 0 이상의 안전 정수가 아니면, 정책을 호출하기 전에 `RangeError`를 던진다. 선택한 정책을 receiver 없이 한 번 호출한다. 결과가 `number`가 아니면 `TypeError`, 안전 정수가 아니거나 0 미만/amount 초과면 `RangeError`다.\n\n성공은 새 `{amount,discount,total:amount-discount}`다. 정책의 `throw`는 그대로 전파한다. 메서드를 분리 호출해도 동작하고, 잘못된 `setPolicy`는 기존 정책을 유지하며, 계산 중 교체는 다음 `quote`부터 반영한다."
   },
   "quiz": {
     "questions": [

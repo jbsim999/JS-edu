@@ -1,0 +1,1758 @@
+{
+  "id": "recovery-if-and-comparison",
+  "revision": "1",
+  "title": "조건과 경계 읽기",
+  "conceptIds": [
+    "control.if"
+  ],
+  "prerequisites": [
+    "recovery-functions-and-return"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b",
+    "review-c"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "prompt": "경계와 같은 값 비교",
+      "source": "if (score >= 10) {\n  return 'pass';\n}\nreturn 'retry';",
+      "initialSource": "",
+      "referenceSource": "if (score >= 10) {\n  return 'pass';\n}\nreturn 'retry';",
+      "blocks": [
+        {
+          "blockId": "predict-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "score >= 10이 참일 때만 다음 블록으로 들어가요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "=가 붙은 비교는 경계와 같은 값도 포함해요.",
+          "prediction": {
+            "input": null,
+            "question": "if (score >= 10) {을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "pass",
+            "explanation": "if (score >= 10) {의 역할: score >= 10이 참일 때만 다음 블록으로 들어가요.",
+            "observation": {
+              "probe": "observe(submission.solve(10));",
+              "expected": "pass"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "'pass'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "바로 앞 if의 조건이 참일 때 실행되는 반환이에요. 값을 돌려주면 이 함수의 남은 줄은 실행하지 않아요.",
+          "misconception": "따옴표 안의 pass는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'pass'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "pass",
+            "explanation": "return 'pass'의 역할: 'pass'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(10));",
+              "expected": "pass"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "if의 실행 범위를 닫아요.",
+          "why": "다음 return을 조건 블록 바깥에 두어 나머지 경우를 처리해요.",
+          "misconception": "중괄호를 닫는 것만으로 함수를 끝내지는 않아요. 함수를 끝내는 줄은 return이에요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "pass",
+            "explanation": "}의 역할: if의 실행 범위를 닫아요.",
+            "observation": {
+              "probe": "observe(submission.solve(10));",
+              "expected": "pass"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-a-line-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "'retry'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "앞선 조건에서 반환하지 않은 경우에 이 줄까지 도달해요.",
+          "misconception": "따옴표 안의 retry는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'retry'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "pass",
+            "explanation": "return 'retry'의 역할: 'retry'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(10));",
+              "expected": "pass"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "score >= 10에서 경계와 같은 값이 포함되는지 먼저 확인해요.",
+        "if (비교식) return 참일 때 값; 뒤에 나머지 경우의 return을 놓아요.",
+        "if (score >= 10) {\n  return 'pass';\n}\nreturn 'retry';"
+      ],
+      "exercise": {
+        "id": "recovery-if-and-comparison-predict-a",
+        "lessonId": "recovery-if-and-comparison",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-predict-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "score"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(10));"
+        },
+        "editable": {
+          "prefix": "export function solve(score) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-if-and-comparison-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-predict-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(10));",
+            "expected": "pass"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "score가 10일 때 solve가 돌려줄 문자열은?",
+        "answer": "pass",
+        "explanation": "10은 10 이상이므로 if 안의 return이 실행돼요.",
+        "observation": {
+          "probe": "observe(submission.solve(10));",
+          "expected": "pass"
+        }
+      },
+      "invocation": {
+        "signature": "solve(score)",
+        "inputsDescription": "score: 숫자 · 점수",
+        "call": "solve(10);",
+        "expected": "pass",
+        "observation": {
+          "probe": "observe(submission.solve(10));",
+          "expected": "pass"
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "prompt": "같지 않은 값 비교",
+      "source": "if (score === 10) {\n  return 'equal';\n}\nreturn 'other';",
+      "initialSource": "",
+      "referenceSource": "if (score === 10) {\n  return 'equal';\n}\nreturn 'other';",
+      "blocks": [
+        {
+          "blockId": "predict-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "score === 10이 참일 때만 다음 블록으로 들어가요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "===는 같음을 비교하고, = 한 개는 값을 대입해요.",
+          "prediction": {
+            "input": null,
+            "question": "if (score === 10) {을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "other",
+            "explanation": "if (score === 10) {의 역할: score === 10이 참일 때만 다음 블록으로 들어가요.",
+            "observation": {
+              "probe": "observe(submission.solve(9));",
+              "expected": "other"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "'equal'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "바로 앞 if의 조건이 참일 때 실행되는 반환이에요. 값을 돌려주면 이 함수의 남은 줄은 실행하지 않아요.",
+          "misconception": "따옴표 안의 equal는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'equal'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "other",
+            "explanation": "return 'equal'의 역할: 'equal'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(9));",
+              "expected": "other"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "if의 실행 범위를 닫아요.",
+          "why": "다음 return을 조건 블록 바깥에 두어 나머지 경우를 처리해요.",
+          "misconception": "중괄호를 닫는 것만으로 함수를 끝내지는 않아요. 함수를 끝내는 줄은 return이에요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "other",
+            "explanation": "}의 역할: if의 실행 범위를 닫아요.",
+            "observation": {
+              "probe": "observe(submission.solve(9));",
+              "expected": "other"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "predict-b-line-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "'other'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "앞선 조건에서 반환하지 않은 경우에 이 줄까지 도달해요.",
+          "misconception": "따옴표 안의 other는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'other'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "other",
+            "explanation": "return 'other'의 역할: 'other'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(9));",
+              "expected": "other"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "score === 10에서 경계와 같은 값이 포함되는지 먼저 확인해요.",
+        "if (비교식) return 참일 때 값; 뒤에 나머지 경우의 return을 놓아요.",
+        "if (score === 10) {\n  return 'equal';\n}\nreturn 'other';"
+      ],
+      "exercise": {
+        "id": "recovery-if-and-comparison-predict-b",
+        "lessonId": "recovery-if-and-comparison",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-predict-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "score"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(9));"
+        },
+        "editable": {
+          "prefix": "export function solve(score) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-if-and-comparison-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-predict-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(9));",
+            "expected": "other"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "score가 9일 때 어느 문자열이 반환될까요?",
+        "answer": "other",
+        "explanation": "9와 10은 같지 않아 마지막 return으로 가요.",
+        "observation": {
+          "probe": "observe(submission.solve(9));",
+          "expected": "other"
+        }
+      },
+      "invocation": {
+        "signature": "solve(score)",
+        "inputsDescription": "score: 숫자 · 점수",
+        "call": "solve(9);",
+        "expected": "other",
+        "observation": {
+          "probe": "observe(submission.solve(9));",
+          "expected": "other"
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "prompt": "score가 10 이상이면 pass, 그보다 작으면 retry를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "if (score >= 10) {\n  return 'pass';\n}\nreturn 'retry';",
+      "blocks": [
+        {
+          "blockId": "guided-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "score >= 10이 참일 때만 다음 블록으로 들어가요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "=가 붙은 비교는 경계와 같은 값도 포함해요.",
+          "prediction": {
+            "input": null,
+            "question": "if (score >= 10) {을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "retry",
+            "explanation": "if (score >= 10) {의 역할: score >= 10이 참일 때만 다음 블록으로 들어가요.",
+            "observation": {
+              "probe": "observe(submission.solve(9));",
+              "expected": "retry"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "'pass'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "바로 앞 if의 조건이 참일 때 실행되는 반환이에요. 값을 돌려주면 이 함수의 남은 줄은 실행하지 않아요.",
+          "misconception": "따옴표 안의 pass는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'pass'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "retry",
+            "explanation": "return 'pass'의 역할: 'pass'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(9));",
+              "expected": "retry"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-line-3",
+          "sourceRange": {
+            "startLine": 3,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "if의 실행 범위를 닫아요.",
+          "why": "다음 return을 조건 블록 바깥에 두어 나머지 경우를 처리해요.",
+          "misconception": "중괄호를 닫는 것만으로 함수를 끝내지는 않아요. 함수를 끝내는 줄은 return이에요.",
+          "prediction": {
+            "input": null,
+            "question": "}을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "retry",
+            "explanation": "}의 역할: if의 실행 범위를 닫아요.",
+            "observation": {
+              "probe": "observe(submission.solve(9));",
+              "expected": "retry"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-line-4",
+          "sourceRange": {
+            "startLine": 4,
+            "endLine": 4
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "'retry'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "앞선 조건에서 반환하지 않은 경우에 이 줄까지 도달해요.",
+          "misconception": "따옴표 안의 retry는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'retry'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "retry",
+            "explanation": "return 'retry'의 역할: 'retry'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(9));",
+              "expected": "retry"
+            }
+          },
+          "reviewStatus": "independently-reviewed",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "score >= 10에서 경계와 같은 값이 포함되는지 먼저 확인해요.",
+        "if (비교식) return 참일 때 값; 뒤에 나머지 경우의 return을 놓아요.",
+        "if (score >= 10) {\n  return 'pass';\n}\nreturn 'retry';"
+      ],
+      "exercise": {
+        "id": "recovery-if-and-comparison-guided-a",
+        "lessonId": "recovery-if-and-comparison",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-guided-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "score"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(9));"
+        },
+        "editable": {
+          "prefix": "export function solve(score) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-if-and-comparison-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-guided-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(9));",
+            "expected": "retry"
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(10));",
+            "expected": "pass"
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(11));",
+            "expected": "pass"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "invocation": {
+        "signature": "solve(score)",
+        "inputsDescription": "score: 숫자 · 점수",
+        "call": "solve(9);",
+        "expected": "retry",
+        "observation": {
+          "probe": "observe(submission.solve(9));",
+          "expected": "retry"
+        }
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "prompt": "같음을 비교하려면 = 한 개 대신 무엇을 써야 할까요?",
+      "source": "if (value = 3) return 'same';\nreturn 'other';",
+      "initialSource": "if (value = 3) return 'same';\nreturn 'other';",
+      "referenceSource": "if (value === 3) return 'same';\nreturn 'other';",
+      "blocks": [
+        {
+          "blockId": "repair-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "value === 3이 참일 때 return 'same'를 실행해요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "===는 같음을 비교하고, = 한 개는 값을 대입해요.",
+          "prediction": {
+            "input": null,
+            "question": "if (value === 3) return 'same'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "other",
+            "explanation": "if (value === 3) return 'same'의 역할: value === 3이 참일 때 return 'same'를 실행해요.",
+            "observation": {
+              "probe": "observe(submission.solve(2));",
+              "expected": "other"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "'other'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "앞선 조건에서 반환하지 않은 경우에 이 줄까지 도달해요.",
+          "misconception": "따옴표 안의 other는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'other'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "other",
+            "explanation": "return 'other'의 역할: 'other'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(2));",
+              "expected": "other"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "값을 넣는 연산과 같은지 묻는 비교는 달라요.",
+        "if 괄호 안에서 = 한 개 대신 ===를 사용해요.",
+        "if (value === 3)"
+      ],
+      "exercise": {
+        "id": "recovery-if-and-comparison-repair-a",
+        "lessonId": "recovery-if-and-comparison",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-repair-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "value"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(2));"
+        },
+        "editable": {
+          "prefix": "export function solve(value) {\n",
+          "suffix": "\n}\n",
+          "initialBody": "if (value = 3) return 'same';\nreturn 'other';"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-if-and-comparison-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-repair-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(2));",
+            "expected": "other"
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(3));",
+            "expected": "same"
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(4));",
+            "expected": "other"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "invocation": {
+        "signature": "solve(value)",
+        "inputsDescription": "value: 숫자 · 입력값",
+        "call": "solve(2);",
+        "expected": "other",
+        "observation": {
+          "probe": "observe(submission.solve(2));",
+          "expected": "other"
+        }
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "prompt": "20도 포함하도록 경계 비교를 고치세요.",
+      "source": "if (age > 20) return true;\nreturn false;",
+      "initialSource": "if (age > 20) return true;\nreturn false;",
+      "referenceSource": "if (age >= 20) return true;\nreturn false;",
+      "blocks": [
+        {
+          "blockId": "repair-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "age >= 20이 참일 때 return true를 실행해요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "=가 붙은 비교는 경계와 같은 값도 포함해요.",
+          "prediction": {
+            "input": null,
+            "question": "if (age >= 20) return true을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": false,
+            "explanation": "if (age >= 20) return true의 역할: age >= 20이 참일 때 return true를 실행해요.",
+            "observation": {
+              "probe": "observe(submission.solve(19));",
+              "expected": false
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "repair-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "false의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "앞선 조건에서 반환하지 않은 경우에 이 줄까지 도달해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return false을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": false,
+            "explanation": "return false의 역할: false의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(19));",
+              "expected": false
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "20과 같은 값도 참이 되어야 하는 경계예요.",
+        ">는 같은 값을 빼요. >=는 같은 값까지 포함해요.",
+        "if (age >= 20)"
+      ],
+      "exercise": {
+        "id": "recovery-if-and-comparison-repair-b",
+        "lessonId": "recovery-if-and-comparison",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-repair-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "age"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(19));"
+        },
+        "editable": {
+          "prefix": "export function solve(age) {\n",
+          "suffix": "\n}\n",
+          "initialBody": "if (age > 20) return true;\nreturn false;"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-if-and-comparison-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-repair-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(19));",
+            "expected": false
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(20));",
+            "expected": true
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(21));",
+            "expected": true
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "invocation": {
+        "signature": "solve(age)",
+        "inputsDescription": "age: 숫자 · 나이",
+        "call": "solve(19);",
+        "expected": false,
+        "observation": {
+          "probe": "observe(submission.solve(19));",
+          "expected": false
+        }
+      }
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "prompt": "amount가 5000 이상이면 배송비 0, 그보다 작으면 500을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "if (amount >= 5000) return 0;\nreturn 500;",
+      "blocks": [
+        {
+          "blockId": "transfer-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "amount >= 5000이 참일 때 return 0를 실행해요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "=가 붙은 비교는 경계와 같은 값도 포함해요.",
+          "prediction": {
+            "input": null,
+            "question": "if (amount >= 5000) return 0을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 500,
+            "explanation": "if (amount >= 5000) return 0의 역할: amount >= 5000이 참일 때 return 0를 실행해요.",
+            "observation": {
+              "probe": "observe(submission.solve(4999));",
+              "expected": 500
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "500의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "앞선 조건에서 반환하지 않은 경우에 이 줄까지 도달해요.",
+          "misconception": "console.log로 보여 주는 것과 return으로 값을 전달하는 것은 달라요.",
+          "prediction": {
+            "input": null,
+            "question": "return 500을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": 500,
+            "explanation": "return 500의 역할: 500의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(4999));",
+              "expected": 500
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "amount >= 5000에서 경계와 같은 값이 포함되는지 먼저 확인해요.",
+        "if (비교식) return 참일 때 값; 뒤에 나머지 경우의 return을 놓아요.",
+        "if (amount >= 5000) return 0;\nreturn 500;"
+      ],
+      "exercise": {
+        "id": "recovery-if-and-comparison-transfer-a",
+        "lessonId": "recovery-if-and-comparison",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-transfer-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "amount"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(4999));"
+        },
+        "editable": {
+          "prefix": "export function solve(amount) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-if-and-comparison-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-transfer-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(4999));",
+            "expected": 500
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(5000));",
+            "expected": 0
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(5001));",
+            "expected": 0
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [
+        "return amount < 5000 ? 500 : 0;"
+      ],
+      "examples": "입력 [4999] → 반환 500\n입력 [5000] → 반환 0",
+      "invocation": {
+        "signature": "solve(amount)",
+        "inputsDescription": "amount: 숫자 · 금액",
+        "call": "solve(4999);",
+        "expected": 500,
+        "observation": {
+          "probe": "observe(submission.solve(4999));",
+          "expected": 500
+        }
+      }
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "prompt": "temperature가 0 미만이면 freeze, 0 이상이면 safe를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "if (temperature < 0) return 'freeze';\nreturn 'safe';",
+      "blocks": [
+        {
+          "blockId": "transfer-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "temperature < 0이 참일 때 return 'freeze'를 실행해요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "이 비교에는 경계와 같은 값이 포함되지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "if (temperature < 0) return 'freeze'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "freeze",
+            "explanation": "if (temperature < 0) return 'freeze'의 역할: temperature < 0이 참일 때 return 'freeze'를 실행해요.",
+            "observation": {
+              "probe": "observe(submission.solve(-1));",
+              "expected": "freeze"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "transfer-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "'safe'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "앞선 조건에서 반환하지 않은 경우에 이 줄까지 도달해요.",
+          "misconception": "따옴표 안의 safe는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'safe'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "freeze",
+            "explanation": "return 'safe'의 역할: 'safe'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(-1));",
+              "expected": "freeze"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "temperature < 0에서 경계와 같은 값이 포함되는지 먼저 확인해요.",
+        "if (비교식) return 참일 때 값; 뒤에 나머지 경우의 return을 놓아요.",
+        "if (temperature < 0) return 'freeze';\nreturn 'safe';"
+      ],
+      "exercise": {
+        "id": "recovery-if-and-comparison-transfer-b",
+        "lessonId": "recovery-if-and-comparison",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-transfer-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "temperature"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(-1));"
+        },
+        "editable": {
+          "prefix": "export function solve(temperature) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-if-and-comparison-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-transfer-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(-1));",
+            "expected": "freeze"
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(0));",
+            "expected": "safe"
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(1));",
+            "expected": "safe"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [
+        "return temperature >= 0 ? 'safe' : 'freeze';"
+      ],
+      "examples": "입력 [-1] → 반환 \"freeze\"\n입력 [0] → 반환 \"safe\"",
+      "invocation": {
+        "signature": "solve(temperature)",
+        "inputsDescription": "temperature: 숫자 · 온도",
+        "call": "solve(-1);",
+        "expected": "freeze",
+        "observation": {
+          "probe": "observe(submission.solve(-1));",
+          "expected": "freeze"
+        }
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "prompt": "stock이 0과 같으면 empty, 아니면 ready를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "if (stock === 0) return 'empty';\nreturn 'ready';",
+      "blocks": [
+        {
+          "blockId": "review-a-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "stock === 0이 참일 때 return 'empty'를 실행해요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "===는 같음을 비교하고, = 한 개는 값을 대입해요.",
+          "prediction": {
+            "input": null,
+            "question": "if (stock === 0) return 'empty'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "empty",
+            "explanation": "if (stock === 0) return 'empty'의 역할: stock === 0이 참일 때 return 'empty'를 실행해요.",
+            "observation": {
+              "probe": "observe(submission.solve(0));",
+              "expected": "empty"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-a-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "'ready'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "앞선 조건에서 반환하지 않은 경우에 이 줄까지 도달해요.",
+          "misconception": "따옴표 안의 ready는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'ready'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "empty",
+            "explanation": "return 'ready'의 역할: 'ready'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(0));",
+              "expected": "empty"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "stock === 0에서 경계와 같은 값이 포함되는지 먼저 확인해요.",
+        "if (비교식) return 참일 때 값; 뒤에 나머지 경우의 return을 놓아요.",
+        "if (stock === 0) return 'empty';\nreturn 'ready';"
+      ],
+      "exercise": {
+        "id": "recovery-if-and-comparison-review-a",
+        "lessonId": "recovery-if-and-comparison",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-review-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "stock"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(0));"
+        },
+        "editable": {
+          "prefix": "export function solve(stock) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-if-and-comparison-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-review-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(0));",
+            "expected": "empty"
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(1));",
+            "expected": "ready"
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(2));",
+            "expected": "ready"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "examples": "입력 [0] → 반환 \"empty\"\n입력 [1] → 반환 \"ready\"",
+      "invocation": {
+        "signature": "solve(stock)",
+        "inputsDescription": "stock: 숫자 · 재고 수",
+        "call": "solve(0);",
+        "expected": "empty",
+        "observation": {
+          "probe": "observe(submission.solve(0));",
+          "expected": "empty"
+        }
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "prompt": "length가 8 이하이면 short, 초과하면 long을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "if (length <= 8) return 'short';\nreturn 'long';",
+      "blocks": [
+        {
+          "blockId": "review-b-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "length <= 8이 참일 때 return 'short'를 실행해요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "=가 붙은 비교는 경계와 같은 값도 포함해요.",
+          "prediction": {
+            "input": null,
+            "question": "if (length <= 8) return 'short'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "short",
+            "explanation": "if (length <= 8) return 'short'의 역할: length <= 8이 참일 때 return 'short'를 실행해요.",
+            "observation": {
+              "probe": "observe(submission.solve(7));",
+              "expected": "short"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-b-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "'long'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "앞선 조건에서 반환하지 않은 경우에 이 줄까지 도달해요.",
+          "misconception": "따옴표 안의 long는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'long'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "short",
+            "explanation": "return 'long'의 역할: 'long'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(7));",
+              "expected": "short"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "length <= 8에서 경계와 같은 값이 포함되는지 먼저 확인해요.",
+        "if (비교식) return 참일 때 값; 뒤에 나머지 경우의 return을 놓아요.",
+        "if (length <= 8) return 'short';\nreturn 'long';"
+      ],
+      "exercise": {
+        "id": "recovery-if-and-comparison-review-b",
+        "lessonId": "recovery-if-and-comparison",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-review-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "length"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(7));"
+        },
+        "editable": {
+          "prefix": "export function solve(length) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-if-and-comparison-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-review-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(7));",
+            "expected": "short"
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(8));",
+            "expected": "short"
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(9));",
+            "expected": "long"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "examples": "입력 [7] → 반환 \"short\"\n입력 [8] → 반환 \"short\"",
+      "invocation": {
+        "signature": "solve(length)",
+        "inputsDescription": "length: 숫자 · 길이",
+        "call": "solve(7);",
+        "expected": "short",
+        "observation": {
+          "probe": "observe(submission.solve(7));",
+          "expected": "short"
+        }
+      }
+    },
+    {
+      "id": "assessment-baseline-3",
+      "kind": "assessment",
+      "prompt": "age가 18 이상이면 yes, 아니면 no를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "if (age >= 18) return 'yes';\nreturn 'no';",
+      "blocks": [
+        {
+          "blockId": "assessment-baseline-3-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "age >= 18이 참일 때 return 'yes'를 실행해요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "=가 붙은 비교는 경계와 같은 값도 포함해요.",
+          "prediction": {
+            "input": null,
+            "question": "if (age >= 18) return 'yes'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "no",
+            "explanation": "if (age >= 18) return 'yes'의 역할: age >= 18이 참일 때 return 'yes'를 실행해요.",
+            "observation": {
+              "probe": "observe(submission.solve(17));",
+              "expected": "no"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-baseline-3-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "'no'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "앞선 조건에서 반환하지 않은 경우에 이 줄까지 도달해요.",
+          "misconception": "따옴표 안의 no는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'no'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "no",
+            "explanation": "return 'no'의 역할: 'no'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(17));",
+              "expected": "no"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "age >= 18에서 경계와 같은 값이 포함되는지 먼저 확인해요.",
+        "if (비교식) return 참일 때 값; 뒤에 나머지 경우의 return을 놓아요.",
+        "if (age >= 18) return 'yes';\nreturn 'no';"
+      ],
+      "exercise": {
+        "id": "recovery-if-and-comparison-assessment-baseline-3",
+        "lessonId": "recovery-if-and-comparison",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-assessment-baseline-3-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "age"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(17));"
+        },
+        "editable": {
+          "prefix": "export function solve(age) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-if-and-comparison-assessment-baseline-3",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-assessment-baseline-3-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(17));",
+            "expected": "no"
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(18));",
+            "expected": "yes"
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(19));",
+            "expected": "yes"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "examples": "입력 [17] → 반환 \"no\"\n입력 [18] → 반환 \"yes\"",
+      "invocation": {
+        "signature": "solve(age)",
+        "inputsDescription": "age: 숫자 · 나이",
+        "call": "solve(17);",
+        "expected": "no",
+        "observation": {
+          "probe": "observe(submission.solve(17));",
+          "expected": "no"
+        }
+      }
+    },
+    {
+      "id": "assessment-day-3",
+      "kind": "assessment",
+      "prompt": "size가 4 이하면 fit, 초과하면 large를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "if (size <= 4) return 'fit';\nreturn 'large';",
+      "blocks": [
+        {
+          "blockId": "assessment-day-3-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "size <= 4이 참일 때 return 'fit'를 실행해요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "=가 붙은 비교는 경계와 같은 값도 포함해요.",
+          "prediction": {
+            "input": null,
+            "question": "if (size <= 4) return 'fit'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "fit",
+            "explanation": "if (size <= 4) return 'fit'의 역할: size <= 4이 참일 때 return 'fit'를 실행해요.",
+            "observation": {
+              "probe": "observe(submission.solve(3));",
+              "expected": "fit"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "assessment-day-3-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "'large'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "앞선 조건에서 반환하지 않은 경우에 이 줄까지 도달해요.",
+          "misconception": "따옴표 안의 large는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'large'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "fit",
+            "explanation": "return 'large'의 역할: 'large'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(3));",
+              "expected": "fit"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "size <= 4에서 경계와 같은 값이 포함되는지 먼저 확인해요.",
+        "if (비교식) return 참일 때 값; 뒤에 나머지 경우의 return을 놓아요.",
+        "if (size <= 4) return 'fit';\nreturn 'large';"
+      ],
+      "exercise": {
+        "id": "recovery-if-and-comparison-assessment-day-3",
+        "lessonId": "recovery-if-and-comparison",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-assessment-day-3-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "size"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(3));"
+        },
+        "editable": {
+          "prefix": "export function solve(size) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-if-and-comparison-assessment-day-3",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-assessment-day-3-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(3));",
+            "expected": "fit"
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(4));",
+            "expected": "fit"
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(5));",
+            "expected": "large"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "examples": "입력 [3] → 반환 \"fit\"\n입력 [4] → 반환 \"fit\"",
+      "invocation": {
+        "signature": "solve(size)",
+        "inputsDescription": "size: 숫자 · 크기",
+        "call": "solve(3);",
+        "expected": "fit",
+        "observation": {
+          "probe": "observe(submission.solve(3));",
+          "expected": "fit"
+        }
+      }
+    },
+    {
+      "id": "review-c",
+      "kind": "review",
+      "prompt": "stock이 2보다 크면 enough, 아니면 few를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "if (stock > 2) return 'enough';\nreturn 'few';",
+      "blocks": [
+        {
+          "blockId": "review-c-line-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "stock > 2이 참일 때 return 'enough'를 실행해요.",
+          "why": "입력에 따라 반환할 결과를 나누는 기준이에요.",
+          "misconception": "이 비교에는 경계와 같은 값이 포함되지 않아요.",
+          "prediction": {
+            "input": null,
+            "question": "if (stock > 2) return 'enough'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "few",
+            "explanation": "if (stock > 2) return 'enough'의 역할: stock > 2이 참일 때 return 'enough'를 실행해요.",
+            "observation": {
+              "probe": "observe(submission.solve(1));",
+              "expected": "few"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "review-c-line-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "control.if"
+          ],
+          "meaning": "'few'의 값을 solve를 호출한 곳에 반환해요.",
+          "why": "앞선 조건에서 반환하지 않은 경우에 이 줄까지 도달해요.",
+          "misconception": "따옴표 안의 few는 변수 이름이 아니라 문자열이에요.",
+          "prediction": {
+            "input": null,
+            "question": "return 'few'을 포함한 전체 코드를 실행했을 때, solve의 최종 반환값은 무엇일까요?",
+            "answer": "few",
+            "explanation": "return 'few'의 역할: 'few'의 값을 solve를 호출한 곳에 반환해요.",
+            "observation": {
+              "probe": "observe(submission.solve(1));",
+              "expected": "few"
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "stock > 2에서 경계와 같은 값이 포함되는지 먼저 확인해요.",
+        "if (비교식) return 참일 때 값; 뒤에 나머지 경우의 return을 놓아요.",
+        "if (stock > 2) return 'enough';\nreturn 'few';"
+      ],
+      "exercise": {
+        "id": "recovery-if-and-comparison-review-c",
+        "lessonId": "recovery-if-and-comparison",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-review-c-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "stock"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(1));"
+        },
+        "editable": {
+          "prefix": "export function solve(stock) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-if-and-comparison-review-c",
+        "contentRevision": "1",
+        "graderRevision": "recovery-if-and-comparison-review-c-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(1));",
+            "expected": "few"
+          },
+          {
+            "id": "case-2",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(2));",
+            "expected": "few"
+          },
+          {
+            "id": "case-3",
+            "label": "입력에 맞는 반환값을 확인해요",
+            "probe": "observe(submission.solve(3));",
+            "expected": "enough"
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return null;"
+      ],
+      "alternativeSources": [],
+      "examples": "입력 [1] → 반환 \"few\"\n입력 [2] → 반환 \"few\"",
+      "invocation": {
+        "signature": "solve(stock)",
+        "inputsDescription": "stock: 숫자 · 재고 수",
+        "call": "solve(1);",
+        "expected": "few",
+        "observation": {
+          "probe": "observe(submission.solve(1));",
+          "expected": "few"
+        }
+      }
+    }
+  ]
+}

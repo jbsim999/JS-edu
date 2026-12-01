@@ -1,0 +1,1707 @@
+{
+  "id": "recovery-object-properties",
+  "revision": "1",
+  "title": "객체 속성 읽기와 수정",
+  "conceptIds": [
+    "object.property"
+  ],
+  "prerequisites": [
+    "recovery-flow-and-scope"
+  ],
+  "stages": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "variantId": "predict-a"
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "variantId": "predict-b"
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "variantId": "guided-a"
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "variantId": "guided-b"
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "variantId": "repair-a"
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "variantId": "repair-b"
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "variantId": "transfer-a"
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "variantId": "transfer-b"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b",
+    "review-c"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "conceptIds": [
+        "object.property"
+      ],
+      "prompt": "객체의 속성 읽기",
+      "source": "return item.price;",
+      "initialSource": "",
+      "referenceSource": "return item.price;",
+      "invocation": {
+        "signature": "solve(item)",
+        "inputsDescription": "item: 이름과 가격을 가진 객체. 예: {name:\"pen\",price:300}",
+        "call": "solve({\"name\":\"pen\",\"price\":300})",
+        "expected": 300,
+        "observation": {
+          "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input); observe({result,after:input});",
+          "expected": {
+            "result": 300,
+            "after": {
+              "name": "pen",
+              "price": 300
+            }
+          }
+        },
+        "afterCall": {
+          "after": {
+            "name": "pen",
+            "price": 300
+          }
+        }
+      },
+      "examples": "solve({\"name\":\"pen\",\"price\":300}) → 300",
+      "blocks": [
+        {
+          "blockId": "predict-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "object.property"
+          ],
+          "meaning": "item.price는 item 객체의 price 속성에 들어 있는 숫자 300을 읽어요.",
+          "why": "상품 이름과 가격을 서로 다른 이름표에 담아 두고 필요한 값 하나만 골라 읽어요.",
+          "misconception": "점 뒤의 price는 새 변수가 아니에요. item 안에서 찾을 속성 이름이에요.",
+          "prediction": {
+            "input": [
+              {
+                "name": "pen",
+                "price": 300
+              }
+            ],
+            "question": "solve({name:\"pen\",price:300})이 반환하는 숫자를 적어 보세요.",
+            "answer": {
+              "result": 300,
+              "after": {
+                "name": "pen",
+                "price": 300
+              }
+            },
+            "explanation": "item.price는 item 객체의 price 속성에 들어 있는 숫자 300을 읽어요.",
+            "observation": {
+              "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": 300,
+                "after": {
+                  "name": "pen",
+                  "price": 300
+                }
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "상품 이름과 가격을 서로 다른 이름표에 담아 두고 필요한 값 하나만 골라 읽어요.",
+        "코드 모양을 한 부분만 살펴봐요: return item.price;",
+        "return item.price;"
+      ],
+      "exercise": {
+        "id": "recovery-object-properties-predict-a",
+        "lessonId": "recovery-object-properties",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-predict-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "item"
+          ],
+          "async": false,
+          "runProbe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(item) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-object-properties-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-predict-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "item.price는 item 객체의 price 속성에 들어 있는 숫자 300을 읽어요.",
+            "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": 300,
+              "after": {
+                "name": "pen",
+                "price": 300
+              }
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return item.name;"
+      ],
+      "alternativeSources": [
+        "return item[\"price\"];"
+      ],
+      "prediction": {
+        "question": "solve({name:\"pen\",price:300})이 반환하는 숫자를 적어 보세요.",
+        "answer": "300",
+        "explanation": "item.price는 item 객체의 price 속성에 들어 있는 숫자 300을 읽어요.",
+        "observation": {
+          "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input); observe({result,after:input});",
+          "expected": {
+            "result": 300,
+            "after": {
+              "name": "pen",
+              "price": 300
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "conceptIds": [
+        "object.property"
+      ],
+      "prompt": "const 객체의 속성 변경",
+      "source": "const item = { price: 300 };\nitem.price = 500;\nreturn item.price;",
+      "initialSource": "",
+      "referenceSource": "const item = { price: 300 };\nitem.price = 500;\nreturn item.price;",
+      "invocation": {
+        "signature": "solve()",
+        "inputsDescription": "입력값이 없는 함수예요.",
+        "call": "solve()",
+        "expected": 500,
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 500
+        }
+      },
+      "examples": "solve() → 500",
+      "blocks": [
+        {
+          "blockId": "predict-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 3
+          },
+          "conceptIds": [
+            "object.property"
+          ],
+          "meaning": "item이라는 이름은 같은 객체를 가리키고 그 안의 price만 500으로 바뀌어요.",
+          "why": "이름의 재할당과 객체 내용의 변경을 구분해야 수정 코드를 읽을 수 있어요.",
+          "misconception": "const가 객체 안의 모든 값까지 고정하는 것은 아니에요. item = 다른객체와 item.price = 500은 달라요.",
+          "prediction": {
+            "input": [],
+            "question": "마지막 item.price의 숫자는 300일까요, 500일까요?",
+            "answer": 500,
+            "explanation": "item이라는 이름은 같은 객체를 가리키고 그 안의 price만 500으로 바뀌어요.",
+            "observation": {
+              "probe": "observe(submission.solve());",
+              "expected": 500
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "이름의 재할당과 객체 내용의 변경을 구분해야 수정 코드를 읽을 수 있어요.",
+        "코드 모양을 한 부분만 살펴봐요: return item.price;",
+        "const item = { price: 300 };\nitem.price = 500;\nreturn item.price;"
+      ],
+      "exercise": {
+        "id": "recovery-object-properties-predict-b",
+        "lessonId": "recovery-object-properties",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-predict-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [],
+          "async": false,
+          "runProbe": "observe(submission.solve());"
+        },
+        "editable": {
+          "prefix": "export function solve() {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-object-properties-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-predict-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "item이라는 이름은 같은 객체를 가리키고 그 안의 price만 500으로 바뀌어요.",
+            "probe": "observe(submission.solve());",
+            "expected": 500
+          }
+        ]
+      },
+      "incorrectSources": [
+        "const item={price:300};return item.price;"
+      ],
+      "alternativeSources": [
+        "const item={price:300};item[\"price\"]=500;return item.price;"
+      ],
+      "prediction": {
+        "question": "마지막 item.price의 숫자는 300일까요, 500일까요?",
+        "answer": "500",
+        "explanation": "item이라는 이름은 같은 객체를 가리키고 그 안의 price만 500으로 바뀌어요.",
+        "observation": {
+          "probe": "observe(submission.solve());",
+          "expected": 500
+        }
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "conceptIds": [
+        "object.property"
+      ],
+      "prompt": "두 입력을 name·price 속성에 담은 객체를 만들어 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "const item = { name: name, price: price };\nreturn item;",
+      "invocation": {
+        "signature": "solve(name, price)",
+        "inputsDescription": "name: 상품 이름 문자열 · price: 가격 숫자",
+        "call": "solve(\"pen\", 300)",
+        "expected": {
+          "name": "pen",
+          "price": 300
+        },
+        "observation": {
+          "probe": "observe(submission.solve(\"pen\", 300));",
+          "expected": {
+            "name": "pen",
+            "price": 300
+          }
+        }
+      },
+      "examples": "solve(\"pen\", 300) → {\"name\":\"pen\",\"price\":300}\nsolve(\"book\", 0) → {\"name\":\"book\",\"price\":0}",
+      "blocks": [
+        {
+          "blockId": "guided-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "object.property"
+          ],
+          "meaning": "name과 price라는 두 속성을 가진 객체를 만들고 각 입력값을 넣어요.",
+          "why": "상품의 두 값을 하나의 묶음으로 전달할 수 있게 속성 이름을 붙여요.",
+          "misconception": "name: name에서 콜론 왼쪽은 속성 이름이고 오른쪽은 입력값을 읽는 이름이에요.",
+          "prediction": {
+            "input": [
+              "pen",
+              300
+            ],
+            "question": "solve(\"pen\", 300)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "name": "pen",
+              "price": 300
+            },
+            "explanation": "중괄호 안의 name: name은 속성 이름 name에 입력 name의 값을 넣어요.",
+            "observation": {
+              "probe": "observe(submission.solve(\"pen\", 300));",
+              "expected": {
+                "name": "pen",
+                "price": 300
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-a-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "object.property"
+          ],
+          "meaning": "두 속성이 담긴 item 객체 전체를 반환해요.",
+          "why": "다음 코드가 이름과 가격을 함께 읽을 수 있도록 객체 전체를 보내요.",
+          "misconception": "return item.price는 객체가 아니라 가격 숫자 하나만 반환해요.",
+          "prediction": {
+            "input": [
+              "pen",
+              300
+            ],
+            "question": "solve(\"pen\", 300)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "name": "pen",
+              "price": 300
+            },
+            "explanation": "중괄호 안의 name: name은 속성 이름 name에 입력 name의 값을 넣어요.",
+            "observation": {
+              "probe": "observe(submission.solve(\"pen\", 300));",
+              "expected": {
+                "name": "pen",
+                "price": 300
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "한 상품의 서로 관련된 값을 하나의 객체로 묶어 다음 함수에 전달할 수 있어요.",
+        "코드 모양을 한 부분만 살펴봐요: return item;",
+        "const item = { name: name, price: price };\nreturn item;"
+      ],
+      "exercise": {
+        "id": "recovery-object-properties-guided-a",
+        "lessonId": "recovery-object-properties",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-guided-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "name",
+            "price"
+          ],
+          "async": false,
+          "runProbe": "observe(submission.solve(\"pen\", 300));"
+        },
+        "editable": {
+          "prefix": "export function solve(name, price) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-object-properties-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-guided-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "중괄호 안의 name: name은 속성 이름 name에 입력 name의 값을 넣어요.",
+            "probe": "observe(submission.solve(\"pen\", 300));",
+            "expected": {
+              "name": "pen",
+              "price": 300
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "중괄호 안의 name: name은 속성 이름 name에 입력 name의 값을 넣어요.",
+            "probe": "observe(submission.solve(\"book\", 0));",
+            "expected": {
+              "name": "book",
+              "price": 0
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return {name:price,price:name};"
+      ],
+      "alternativeSources": [
+        "const item={};item.name=name;item.price=price;return item;"
+      ]
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "conceptIds": [
+        "object.property"
+      ],
+      "prompt": "입력 item의 price를 nextPrice로 바꾸고 바뀐 가격을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "item.price = nextPrice;\nreturn item.price;",
+      "invocation": {
+        "signature": "solve(item, nextPrice)",
+        "inputsDescription": "item: 이름과 가격을 가진 객체. 예: {name:\"pen\",price:300} · nextPrice: 새 가격 숫자",
+        "call": "solve({\"name\":\"pen\",\"price\":300}, 500)",
+        "expected": 500,
+        "observation": {
+          "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input, 500); observe({result,after:input});",
+          "expected": {
+            "result": 500,
+            "after": {
+              "name": "pen",
+              "price": 500
+            }
+          }
+        },
+        "afterCall": {
+          "after": {
+            "name": "pen",
+            "price": 500
+          }
+        }
+      },
+      "examples": "solve({\"name\":\"pen\",\"price\":300}, 500) → 500 · 바뀐 첫 입력 {\"name\":\"pen\",\"price\":500}\nsolve({\"name\":\"book\",\"price\":800}, 0) → 0 · 바뀐 첫 입력 {\"name\":\"book\",\"price\":0}",
+      "blocks": [
+        {
+          "blockId": "guided-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "object.property"
+          ],
+          "meaning": "입력 객체 item의 price 속성에 새 숫자를 대입해요.",
+          "why": "호출한 곳에서도 새 가격을 읽어야 하므로 같은 객체의 속성을 수정해요.",
+          "misconception": "item = nextPrice는 객체 내부의 price를 바꾸는 코드가 아니에요.",
+          "prediction": {
+            "input": [
+              {
+                "name": "pen",
+                "price": 300
+              },
+              500
+            ],
+            "question": "solve({\"name\":\"pen\",\"price\":300}, 500)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": 500,
+              "after": {
+                "name": "pen",
+                "price": 500
+              }
+            },
+            "explanation": "객체의 기존 price 속성에 새 가격을 넣고 그 값을 반환해요.",
+            "observation": {
+              "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input, 500); observe({result,after:input});",
+              "expected": {
+                "result": 500,
+                "after": {
+                  "name": "pen",
+                  "price": 500
+                }
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        },
+        {
+          "blockId": "guided-b-block-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "object.property"
+          ],
+          "meaning": "수정한 속성을 다시 읽어 반환해요.",
+          "why": "요구한 결과는 객체 전체가 아니라 바뀐 가격 숫자예요.",
+          "misconception": "속성을 수정했다고 그 값이 자동으로 함수의 반환값이 되지는 않아요.",
+          "prediction": {
+            "input": [
+              {
+                "name": "pen",
+                "price": 300
+              },
+              500
+            ],
+            "question": "solve({\"name\":\"pen\",\"price\":300}, 500)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": 500,
+              "after": {
+                "name": "pen",
+                "price": 500
+              }
+            },
+            "explanation": "객체의 기존 price 속성에 새 가격을 넣고 그 값을 반환해요.",
+            "observation": {
+              "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input, 500); observe({result,after:input});",
+              "expected": {
+                "result": 500,
+                "after": {
+                  "name": "pen",
+                  "price": 500
+                }
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "호출한 곳도 같은 객체를 보고 있으므로 입력 객체에 수정 결과를 남길 수 있어요.",
+        "코드 모양을 한 부분만 살펴봐요: return item.price;",
+        "item.price = nextPrice;\nreturn item.price;"
+      ],
+      "exercise": {
+        "id": "recovery-object-properties-guided-b",
+        "lessonId": "recovery-object-properties",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-guided-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "item",
+            "nextPrice"
+          ],
+          "async": false,
+          "runProbe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input, 500); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(item, nextPrice) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-object-properties-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-guided-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "객체의 기존 price 속성에 새 가격을 넣고 그 값을 반환해요.",
+            "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input, 500); observe({result,after:input});",
+            "expected": {
+              "result": 500,
+              "after": {
+                "name": "pen",
+                "price": 500
+              }
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "객체의 기존 price 속성에 새 가격을 넣고 그 값을 반환해요.",
+            "probe": "const input={\"name\":\"book\",\"price\":800}; const result=submission.solve(input, 0); observe({result,after:input});",
+            "expected": {
+              "result": 0,
+              "after": {
+                "name": "book",
+                "price": 0
+              }
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return nextPrice;"
+      ],
+      "alternativeSources": [
+        "item[\"price\"]=nextPrice;return nextPrice;"
+      ]
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "conceptIds": [
+        "object.property"
+      ],
+      "prompt": "상품 이름이 아니라 가격을 반환하도록 점 뒤의 속성 이름을 고치세요.",
+      "source": "return item.name;",
+      "initialSource": "return item.name;",
+      "referenceSource": "return item.price;",
+      "invocation": {
+        "signature": "solve(item)",
+        "inputsDescription": "item: 이름과 가격을 가진 객체. 예: {name:\"pen\",price:300}",
+        "call": "solve({\"name\":\"pen\",\"price\":300})",
+        "expected": 300,
+        "observation": {
+          "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input); observe({result,after:input});",
+          "expected": {
+            "result": 300,
+            "after": {
+              "name": "pen",
+              "price": 300
+            }
+          }
+        },
+        "afterCall": {
+          "after": {
+            "name": "pen",
+            "price": 300
+          }
+        }
+      },
+      "examples": "solve({\"name\":\"pen\",\"price\":300}) → 300\nsolve({\"name\":\"cup\",\"price\":0}) → 0",
+      "blocks": [
+        {
+          "blockId": "repair-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "object.property"
+          ],
+          "meaning": "price 속성을 읽으면 문자열 이름 대신 숫자 가격이 나와요.",
+          "why": "객체를 넘겨받는 함수는 필요한 속성을 정확히 골라야 해요.",
+          "misconception": "item.name과 item.price는 같은 객체 안에 있어도 서로 다른 값이에요.",
+          "prediction": {
+            "input": [
+              {
+                "name": "pen",
+                "price": 300
+              }
+            ],
+            "question": "solve({\"name\":\"pen\",\"price\":300})을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": 300,
+              "after": {
+                "name": "pen",
+                "price": 300
+              }
+            },
+            "explanation": "price 속성을 읽으면 문자열 이름 대신 숫자 가격이 나와요.",
+            "observation": {
+              "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": 300,
+                "after": {
+                  "name": "pen",
+                  "price": 300
+                }
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "객체를 넘겨받는 함수는 필요한 속성을 정확히 골라야 해요.",
+        "코드 모양을 한 부분만 살펴봐요: return item.price;",
+        "return item.price;"
+      ],
+      "exercise": {
+        "id": "recovery-object-properties-repair-a",
+        "lessonId": "recovery-object-properties",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-repair-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "item"
+          ],
+          "async": false,
+          "runProbe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(item) {\n",
+          "suffix": "\n}\n",
+          "initialBody": "return item.name;"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-object-properties-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-repair-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "price 속성을 읽으면 문자열 이름 대신 숫자 가격이 나와요.",
+            "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": 300,
+              "after": {
+                "name": "pen",
+                "price": 300
+              }
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "price 속성을 읽으면 문자열 이름 대신 숫자 가격이 나와요.",
+            "probe": "const input={\"name\":\"cup\",\"price\":0}; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": 0,
+              "after": {
+                "name": "cup",
+                "price": 0
+              }
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return item.name;"
+      ],
+      "alternativeSources": [
+        "const price=item.price;return price;"
+      ]
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "conceptIds": [
+        "object.property"
+      ],
+      "prompt": "계산만 하는 줄을 고쳐 item.price를 실제로 amount만큼 올리고 반환하세요.",
+      "source": "item.price + amount;\nreturn item.price;",
+      "initialSource": "item.price + amount;\nreturn item.price;",
+      "referenceSource": "item.price = item.price + amount;\nreturn item.price;",
+      "invocation": {
+        "signature": "solve(item, amount)",
+        "inputsDescription": "item: 이름과 가격을 가진 객체. 예: {name:\"pen\",price:300} · amount: 가격에 더할 숫자",
+        "call": "solve({\"name\":\"pen\",\"price\":300}, 50)",
+        "expected": 350,
+        "observation": {
+          "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input, 50); observe({result,after:input});",
+          "expected": {
+            "result": 350,
+            "after": {
+              "name": "pen",
+              "price": 350
+            }
+          }
+        },
+        "afterCall": {
+          "after": {
+            "name": "pen",
+            "price": 350
+          }
+        }
+      },
+      "examples": "solve({\"name\":\"pen\",\"price\":300}, 50) → 350 · 바뀐 첫 입력 {\"name\":\"pen\",\"price\":350}\nsolve({\"name\":\"cup\",\"price\":0}, 20) → 20 · 바뀐 첫 입력 {\"name\":\"cup\",\"price\":20}",
+      "blocks": [
+        {
+          "blockId": "repair-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "object.property"
+          ],
+          "meaning": "기존 가격에 amount를 더한 결과를 같은 속성에 다시 넣어요.",
+          "why": "객체를 수정하라는 요구에서는 계산 결과뿐 아니라 입력 객체의 변화도 남아야 해요.",
+          "misconception": "item.price + amount는 읽고 계산할 뿐이에요. 대입하지 않으면 price는 원래 값으로 남아요.",
+          "prediction": {
+            "input": [
+              {
+                "name": "pen",
+                "price": 300
+              },
+              50
+            ],
+            "question": "solve({\"name\":\"pen\",\"price\":300}, 50)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": 350,
+              "after": {
+                "name": "pen",
+                "price": 350
+              }
+            },
+            "explanation": "기존 가격에 amount를 더한 결과를 같은 속성에 다시 넣어요.",
+            "observation": {
+              "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input, 50); observe({result,after:input});",
+              "expected": {
+                "result": 350,
+                "after": {
+                  "name": "pen",
+                  "price": 350
+                }
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "객체를 수정하라는 요구에서는 계산 결과뿐 아니라 입력 객체의 변화도 남아야 해요.",
+        "코드 모양을 한 부분만 살펴봐요: item.price = item.price + amount;",
+        "item.price = item.price + amount;\nreturn item.price;"
+      ],
+      "exercise": {
+        "id": "recovery-object-properties-repair-b",
+        "lessonId": "recovery-object-properties",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-repair-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "item",
+            "amount"
+          ],
+          "async": false,
+          "runProbe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input, 50); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(item, amount) {\n",
+          "suffix": "\n}\n",
+          "initialBody": "item.price + amount;\nreturn item.price;"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-object-properties-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-repair-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "기존 가격에 amount를 더한 결과를 같은 속성에 다시 넣어요.",
+            "probe": "const input={\"name\":\"pen\",\"price\":300}; const result=submission.solve(input, 50); observe({result,after:input});",
+            "expected": {
+              "result": 350,
+              "after": {
+                "name": "pen",
+                "price": 350
+              }
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "기존 가격에 amount를 더한 결과를 같은 속성에 다시 넣어요.",
+            "probe": "const input={\"name\":\"cup\",\"price\":0}; const result=submission.solve(input, 20); observe({result,after:input});",
+            "expected": {
+              "result": 20,
+              "after": {
+                "name": "cup",
+                "price": 20
+              }
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return item.price+amount;"
+      ],
+      "alternativeSources": [
+        "item.price+=amount;return item.price;"
+      ]
+    },
+    {
+      "id": "transfer-a",
+      "kind": "independent",
+      "conceptIds": [
+        "object.property"
+      ],
+      "prompt": "item.price와 item.quantity를 곱한 상품 금액을 반환하세요. 객체는 바꾸지 않아요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "return item.price * item.quantity;",
+      "invocation": {
+        "signature": "solve(item)",
+        "inputsDescription": "item: price와 quantity가 숫자인 객체",
+        "call": "solve({\"price\":300,\"quantity\":2})",
+        "expected": 600,
+        "observation": {
+          "probe": "const input={\"price\":300,\"quantity\":2}; const result=submission.solve(input); observe({result,after:input});",
+          "expected": {
+            "result": 600,
+            "after": {
+              "price": 300,
+              "quantity": 2
+            }
+          }
+        },
+        "afterCall": {
+          "after": {
+            "price": 300,
+            "quantity": 2
+          }
+        }
+      },
+      "examples": "solve({\"price\":300,\"quantity\":2}) → 600\nsolve({\"price\":800,\"quantity\":0}) → 0",
+      "blocks": [
+        {
+          "blockId": "transfer-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "object.property"
+          ],
+          "meaning": "한 개 가격과 수량을 객체에서 각각 읽어 곱해요.",
+          "why": "한 상품의 금액은 price 속성 하나가 아니라 가격과 수량 두 값으로 계산해요.",
+          "misconception": "속성 두 개를 더하면 상품 금액이 아니에요. 같은 상품을 수량만큼 산다는 뜻을 곱셈으로 옮겨요.",
+          "prediction": {
+            "input": [
+              {
+                "price": 300,
+                "quantity": 2
+              }
+            ],
+            "question": "solve({\"price\":300,\"quantity\":2})을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": 600,
+              "after": {
+                "price": 300,
+                "quantity": 2
+              }
+            },
+            "explanation": "한 개 가격과 수량을 객체에서 각각 읽어 곱해요.",
+            "observation": {
+              "probe": "const input={\"price\":300,\"quantity\":2}; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": 600,
+                "after": {
+                  "price": 300,
+                  "quantity": 2
+                }
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "한 상품의 금액은 price 속성 하나가 아니라 가격과 수량 두 값으로 계산해요.",
+        "코드 모양을 한 부분만 살펴봐요: return item.price * item.quantity;",
+        "return item.price * item.quantity;"
+      ],
+      "exercise": {
+        "id": "recovery-object-properties-transfer-a",
+        "lessonId": "recovery-object-properties",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-transfer-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "item"
+          ],
+          "async": false,
+          "runProbe": "const input={\"price\":300,\"quantity\":2}; const result=submission.solve(input); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(item) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-object-properties-transfer-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-transfer-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "한 개 가격과 수량을 객체에서 각각 읽어 곱해요.",
+            "probe": "const input={\"price\":300,\"quantity\":2}; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": 600,
+              "after": {
+                "price": 300,
+                "quantity": 2
+              }
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "한 개 가격과 수량을 객체에서 각각 읽어 곱해요.",
+            "probe": "const input={\"price\":800,\"quantity\":0}; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": 0,
+              "after": {
+                "price": 800,
+                "quantity": 0
+              }
+            }
+          },
+          {
+            "id": "case-3",
+            "label": "한 개 가격과 수량을 객체에서 각각 읽어 곱해요.",
+            "probe": "const input={\"price\":50,\"quantity\":3}; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": 150,
+              "after": {
+                "price": 50,
+                "quantity": 3
+              }
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return item.price+item.quantity;"
+      ],
+      "alternativeSources": [
+        "const price=item.price;const quantity=item.quantity;return quantity*price;"
+      ]
+    },
+    {
+      "id": "transfer-b",
+      "kind": "independent",
+      "conceptIds": [
+        "object.property"
+      ],
+      "prompt": "item.stock을 sold만큼 줄이고 남은 stock 숫자를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "item.stock = item.stock - sold;\nreturn item.stock;",
+      "invocation": {
+        "signature": "solve(item, sold)",
+        "inputsDescription": "item: name과 stock을 가진 객체 · sold: 판매한 수량 숫자",
+        "call": "solve({\"name\":\"pen\",\"stock\":8}, 3)",
+        "expected": 5,
+        "observation": {
+          "probe": "const input={\"name\":\"pen\",\"stock\":8}; const result=submission.solve(input, 3); observe({result,after:input});",
+          "expected": {
+            "result": 5,
+            "after": {
+              "name": "pen",
+              "stock": 5
+            }
+          }
+        },
+        "afterCall": {
+          "after": {
+            "name": "pen",
+            "stock": 5
+          }
+        }
+      },
+      "examples": "solve({\"name\":\"pen\",\"stock\":8}, 3) → 5 · 바뀐 첫 입력 {\"name\":\"pen\",\"stock\":5}\nsolve({\"name\":\"cup\",\"stock\":2}, 2) → 0 · 바뀐 첫 입력 {\"name\":\"cup\",\"stock\":0}",
+      "blocks": [
+        {
+          "blockId": "transfer-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "object.property"
+          ],
+          "meaning": "현재 재고에서 판매 수량을 뺀 결과를 stock 속성에 남겨요.",
+          "why": "재고를 조회하는 다음 코드도 줄어든 값을 읽어야 하므로 원본 객체를 수정해요.",
+          "misconception": "남은 수량만 계산해 반환하면 원본 item.stock은 줄어들지 않아요.",
+          "prediction": {
+            "input": [
+              {
+                "name": "pen",
+                "stock": 8
+              },
+              3
+            ],
+            "question": "solve({\"name\":\"pen\",\"stock\":8}, 3)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": 5,
+              "after": {
+                "name": "pen",
+                "stock": 5
+              }
+            },
+            "explanation": "현재 재고에서 판매 수량을 뺀 결과를 stock 속성에 남겨요.",
+            "observation": {
+              "probe": "const input={\"name\":\"pen\",\"stock\":8}; const result=submission.solve(input, 3); observe({result,after:input});",
+              "expected": {
+                "result": 5,
+                "after": {
+                  "name": "pen",
+                  "stock": 5
+                }
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "재고를 조회하는 다음 코드도 줄어든 값을 읽어야 하므로 원본 객체를 수정해요.",
+        "코드 모양을 한 부분만 살펴봐요: item.stock = item.stock - sold;",
+        "item.stock = item.stock - sold;\nreturn item.stock;"
+      ],
+      "exercise": {
+        "id": "recovery-object-properties-transfer-b",
+        "lessonId": "recovery-object-properties",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-transfer-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "item",
+            "sold"
+          ],
+          "async": false,
+          "runProbe": "const input={\"name\":\"pen\",\"stock\":8}; const result=submission.solve(input, 3); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(item, sold) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-object-properties-transfer-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-transfer-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "현재 재고에서 판매 수량을 뺀 결과를 stock 속성에 남겨요.",
+            "probe": "const input={\"name\":\"pen\",\"stock\":8}; const result=submission.solve(input, 3); observe({result,after:input});",
+            "expected": {
+              "result": 5,
+              "after": {
+                "name": "pen",
+                "stock": 5
+              }
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "현재 재고에서 판매 수량을 뺀 결과를 stock 속성에 남겨요.",
+            "probe": "const input={\"name\":\"cup\",\"stock\":2}; const result=submission.solve(input, 2); observe({result,after:input});",
+            "expected": {
+              "result": 0,
+              "after": {
+                "name": "cup",
+                "stock": 0
+              }
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return item.stock-sold;"
+      ],
+      "alternativeSources": [
+        "item.stock-=sold;return item.stock;"
+      ]
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "conceptIds": [
+        "object.property"
+      ],
+      "prompt": "first와 last 사이에 공백 하나를 넣어 전체 이름을 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "return person.first + \" \" + person.last;",
+      "invocation": {
+        "signature": "solve(person)",
+        "inputsDescription": "person: first와 last가 문자열인 객체",
+        "call": "solve({\"first\":\"Mina\",\"last\":\"Kim\"})",
+        "expected": "Mina Kim",
+        "observation": {
+          "probe": "const input={\"first\":\"Mina\",\"last\":\"Kim\"}; const result=submission.solve(input); observe({result,after:input});",
+          "expected": {
+            "result": "Mina Kim",
+            "after": {
+              "first": "Mina",
+              "last": "Kim"
+            }
+          }
+        },
+        "afterCall": {
+          "after": {
+            "first": "Mina",
+            "last": "Kim"
+          }
+        }
+      },
+      "examples": "solve({\"first\":\"Mina\",\"last\":\"Kim\"}) → \"Mina Kim\"\nsolve({\"first\":\"Jin\",\"last\":\"Lee\"}) → \"Jin Lee\"",
+      "blocks": [
+        {
+          "blockId": "review-a-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "object.property"
+          ],
+          "meaning": "객체에서 두 문자열을 읽고 가운데 공백을 덧붙여요.",
+          "why": "서로 다른 속성을 읽어 새 문자열을 만드는 상황에서도 점 표기를 사용할 수 있어요.",
+          "misconception": "문자열 연결의 +는 숫자 덧셈과 결과 자료형이 달라요. 공백도 문자열 값으로 적어야 해요.",
+          "prediction": {
+            "input": [
+              {
+                "first": "Mina",
+                "last": "Kim"
+              }
+            ],
+            "question": "solve({\"first\":\"Mina\",\"last\":\"Kim\"})을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": "Mina Kim",
+              "after": {
+                "first": "Mina",
+                "last": "Kim"
+              }
+            },
+            "explanation": "객체에서 두 문자열을 읽고 가운데 공백을 덧붙여요.",
+            "observation": {
+              "probe": "const input={\"first\":\"Mina\",\"last\":\"Kim\"}; const result=submission.solve(input); observe({result,after:input});",
+              "expected": {
+                "result": "Mina Kim",
+                "after": {
+                  "first": "Mina",
+                  "last": "Kim"
+                }
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "서로 다른 속성을 읽어 새 문자열을 만드는 상황에서도 점 표기를 사용할 수 있어요.",
+        "코드 모양을 한 부분만 살펴봐요: return person.first + \" \" + person.last;",
+        "return person.first + \" \" + person.last;"
+      ],
+      "exercise": {
+        "id": "recovery-object-properties-review-a",
+        "lessonId": "recovery-object-properties",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-review-a-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "person"
+          ],
+          "async": false,
+          "runProbe": "const input={\"first\":\"Mina\",\"last\":\"Kim\"}; const result=submission.solve(input); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(person) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-object-properties-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-review-a-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "객체에서 두 문자열을 읽고 가운데 공백을 덧붙여요.",
+            "probe": "const input={\"first\":\"Mina\",\"last\":\"Kim\"}; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": "Mina Kim",
+              "after": {
+                "first": "Mina",
+                "last": "Kim"
+              }
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "객체에서 두 문자열을 읽고 가운데 공백을 덧붙여요.",
+            "probe": "const input={\"first\":\"Jin\",\"last\":\"Lee\"}; const result=submission.solve(input); observe({result,after:input});",
+            "expected": {
+              "result": "Jin Lee",
+              "after": {
+                "first": "Jin",
+                "last": "Lee"
+              }
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return person.first+person.last;"
+      ],
+      "alternativeSources": [
+        "const first=person.first;const last=person.last;return first+\" \"+last;"
+      ]
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "conceptIds": [
+        "object.property"
+      ],
+      "prompt": "price에서 discount를 뺀 값을 item.price에 남기고 객체 전체를 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "item.price = item.price - discount;\nreturn item;",
+      "invocation": {
+        "signature": "solve(item, discount)",
+        "inputsDescription": "item: price가 숫자인 객체 · discount: 뺄 금액 숫자",
+        "call": "solve({\"price\":1000}, 200)",
+        "expected": {
+          "price": 800
+        },
+        "observation": {
+          "probe": "const input={\"price\":1000}; const result=submission.solve(input, 200); observe({result,after:input});",
+          "expected": {
+            "result": {
+              "price": 800
+            },
+            "after": {
+              "price": 800
+            }
+          }
+        },
+        "afterCall": {
+          "after": {
+            "price": 800
+          }
+        }
+      },
+      "examples": "solve({\"price\":1000}, 200) → {\"price\":800} · 바뀐 첫 입력 {\"price\":800}\nsolve({\"price\":50}, 50) → {\"price\":0} · 바뀐 첫 입력 {\"price\":0}",
+      "blocks": [
+        {
+          "blockId": "review-b-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "object.property"
+          ],
+          "meaning": "가격 속성을 바꾼 뒤 숫자가 아니라 그 객체 전체를 반환해요.",
+          "why": "호출한 곳이 나머지 속성도 함께 사용할 수 있게 수정한 묶음을 돌려줘요.",
+          "misconception": "수정하는 위치와 반환하는 대상은 별개예요. return item.price는 숫자만 반환해요.",
+          "prediction": {
+            "input": [
+              {
+                "price": 1000
+              },
+              200
+            ],
+            "question": "solve({\"price\":1000}, 200)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": {
+                "price": 800
+              },
+              "after": {
+                "price": 800
+              }
+            },
+            "explanation": "가격 속성을 바꾼 뒤 숫자가 아니라 그 객체 전체를 반환해요.",
+            "observation": {
+              "probe": "const input={\"price\":1000}; const result=submission.solve(input, 200); observe({result,after:input});",
+              "expected": {
+                "result": {
+                  "price": 800
+                },
+                "after": {
+                  "price": 800
+                }
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "호출한 곳이 나머지 속성도 함께 사용할 수 있게 수정한 묶음을 돌려줘요.",
+        "코드 모양을 한 부분만 살펴봐요: item.price = item.price - discount;",
+        "item.price = item.price - discount;\nreturn item;"
+      ],
+      "exercise": {
+        "id": "recovery-object-properties-review-b",
+        "lessonId": "recovery-object-properties",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-review-b-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "item",
+            "discount"
+          ],
+          "async": false,
+          "runProbe": "const input={\"price\":1000}; const result=submission.solve(input, 200); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(item, discount) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-object-properties-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-review-b-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "가격 속성을 바꾼 뒤 숫자가 아니라 그 객체 전체를 반환해요.",
+            "probe": "const input={\"price\":1000}; const result=submission.solve(input, 200); observe({result,after:input});",
+            "expected": {
+              "result": {
+                "price": 800
+              },
+              "after": {
+                "price": 800
+              }
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "가격 속성을 바꾼 뒤 숫자가 아니라 그 객체 전체를 반환해요.",
+            "probe": "const input={\"price\":50}; const result=submission.solve(input, 50); observe({result,after:input});",
+            "expected": {
+              "result": {
+                "price": 0
+              },
+              "after": {
+                "price": 0
+              }
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "item.price-=discount;return item.price;"
+      ],
+      "alternativeSources": [
+        "item[\"price\"]-=discount;return item;"
+      ]
+    },
+    {
+      "id": "review-c",
+      "kind": "review",
+      "conceptIds": [
+        "object.property"
+      ],
+      "prompt": "person.age가 limit 이상인지 true 또는 false로 반환하세요.",
+      "source": "",
+      "initialSource": "",
+      "referenceSource": "return person.age >= limit;",
+      "invocation": {
+        "signature": "solve(person, limit)",
+        "inputsDescription": "person: age가 숫자인 객체 · limit: 기준 나이 숫자",
+        "call": "solve({\"age\":20}, 20)",
+        "expected": true,
+        "observation": {
+          "probe": "const input={\"age\":20}; const result=submission.solve(input, 20); observe({result,after:input});",
+          "expected": {
+            "result": true,
+            "after": {
+              "age": 20
+            }
+          }
+        },
+        "afterCall": {
+          "after": {
+            "age": 20
+          }
+        }
+      },
+      "examples": "solve({\"age\":20}, 20) → true\nsolve({\"age\":19}, 20) → false",
+      "blocks": [
+        {
+          "blockId": "review-c-block-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "object.property"
+          ],
+          "meaning": "객체 속성을 비교식의 왼쪽 값으로 읽어 기준 이상인지 판단해요.",
+          "why": "객체에서 읽은 값도 앞에서 배운 숫자 비교에 그대로 사용할 수 있어요.",
+          "misconception": "age라는 속성의 존재 여부와 그 숫자가 기준 이상인지는 다른 질문이에요.",
+          "prediction": {
+            "input": [
+              {
+                "age": 20
+              },
+              20
+            ],
+            "question": "solve({\"age\":20}, 20)을 끝까지 실행한 뒤 반환되는 값은 무엇일까요?",
+            "answer": {
+              "result": true,
+              "after": {
+                "age": 20
+              }
+            },
+            "explanation": "객체 속성을 비교식의 왼쪽 값으로 읽어 기준 이상인지 판단해요.",
+            "observation": {
+              "probe": "const input={\"age\":20}; const result=submission.solve(input, 20); observe({result,after:input});",
+              "expected": {
+                "result": true,
+                "after": {
+                  "age": 20
+                }
+              }
+            }
+          },
+          "reviewStatus": "authored-awaiting-independent-review",
+          "reviewedAgainstRevision": "1"
+        }
+      ],
+      "hints": [
+        "객체에서 읽은 값도 앞에서 배운 숫자 비교에 그대로 사용할 수 있어요.",
+        "코드 모양을 한 부분만 살펴봐요: return person.age >= limit;",
+        "return person.age >= limit;"
+      ],
+      "exercise": {
+        "id": "recovery-object-properties-review-c",
+        "lessonId": "recovery-object-properties",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-review-c-checks-1",
+        "profileId": "ecmascript-2026",
+        "profileByVersion": {
+          "ES2026": "ecmascript-2026"
+        },
+        "executionVerified": false,
+        "runner": {
+          "kind": "function-body",
+          "exportName": "solve",
+          "parameters": [
+            "person",
+            "limit"
+          ],
+          "async": false,
+          "runProbe": "const input={\"age\":20}; const result=submission.solve(input, 20); observe({result,after:input});"
+        },
+        "editable": {
+          "prefix": "export function solve(person, limit) {\n",
+          "suffix": "\n}\n",
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-object-properties-review-c",
+        "contentRevision": "1",
+        "graderRevision": "recovery-object-properties-review-c-checks-1",
+        "cases": [
+          {
+            "id": "case-1",
+            "label": "객체 속성을 비교식의 왼쪽 값으로 읽어 기준 이상인지 판단해요.",
+            "probe": "const input={\"age\":20}; const result=submission.solve(input, 20); observe({result,after:input});",
+            "expected": {
+              "result": true,
+              "after": {
+                "age": 20
+              }
+            }
+          },
+          {
+            "id": "case-2",
+            "label": "객체 속성을 비교식의 왼쪽 값으로 읽어 기준 이상인지 판단해요.",
+            "probe": "const input={\"age\":19}; const result=submission.solve(input, 20); observe({result,after:input});",
+            "expected": {
+              "result": false,
+              "after": {
+                "age": 19
+              }
+            }
+          },
+          {
+            "id": "case-3",
+            "label": "객체 속성을 비교식의 왼쪽 값으로 읽어 기준 이상인지 판단해요.",
+            "probe": "const input={\"age\":21}; const result=submission.solve(input, 20); observe({result,after:input});",
+            "expected": {
+              "result": true,
+              "after": {
+                "age": 21
+              }
+            }
+          }
+        ]
+      },
+      "incorrectSources": [
+        "return person.age>limit;"
+      ],
+      "alternativeSources": [
+        "if(person.age<limit)return false;return true;"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,963 @@
+{
+  "id": "recovery-typescript-values",
+  "track": "typescript",
+  "revision": "1",
+  "title": "기본 타입과 타입 추론",
+  "conceptIds": [
+    "typescript.values"
+  ],
+  "prerequisites": [
+    "recovery-cart-summary"
+  ],
+  "officialSource": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+  "stages": [
+    {
+      "id": "stage-1",
+      "kind": "predict",
+      "variantId": "predict-a",
+      "title": "결과 먼저 생각하기"
+    },
+    {
+      "id": "stage-2",
+      "kind": "predict",
+      "variantId": "predict-b",
+      "title": "다른 예로 확인하기"
+    },
+    {
+      "id": "stage-3",
+      "kind": "guided",
+      "variantId": "guided-a",
+      "title": "예제 따라 쓰기"
+    },
+    {
+      "id": "stage-4",
+      "kind": "guided",
+      "variantId": "guided-b",
+      "title": "코드 연결하기"
+    },
+    {
+      "id": "stage-5",
+      "kind": "repair",
+      "variantId": "repair-a",
+      "title": "잘못된 타입 고치기"
+    },
+    {
+      "id": "stage-6",
+      "kind": "repair",
+      "variantId": "repair-b",
+      "title": "다시 고쳐 보기"
+    },
+    {
+      "id": "stage-7",
+      "kind": "independent",
+      "variantId": "independent-a",
+      "title": "새 문제 적용하기"
+    },
+    {
+      "id": "stage-8",
+      "kind": "independent",
+      "variantId": "independent-b",
+      "title": "혼자 다시 써 보기"
+    }
+  ],
+  "reviewVariants": [
+    "review-a",
+    "review-b"
+  ],
+  "variants": [
+    {
+      "id": "predict-a",
+      "kind": "predict",
+      "prompt": "이름표로 변수의 타입 적기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "const userName: string = \"Mina\";",
+      "initialSource": "",
+      "referenceSource": "const userName: string = \"Mina\";",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "이름표로 변수의 타입 적기",
+        "expected": "string"
+      },
+      "examples": "const userName: string = \"Mina\";",
+      "blocks": [
+        {
+          "blockId": "predict-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.values"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "기본 타입과 타입 추론에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "이름표로 변수의 타입 적기",
+            "answer": "string",
+            "explanation": "string처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 기본 타입과 타입 추론이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "const userName: string = \"Mina\";"
+      ],
+      "exampleSource": "const userName: string = \"Mina\";",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-values-predict-a",
+        "lessonId": "recovery-typescript-values",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-predict-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "const userName: string = \"Mina\";",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-values-predict-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-predict-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "이름표로 변수의 타입 적기",
+        "answer": "string",
+        "explanation": "기본 타입과 타입 추론 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "predict-b",
+      "kind": "predict",
+      "prompt": "숫자 변수의 타입 읽기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "const visitCount: number = 3;",
+      "initialSource": "",
+      "referenceSource": "const visitCount: number = 3;",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "숫자 변수의 타입 읽기",
+        "expected": "number"
+      },
+      "examples": "const visitCount: number = 3;",
+      "blocks": [
+        {
+          "blockId": "predict-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.values"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "기본 타입과 타입 추론에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "숫자 변수의 타입 읽기",
+            "answer": "number",
+            "explanation": "number처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 기본 타입과 타입 추론이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "const visitCount: number = 3;"
+      ],
+      "exampleSource": "const visitCount: number = 3;",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-values-predict-b",
+        "lessonId": "recovery-typescript-values",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-predict-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "const visitCount: number = 3;",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-values-predict-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-predict-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "숫자 변수의 타입 읽기",
+        "answer": "number",
+        "explanation": "기본 타입과 타입 추론 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "guided-a",
+      "kind": "guided",
+      "prompt": "참·거짓 값의 타입 읽기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "const isOnline: boolean = true;",
+      "initialSource": "",
+      "referenceSource": "const isOnline: boolean = true;",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "참·거짓 값의 타입 읽기",
+        "expected": "boolean"
+      },
+      "examples": "const isOnline: boolean = true;",
+      "blocks": [
+        {
+          "blockId": "guided-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.values"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "기본 타입과 타입 추론에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "참·거짓 값의 타입 읽기",
+            "answer": "boolean",
+            "explanation": "boolean처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 기본 타입과 타입 추론이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "const isOnline: boolean = true;"
+      ],
+      "exampleSource": "const isOnline: boolean = true;",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-values-guided-a",
+        "lessonId": "recovery-typescript-values",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-guided-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "const isOnline: boolean = true;",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-values-guided-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-guided-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "참·거짓 값의 타입 읽기",
+        "answer": "boolean",
+        "explanation": "기본 타입과 타입 추론 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "guided-b",
+      "kind": "guided",
+      "prompt": "문자열 배열 타입 적기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "const skills: string[] = [\"JS\", \"TS\"];",
+      "initialSource": "",
+      "referenceSource": "const skills: string[] = [\"JS\", \"TS\"];",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "문자열 배열 타입 적기",
+        "expected": "string[]"
+      },
+      "examples": "const skills: string[] = [\"JS\", \"TS\"];",
+      "blocks": [
+        {
+          "blockId": "guided-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.values"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "기본 타입과 타입 추론에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "문자열 배열 타입 적기",
+            "answer": "string[]",
+            "explanation": "string[]처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 기본 타입과 타입 추론이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "const skills: string[] = [\"JS\", \"TS\"];"
+      ],
+      "exampleSource": "const skills: string[] = [\"JS\", \"TS\"];",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-values-guided-b",
+        "lessonId": "recovery-typescript-values",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-guided-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "const skills: string[] = [\"JS\", \"TS\"];",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-values-guided-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-guided-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "문자열 배열 타입 적기",
+        "answer": "string[]",
+        "explanation": "기본 타입과 타입 추론 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "repair-a",
+      "kind": "repair",
+      "prompt": "객체 모양을 타입으로 적기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type Member = { name: string; age: number; };\nconst member: Member = { name: \"Jin\", age: 24 };",
+      "initialSource": "type Member = { name: any; age: number; };\nconst member: Member = { name: \"Jin\", age: 24 };",
+      "referenceSource": "type Member = { name: string; age: number; };\nconst member: Member = { name: \"Jin\", age: 24 };",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "객체 모양을 타입으로 적기",
+        "expected": "Member"
+      },
+      "examples": "type Member = { name: string; age: number; };\nconst member: Member = { name: \"Jin\", age: 24 };",
+      "blocks": [
+        {
+          "blockId": "repair-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.values"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "기본 타입과 타입 추론에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "객체 모양을 타입으로 적기",
+            "answer": "Member",
+            "explanation": "Member처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "repair-a-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.values"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "기본 타입과 타입 추론에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "객체 모양을 타입으로 적기",
+            "answer": "Member",
+            "explanation": "Member처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 기본 타입과 타입 추론이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type Member = { name: string; age: number; };\nconst member: Member = { name: \"Jin\", age: 24 };"
+      ],
+      "exampleSource": "type Member = { name: string; age: number; };\nconst member: Member = { name: \"Jin\", age: 24 };",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-values-repair-a",
+        "lessonId": "recovery-typescript-values",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-repair-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type Member = { name: string; age: number; };\nconst member: Member = { name: \"Jin\", age: 24 };",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        "editable": {
+          "initialBody": "type Member = { name: any; age: number; };\nconst member: Member = { name: \"Jin\", age: 24 };"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-values-repair-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-repair-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "type Member = { name: any; age: number; };\nconst member: Member = { name: \"Jin\", age: 24 };"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "객체 모양을 타입으로 적기",
+        "answer": "Member",
+        "explanation": "기본 타입과 타입 추론 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "repair-b",
+      "kind": "repair",
+      "prompt": "초기값으로 타입 추론하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "const active = true;",
+      "initialSource": "const active = true;",
+      "referenceSource": "const active = true;",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "초기값으로 타입 추론하기",
+        "expected": "boolean"
+      },
+      "examples": "const active = true;",
+      "blocks": [
+        {
+          "blockId": "repair-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.values"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "기본 타입과 타입 추론에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "초기값으로 타입 추론하기",
+            "answer": "boolean",
+            "explanation": "boolean처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 기본 타입과 타입 추론이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "const active = true;"
+      ],
+      "exampleSource": "const active = true;",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-values-repair-b",
+        "lessonId": "recovery-typescript-values",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-repair-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "const active = true;",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        "editable": {
+          "initialBody": "const active = true;"
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-values-repair-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-repair-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [
+        "const active = true;"
+      ],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "초기값으로 타입 추론하기",
+        "answer": "boolean",
+        "explanation": "기본 타입과 타입 추론 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "independent-a",
+      "kind": "independent",
+      "prompt": "값이 없을 수도 있는 변수",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "let nickname: string | undefined;",
+      "initialSource": "",
+      "referenceSource": "let nickname: string | undefined;",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "값이 없을 수도 있는 변수",
+        "expected": "string | undefined"
+      },
+      "examples": "let nickname: string | undefined;",
+      "blocks": [
+        {
+          "blockId": "independent-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.values"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "기본 타입과 타입 추론에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "값이 없을 수도 있는 변수",
+            "answer": "string | undefined",
+            "explanation": "string | undefined처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 기본 타입과 타입 추론이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "let nickname: string | undefined;"
+      ],
+      "exampleSource": "let nickname: string | undefined;",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-values-independent-a",
+        "lessonId": "recovery-typescript-values",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-independent-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "let nickname: string | undefined;",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-values-independent-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-independent-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "값이 없을 수도 있는 변수",
+        "answer": "string | undefined",
+        "explanation": "기본 타입과 타입 추론 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "independent-b",
+      "kind": "independent",
+      "prompt": "둘 중 하나의 문자열만 허용하기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "type Direction = \"left\" | \"right\";\nconst direction: Direction = \"left\";",
+      "initialSource": "",
+      "referenceSource": "type Direction = \"left\" | \"right\";\nconst direction: Direction = \"left\";",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "둘 중 하나의 문자열만 허용하기",
+        "expected": "\"left\" | \"right\""
+      },
+      "examples": "type Direction = \"left\" | \"right\";\nconst direction: Direction = \"left\";",
+      "blocks": [
+        {
+          "blockId": "independent-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.values"
+          ],
+          "meaning": "이름 붙은 타입 규칙을 정해 여러 곳에서 다시 씁니다.",
+          "why": "기본 타입과 타입 추론에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "둘 중 하나의 문자열만 허용하기",
+            "answer": "\"left\" | \"right\"",
+            "explanation": "\"left\" | \"right\"처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        },
+        {
+          "blockId": "independent-b-2",
+          "sourceRange": {
+            "startLine": 2,
+            "endLine": 2
+          },
+          "conceptIds": [
+            "typescript.values"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "기본 타입과 타입 추론에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "둘 중 하나의 문자열만 허용하기",
+            "answer": "\"left\" | \"right\"",
+            "explanation": "\"left\" | \"right\"처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 기본 타입과 타입 추론이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "type Direction = \"left\" | \"right\";\nconst direction: Direction = \"left\";"
+      ],
+      "exampleSource": "type Direction = \"left\" | \"right\";\nconst direction: Direction = \"left\";",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-values-independent-b",
+        "lessonId": "recovery-typescript-values",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-independent-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "type Direction = \"left\" | \"right\";\nconst direction: Direction = \"left\";",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-values-independent-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-independent-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "둘 중 하나의 문자열만 허용하기",
+        "answer": "\"left\" | \"right\"",
+        "explanation": "기본 타입과 타입 추론 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "review-a",
+      "kind": "review",
+      "prompt": "객체 구조를 변수 옆에 바로 적기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "const profile: { name: string; score: number } = { name: \"Mina\", score: 90 };",
+      "initialSource": "",
+      "referenceSource": "const profile: { name: string; score: number } = { name: \"Mina\", score: 90 };",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "객체 구조를 변수 옆에 바로 적기",
+        "expected": "{ name: string; score: number }"
+      },
+      "examples": "const profile: { name: string; score: number } = { name: \"Mina\", score: 90 };",
+      "blocks": [
+        {
+          "blockId": "review-a-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.values"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "기본 타입과 타입 추론에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "객체 구조를 변수 옆에 바로 적기",
+            "answer": "{ name: string; score: number }",
+            "explanation": "{ name: string; score: number }처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 기본 타입과 타입 추론이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "const profile: { name: string; score: number } = { name: \"Mina\", score: 90 };"
+      ],
+      "exampleSource": "const profile: { name: string; score: number } = { name: \"Mina\", score: 90 };",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-values-review-a",
+        "lessonId": "recovery-typescript-values",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-review-a-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "const profile: { name: string; score: number } = { name: \"Mina\", score: 90 };",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-values-review-a",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-review-a-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "객체 구조를 변수 옆에 바로 적기",
+        "answer": "{ name: string; score: number }",
+        "explanation": "기본 타입과 타입 추론 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    },
+    {
+      "id": "review-b",
+      "kind": "review",
+      "prompt": "배열 원소 타입 추론 읽기",
+      "instructions": "타입 표기가 코드에 어떤 약속을 더하는지 읽고, 예제를 보고 직접 입력해요.",
+      "source": "const scores = [90, 85, 100];",
+      "initialSource": "",
+      "referenceSource": "const scores = [90, 85, 100];",
+      "invocation": {
+        "signature": "TypeScript 예제",
+        "inputsDescription": "예제 코드의 값과 타입 표기를 따라 읽습니다.",
+        "call": "배열 원소 타입 추론 읽기",
+        "expected": "number[]"
+      },
+      "examples": "const scores = [90, 85, 100];",
+      "blocks": [
+        {
+          "blockId": "review-b-1",
+          "sourceRange": {
+            "startLine": 1,
+            "endLine": 1
+          },
+          "conceptIds": [
+            "typescript.values"
+          ],
+          "meaning": "변수 이름과 값에 허용할 타입을 적거나 초기값에서 타입을 추론합니다.",
+          "why": "기본 타입과 타입 추론에서 값의 모양과 허용 범위를 코드에 드러내요.",
+          "misconception": "타입 표기는 실행 중 값을 바꾸지 않고, 작성할 때 잘못된 모양을 찾도록 돕습니다.",
+          "prediction": {
+            "input": [],
+            "question": "배열 원소 타입 추론 읽기",
+            "answer": "number[]",
+            "explanation": "number[]처럼 값의 타입이나 구조를 확인해요.",
+            "observation": {
+              "probe": "",
+              "expected": null
+            }
+          },
+          "reviewStatus": "handbook-guided-original-example",
+          "reviewedAgainstRevision": "typescript-handbook-current"
+        }
+      ],
+      "hints": [
+        "핵심은 기본 타입과 타입 추론이에요.",
+        "콜론 뒤는 값 자체가 아니라 값이 따라야 할 타입 약속이에요.",
+        "const scores = [90, 85, 100];"
+      ],
+      "exampleSource": "const scores = [90, 85, 100];",
+      "exampleSourceUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "exampleAttribution": "학습 예제로 직접 작성 · 공식 문서 참고",
+      "exercise": {
+        "id": "recovery-typescript-values-review-b",
+        "lessonId": "recovery-typescript-values",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-review-b-reference-1",
+        "profileId": "typescript-reference-typing",
+        "profileByVersion": {
+          "TypeScript5": "typescript-reference-typing"
+        },
+        "executionVerified": false,
+        "available": false,
+        "runner": {
+          "kind": "reference-typing",
+          "exampleSource": "const scores = [90, 85, 100];",
+          "exampleUrl": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        "editable": {
+          "initialBody": ""
+        }
+      },
+      "grader": {
+        "exerciseId": "recovery-typescript-values-review-b",
+        "contentRevision": "1",
+        "graderRevision": "recovery-typescript-values-review-b-reference-1",
+        "cases": []
+      },
+      "incorrectSources": [],
+      "alternativeSources": [],
+      "prediction": {
+        "question": "배열 원소 타입 추론 읽기",
+        "answer": "number[]",
+        "explanation": "기본 타입과 타입 추론 예제에서 타입 표기가 어떤 약속인지 확인해요."
+      }
+    }
+  ]
+}
